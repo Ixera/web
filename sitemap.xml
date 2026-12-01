@@ -4,14 +4,14 @@
 
   <url>
     <loc>https://www.ixera.ca/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.ixera.ca/blogue/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/"/>
@@ -107,6 +107,13 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html"/>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/bien-sentourer.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
 
 </urlset>
