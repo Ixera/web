@@ -1943,6 +1943,7 @@ button:focus-visible,
 /* POP-UP « NOTRE DIFFÉRENCE » (carte Recherche de dirigeants et de repreneurs) */
 .distinction-modal.difference-modal{
   width:min(100%,840px);
+  padding:clamp(24px,3vw,36px);
 }
 
 .difference-label{
@@ -1974,11 +1975,11 @@ button:focus-visible,
 }
 
 .cmp-head{
-  margin-bottom:6px;
+  margin-bottom:4px;
 }
 
 .cmp-col{
-  padding:14px 16px;
+  padding:11px 16px;
   border-radius:12px;
   background:var(--ink);
   color:#fff;
@@ -2007,7 +2008,7 @@ button:focus-visible,
 }
 
 .cmp-row{
-  padding:8px 0;
+  padding:5px 0;
   border-bottom:1px solid var(--line);
 }
 
@@ -2027,7 +2028,7 @@ button:focus-visible,
 }
 
 .cmp-cell{
-  padding:14px 16px;
+  padding:10px 16px;
   border-radius:12px;
   background:rgba(17,17,15,.04);
   min-width:0;
@@ -2040,7 +2041,7 @@ button:focus-visible,
 
 .cmp-cell strong{
   display:block;
-  margin-bottom:4px;
+  margin-bottom:2px;
   font-size:15px;
   line-height:1.3;
   font-weight:850;
@@ -2054,7 +2055,7 @@ button:focus-visible,
 .cmp-cell p{
   margin:0;
   font-size:14px;
-  line-height:1.45;
+  line-height:1.4;
   color:var(--muted);
 }
 
@@ -2077,6 +2078,14 @@ button:focus-visible,
     margin:0 0 18px;
     padding-right:44px;
     font-size:23px;
+  }
+
+  /* Le libellé occupe la même hauteur que le bouton de fermeture, pour que l'en-tête des colonnes passe dessous */
+  .difference-label{
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    margin:0 0 10px;
   }
 
   .cmp-head,
