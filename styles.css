@@ -1964,82 +1964,101 @@ button:focus-visible,
   font-weight:900;
 }
 
-.difference-table{
-  width:100%;
-  border-collapse:collapse;
-  table-layout:fixed;
-  text-align:left;
+/* Comparaison Ixera / Recrutement : grille à trois colonnes, deux colonnes côte à côte sur téléphone */
+.cmp-head,
+.cmp-row{
+  display:grid;
+  grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr);
+  gap:10px;
+  align-items:stretch;
 }
 
-.difference-table th,
-.difference-table td{
-  padding:16px 18px;
-  vertical-align:top;
-  font-weight:400;
+.cmp-head{
+  margin-bottom:6px;
 }
 
-.difference-corner,
-.difference-dim{
-  width:24%;
+.cmp-col{
+  padding:14px 16px;
+  border-radius:12px;
+  background:var(--ink);
+  color:#fff;
+  min-width:0;
 }
 
-.difference-table thead th,
-.difference-table thead td{
-  padding-top:14px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--ink);
+.cmp-col.cmp-us{
+  background:var(--red);
 }
 
-/* La colonne Ixera ressort discrètement : teinte légère et filet rouge en tête */
-.difference-us{
-  background:rgba(237,28,36,.045);
-}
-
-.difference-table thead .difference-us{
-  box-shadow:inset 0 2px 0 var(--red);
-}
-
-.difference-name{
+.cmp-name{
   display:block;
-  font-size:17px;
+  font-size:19px;
+  line-height:1.15;
   font-weight:900;
   letter-spacing:-.02em;
-  color:var(--ink);
 }
 
-.difference-us .difference-name{
-  color:var(--red);
-}
-
-.difference-kind{
+.cmp-kind{
   display:block;
   margin-top:3px;
   font-size:13px;
   line-height:1.35;
   font-weight:600;
-  color:var(--muted);
+  color:rgba(255,255,255,.82);
 }
 
-.difference-table tbody tr + tr > *{
-  border-top:1px solid var(--line);
+.cmp-row{
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.difference-table .difference-dim{
-  padding-left:0;
+.cmp-row:last-child{
+  border-bottom:0;
+}
+
+.cmp-dim{
+  align-self:center;
+  margin:0;
+  padding-right:8px;
   font-size:14px;
-  line-height:1.35;
+  line-height:1.3;
+  font-weight:850;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+
+.cmp-cell{
+  padding:14px 16px;
+  border-radius:12px;
+  background:rgba(17,17,15,.04);
+  min-width:0;
+  overflow-wrap:break-word;
+}
+
+.cmp-cell.cmp-us{
+  background:rgba(237,28,36,.07);
+}
+
+.cmp-cell strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:15px;
+  line-height:1.3;
   font-weight:850;
   color:var(--ink);
 }
 
-.difference-tag{
-  display:none;
+.cmp-cell.cmp-us strong{
+  color:#a3121a;
 }
 
-.difference-text{
-  display:block;
-  font-size:15px;
+.cmp-cell p{
+  margin:0;
+  font-size:14px;
   line-height:1.45;
+  color:var(--muted);
+}
+
+.cmp-cell.cmp-us p{
   color:var(--ink);
 }
 
@@ -2052,7 +2071,7 @@ button:focus-visible,
   color:var(--ink);
 }
 
-/* Téléphone : quatre blocs successifs, Ixera et le marché l'un sous l'autre, sans défilement horizontal */
+/* Téléphone : Ixera et Recrutement côte à côte, l'intitulé de chaque ligne au-dessus */
 @media(max-width:640px){
   .distinction-modal.difference-modal h2{
     margin:0 0 18px;
@@ -2060,87 +2079,53 @@ button:focus-visible,
     font-size:23px;
   }
 
-  .difference-table,
-  .difference-table thead,
-  .difference-table tbody,
-  .difference-table tr,
-  .difference-table th,
-  .difference-table td{
-    display:block;
-    width:auto;
+  .cmp-head,
+  .cmp-row{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
   }
 
-  .difference-table .difference-corner{
+  .cmp-empty{
     display:none;
   }
 
-  .difference-table thead tr{
-    display:grid;
-    gap:10px;
-    padding-bottom:16px;
-    border-bottom:1px solid var(--ink);
+  .cmp-col{
+    padding:11px 10px;
   }
 
-  .difference-table thead th{
-    padding:0 0 0 12px;
-    border-bottom:0;
-    background:transparent;
-    box-shadow:inset 2px 0 0 var(--soft);
+  .cmp-name{
+    font-size:17px;
   }
 
-  .difference-table thead .difference-us{
-    box-shadow:inset 2px 0 0 var(--red);
+  .cmp-kind{
+    font-size:12px;
   }
 
-  .difference-name{
-    font-size:16px;
+  .cmp-row{
+    padding:12px 0;
+    row-gap:7px;
   }
 
-  .difference-kind{
+  .cmp-dim{
+    grid-column:1/-1;
+    padding:0;
+    text-align:center;
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+
+  .cmp-cell{
+    padding:11px 10px;
+  }
+
+  .cmp-cell strong{
     font-size:14px;
   }
 
-  .difference-table tbody tr{
-    padding:16px 0 10px;
-  }
-
-  .difference-table tbody tr + tr{
-    border-top:1px solid var(--line);
-  }
-
-  .difference-table tbody tr + tr > *{
-    border-top:0;
-  }
-
-  .difference-table .difference-dim{
-    padding:0 0 10px;
-    font-size:16px;
-  }
-
-  .difference-table tbody td{
-    display:grid;
-    grid-template-columns:62px 1fr;
-    gap:10px;
-    align-items:start;
-    padding:11px 12px;
-    border-radius:10px;
-    margin-bottom:6px;
-  }
-
-  .difference-table tbody .difference-them{
-    background:rgba(17,17,15,.035);
-  }
-
-  .difference-tag{
-    display:block;
+  .cmp-cell p{
     font-size:13px;
-    line-height:1.6;
-    font-weight:900;
-    color:var(--ink);
-  }
-
-  .difference-us .difference-tag{
-    color:var(--red);
   }
 
   .difference-close-line{
