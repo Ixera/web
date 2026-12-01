@@ -3499,3 +3499,23 @@ footer{
 @media(max-width:980px){
   .views-grid{ grid-template-columns:1fr; }
 }
+
+/* Chroniques : typographie plus fine et plus aérée (déc. 2026) */
+.article-title{ font-size:clamp(34px,4.6vw,54px); line-height:1.04; letter-spacing:-.035em; }
+.article-meta sup{ font-size:.7em; line-height:0; vertical-align:super; }
+.article-origin{ margin-top:22px; padding:14px 18px; font-size:14px; line-height:1.6; }
+.article-origin strong{ display:block; margin-bottom:4px; color:var(--ink); font-weight:700; }
+.article-body > p{ margin:0 0 20px; font-size:18px; line-height:1.72; letter-spacing:0; }
+.article-body > p.lede{ font-size:20.5px; line-height:1.6; font-weight:400; letter-spacing:-.005em; color:var(--ink); }
+.article-body > p strong{ font-weight:700; color:var(--ink); }
+.article-body > p.quote{ padding:2px 0 2px 18px; border-left:2px solid var(--red); font-style:italic; color:var(--ink); }
+.article-origin strong + br{ display:none; }
+.article-body sup{ font-size:.62em; line-height:0; vertical-align:super; margin-left:1px; color:var(--red); font-weight:700; }
+.article-body h2{ margin:46px 0 14px; font-size:clamp(22px,2.2vw,28px); line-height:1.15; letter-spacing:-.025em; }
+.article-body li{ font-size:17.5px; line-height:1.6; }
+.article-body .article-note{ font-size:13.5px; line-height:1.7; }
+@media(max-width:600px){
+  .article-body > p{ font-size:17px; line-height:1.68; }
+  .article-body > p.lede{ font-size:18.5px; }
+  .article-body li{ font-size:16.5px; }
+}
