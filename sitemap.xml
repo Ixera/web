@@ -20,7 +20,7 @@
 
   <url>
     <loc>https://www.ixera.ca/blogue/en/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/"/>
@@ -113,7 +113,18 @@
     <loc>https://www.ixera.ca/blogue/bien-sentourer.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
   </url>
 
 </urlset>
