@@ -11,7 +11,7 @@
 
   <url>
     <loc>https://www.ixera.ca/blogue/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/"/>
@@ -125,6 +125,13 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
   </url>
 
 </urlset>
