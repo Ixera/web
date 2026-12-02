@@ -1212,6 +1212,28 @@ sup.tm{
   line-height:1.3;
   color:var(--red);
 }
+/* Logo LinkedIn sous le nom et le titre */
+.about-in{
+  align-self:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  margin-top:6px;
+  border-radius:6px;
+  background:#0a66c2;
+  color:#fff;
+  transition:background .18s ease,transform .18s ease;
+}
+.about-in svg{
+  width:13px;
+  height:13px;
+}
+.about-in:hover{
+  background:#004182;
+  transform:translateY(-1px);
+}
 /* Écran moyen : les portraits passent sous le texte, pour garder une colonne de texte confortable */
 @media(max-width:1200px){
   .about-content{ grid-template-columns:minmax(0,680px); }
