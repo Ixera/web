@@ -38,7 +38,7 @@ a{
   display:grid;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
-  padding:0 clamp(24px,4.7vw,78px);
+  padding:0 clamp(24px,5vw,94px);
   position:sticky;
   top:0;
   z-index:20;
@@ -1671,8 +1671,11 @@ button:focus-visible,
 @media(max-width:640px){
   .site-header{
     height:70px;
-    padding-inline:18px;
+    padding-inline:20px;
   }
+  /* En-tête aligné sur le contenu de chaque gabarit */
+  body:has(.blog-page) .site-header{ padding-inline:clamp(24px,5vw,94px); }
+  body:has(.article-wrap) .site-header{ padding-inline:clamp(22px,5vw,40px); }
 
   .brand img{
     width:42px;
@@ -3249,7 +3252,7 @@ footer{
 /* Grand écran : le contenu est plafonné à 1560px et centré, les fonds restent pleine largeur */
 @media(min-width:1600px){
   :root{ --gutter:max(94px, calc((100vw - 1560px) / 2)); }
-  .site-header{ padding-left:calc(var(--gutter) - 16px); padding-right:calc(var(--gutter) - 16px); }
+  .site-header{ padding-left:var(--gutter); padding-right:var(--gutter); }
   .hero, .section, .contact, .formed-by, footer, .blog-hero, .blog-list{
     padding-left:var(--gutter);
     padding-right:var(--gutter);
