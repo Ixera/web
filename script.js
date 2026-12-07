@@ -175,25 +175,25 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun.
+  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun, coupées au sens (\n).
   // Phrase sous le titre : deux lignes sur ordinateur, coupées au sens (\n) : ce qu’on fait, puis le reste.
   pdg: {
     messages: [
       {
-        titleFr: "Une stratégie vaut l’équipe qui l’exécute.",
-        titleEn: "Your strategy needs the right team.",
+        titleFr: "Votre stratégie vaut\nl’équipe qui l’exécute.",
+        titleEn: "Your strategy needs\nthe right team.",
         leadFr: "Nous recrutons les dirigeants qu’il vous faut\net anticipons vos prochains besoins.",
         leadEn: "We recruit the executives you need\nand anticipate what comes next."
       },
       {
-        titleFr: "Un dirigeant clé pourrait partir demain.",
-        titleEn: "A key executive could leave tomorrow.",
+        titleFr: "Votre meilleur dirigeant\npourrait partir demain.",
+        titleEn: "Your best executive\ncould leave tomorrow.",
         leadFr: "Nous suivons vos postes clés\net préparons vos options avant l’urgence.",
         leadEn: "We track your key roles and prepare your options\nbefore urgency strikes."
       },
       {
-        titleFr: "Votre prochain dirigeant réussit déjà ailleurs.",
-        titleEn: "Your next executive is thriving elsewhere.",
+        titleFr: "Votre prochain dirigeant\nréussit déjà ailleurs.",
+        titleEn: "Your next executive\nis thriving elsewhere.",
         leadFr: "Nous cartographions le marché des dirigeants\net entretenons nos relations en continu.",
         leadEn: "We continuously map the executive market\nand keep our relationships active."
       }
@@ -202,20 +202,20 @@ var heroVariants = {
   invest: {
     messages: [
       {
-        titleFr: "Un plan d’investissement vaut l’équipe qui l’exécute.",
-        titleEn: "An investment plan needs the right team.",
+        titleFr: "Votre rendement dépend\nde l’équipe de direction.",
+        titleEn: "Your return depends\non the leadership team.",
         leadFr: "Nous vous aidons à maîtriser le risque managérial,\nde l’entrée à la sortie.",
         leadEn: "We help you manage leadership risk,\nfrom entry all the way to exit."
       },
       {
-        titleFr: "Un dirigeant clé pourrait partir trop tôt.",
-        titleEn: "A key executive could leave too soon.",
+        titleFr: "Un seul départ pourrait\nretarder votre sortie.",
+        titleEn: "A single departure\ncould delay your exit.",
         leadFr: "Nous suivons les postes clés de vos participations\net préparons vos options.",
         leadEn: "We track the key roles in your portfolio companies\nand prepare your options."
       },
       {
-        titleFr: "L’équipe de direction évolue avec le plan.",
-        titleEn: "Leadership teams must evolve with the plan.",
+        titleFr: "L’équipe qui vous a convaincu devra évoluer.",
+        titleEn: "The team that convinced you must evolve.",
         leadFr: "Nous ajustons l’équipe de vos participations\nau rythme de la création de valeur.",
         leadEn: "We align leadership teams across your portfolio\nwith the pace of value creation."
       }
