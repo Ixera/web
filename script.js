@@ -175,7 +175,7 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun. Textes : deux lignes chacun.
+  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun. Phrase sous le titre : une ligne sur ordinateur.
   pdg: {
     messages: [
       {
@@ -258,13 +258,17 @@ function heroLineCount(el) {
 // Ajuste la taille d’un texte du hero pour que tous les messages prennent le même nombre de lignes.
 // La police vient de l’ordinateur du lecteur (Aptos, Segoe UI, San Francisco…) : sa largeur varie,
 // donc on mesure sur place plutôt que de se fier à un nombre de caractères.
-// Ordinateur : deux lignes au plus. Partout : le moins d’écart possible entre le message le plus long
-// et le plus court, en gardant la plus grande taille qui y arrive. Jamais sous « floor » (part de la taille d’origine).
-function fitHeroText(el, texts, floor) {
+// Ordinateur : « lines » lignes au plus. Partout : le moins d’écart possible entre le message le plus long
+// et le plus court, en gardant la plus grande taille qui y arrive.
+// Limites : jamais sous « floor » (part de la taille d’origine) ni sous « minPx ».
+function fitHeroText(el, texts, opts) {
   el.style.fontSize = "";
   const base = parseFloat(getComputedStyle(el).fontSize);
   if (!base || !texts.length) return;
   const desktop = window.matchMedia("(min-width: 981px)").matches;
+  const lines = opts.lines || 2;
+  const step = opts.step || 1;
+  const limit = Math.max(base * opts.floor, opts.minPx || 0);
   const measure = () => {
     let max = 0, min = Infinity;
     texts.forEach((t) => {
@@ -273,11 +277,11 @@ function fitHeroText(el, texts, floor) {
       max = Math.max(max, n);
       min = Math.min(min, n);
     });
-    return [desktop && max > 2 ? 1 : 0, max - min];
+    return [desktop && max > lines ? 1 : 0, max - min];
   };
   let best = measure(), bestSize = null;
-  if (best[0] === 0 && best[1] === 0) return; // déjà égal à la taille d’origine
-  for (let size = Math.floor(base) - 1; size >= base * floor; size -= 1) {
+  if (best[0] === 0 && best[1] === 0) return; // déjà bon à la taille d’origine
+  for (let size = Math.floor(base) - step; size >= limit; size -= step) {
     el.style.fontSize = size + "px";
     const score = measure();
     if (score[0] < best[0] || (score[0] === best[0] && score[1] < best[1])) {
@@ -287,6 +291,38 @@ function fitHeroText(el, texts, floor) {
     }
   }
   el.style.fontSize = bestSize === null ? "" : bestSize + "px";
+}
+
+// Ordinateur : la phrase sous le titre tient sur une seule ligne et ne dépasse jamais la largeur du titre.
+// Même taille pour tous les messages : c’est la phrase la plus longue, par rapport à son titre, qui décide.
+// Si la taille tombait sous « minPx », on abandonne : la phrase garde sa taille d’origine, sur deux lignes.
+function fitHeroLead(title, lead, messages, lang, minPx) {
+  lead.style.fontSize = "";
+  lead.style.maxWidth = "";
+  const base = parseFloat(getComputedStyle(lead).fontSize);
+  if (!base) return;
+  const widestLine = (el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    let w = 0;
+    Array.prototype.forEach.call(r.getClientRects(), (x) => { w = Math.max(w, x.width); });
+    return w;
+  };
+  const prevWs = lead.style.whiteSpace;
+  lead.style.whiteSpace = "nowrap";
+  let ratio = Infinity;
+  messages.forEach((m) => {
+    title.textContent = lang === "en" ? m.titleEn : m.titleFr;
+    lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
+    const tw = widestLine(title), lw = widestLine(lead);
+    if (tw && lw) ratio = Math.min(ratio, tw / lw);
+  });
+  lead.style.whiteSpace = prevWs;
+  if (!isFinite(ratio)) return;
+  const size = Math.floor(Math.min(base, base * ratio * 0.995) * 2) / 2; // au demi-pixel, avec une petite marge
+  if (size < minPx) return;
+  lead.style.fontSize = size + "px";
+  lead.style.maxWidth = "none";
 }
 
 var heroFitKey = "";
@@ -312,8 +348,13 @@ function reserveHeroHeight(force) {
   if (force || key !== heroFitKey) {
     heroFitKey = key;
     const set = desktop ? heroVariants.pdg.messages.concat(heroVariants.invest.messages) : v.messages;
-    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), 0.8);
-    fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), 0.88);
+    // Titre : deux lignes. Phrase sous le titre, sur ordinateur : une ligne, jamais plus large que le titre.
+    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: 2 });
+    if (desktop) fitHeroLead(title, lead, set, lang, 14);
+    else {
+      lead.style.maxWidth = "";
+      fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), { floor: 0.88 });
+    }
   }
 
   let max = 0;
