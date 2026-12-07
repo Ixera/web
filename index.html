@@ -93,10 +93,10 @@
   <a href="#apropos" data-fr="À propos" data-en="About">À propos</a>
   <!-- GOUVERNANCE MASQUEE : <a href="#gouvernance" class="nav-gouvernance" data-fr="Gouvernance" data-en="Governance">Gouvernance</a> -->
   <a href="blogue/" data-href-en="blogue/en/" data-fr="Blogue" data-en="Blog">Blogue</a>
-  <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+  <a href="#joindre" class="nav-contact contact-open" aria-haspopup="dialog" data-fr="Nous joindre" data-en="Contact us">Nous joindre</a>
 </nav>
 
-    <a href="#contact" class="header-contact contact-open" aria-haspopup="dialog" data-fr="Nous joindre" data-en="Contact us">Nous joindre</a>
+    <a href="#joindre" class="header-contact contact-open" aria-haspopup="dialog" data-fr="Nous joindre" data-en="Contact us">Nous joindre</a>
     <button id="langToggle" class="lang-toggle" type="button" aria-label="Changer de langue">EN</button>
   </header>
 
@@ -829,6 +829,7 @@
 </p>
         </div>
 
+        <div class="about-side">
         <!-- Direction et gouvernance : deux portraits en mortaise, même fond, même cadrage -->
         <aside class="about-team" aria-label="Direction et gouvernance">
           <figure class="about-person">
@@ -848,6 +849,16 @@
             </figcaption>
           </figure>
         </aside>
+          <!-- Contact, sans titre : sous les portraits (l’ancre #contact reste valide) -->
+          <div class="about-contact" id="contact">
+            <p class="about-contact-line" data-dot
+               data-fr="Mettons-nous au travail."
+               data-en="Let's get to work.">Mettons-nous au travail.</p>
+            <button type="button" class="about-contact-btn contact-open" aria-haspopup="dialog"
+               data-fr="Nous joindre"
+               data-en="Contact us">Nous joindre</button>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -1008,46 +1019,6 @@
 </section>
 ===== FIN SECTION GOUVERNANCE MASQUEE ===== -->
 
-
-
-    <section id="contact" class="contact">
-
-  <p class="eyebrow"
-     data-fr="Contact"
-     data-en="Contact">
-     Contact
-  </p>
-
-<p class="contact-intro" data-dot
-   data-fr="Mettons-nous au travail."
-   data-en="Let's get to work.">
-   Mettons-nous au travail.
-</p>
-
-  <div class="contact-actions">
-
-<button type="button" class="btn btn-primary contact-open"
-   data-fr="Nous joindre"
-   data-en="Contact us">
-   Nous joindre
-</button>
-
-    <a href="https://www.linkedin.com/company/ixera/"
-       target="_blank"
-       rel="noopener"
-       class="linkedin-btn"
-       aria-label="LinkedIn Ixera">
-
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM0 8h5v16H0V8zm7.98 0h4.79v2.19h.07c.67-1.27 2.3-2.61 4.73-2.61 5.06 0 6 3.33 6 7.66V24h-5v-7.27c0-1.73-.03-3.96-2.41-3.96-2.41 0-2.78 1.88-2.78 3.83V24h-5V8z"/>
-      </svg>
-
-    </a>
-
-  </div>
-
-</section>
-
   </main>
 
 <footer>
@@ -1057,6 +1028,7 @@
   </div>
 
   <div class="footer-col footer-col-right">
+    <a href="https://www.linkedin.com/company/ixera/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
     <a href="equipe.html" class="footer-team" data-fr="Espace équipe" data-en="Team space">Espace équipe</a>
   </div>
 </footer>

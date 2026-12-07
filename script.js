@@ -562,6 +562,8 @@ if (mvOverlay) {
 
   function openContact() {
     overlay.hidden = false;
+    const navCb = document.getElementById("nav-toggle");
+    if (navCb) navCb.checked = false; // referme le menu mobile
     document.body.style.overflow = "hidden";
     // Reprendre le profil actif sur la page (l'onglet sélectionné du hero)
     const activeTab = document.querySelector(".hero-role.is-active");
