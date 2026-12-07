@@ -181,7 +181,7 @@ var heroVariants = {
     messages: [
       {
         titleFr: "Une stratégie vaut l’équipe qui l’exécute.",
-        titleEn: "A strategy needs the right team.",
+        titleEn: "Your strategy needs the right team.",
         leadFr: "Nous recrutons les dirigeants qu’il vous faut\net anticipons vos prochains besoins.",
         leadEn: "We recruit the executives you need\nand anticipate what comes next."
       },
