@@ -1,8 +1,8 @@
 {
   "redirects": [
     {
-      "source": "/ixerasitefinal/blogue/en",
-      "destination": "/blogue/en/",
+      "source": "/ixerasitefinal",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -11,18 +11,23 @@
       "permanent": true
     },
     {
-      "source": "/ixerasitefinal/blogue/:path+",
-      "destination": "/blogue/:path+",
+      "source": "/ixerasitefinal/blogue/en",
+      "destination": "/blogue/en/",
       "permanent": true
     },
     {
-      "source": "/ixerasitefinal/:path*",
+      "source": "/ixerasitefinal/blogue/:path(.*)",
+      "destination": "/blogue/:path",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitefinal/:path(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/ixerablogue/blogue/en",
-      "destination": "/blogue/en/",
+      "source": "/ixerablogue",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -31,18 +36,23 @@
       "permanent": true
     },
     {
-      "source": "/ixerablogue/blogue/:path+",
-      "destination": "/blogue/:path+",
+      "source": "/ixerablogue/blogue/en",
+      "destination": "/blogue/en/",
       "permanent": true
     },
     {
-      "source": "/ixerablogue/:path*",
+      "source": "/ixerablogue/blogue/:path(.*)",
+      "destination": "/blogue/:path",
+      "permanent": true
+    },
+    {
+      "source": "/ixerablogue/:path(.*)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/ixerasitecomplet/blogue/en",
-      "destination": "/blogue/en/",
+      "source": "/ixerasitecomplet",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -51,12 +61,17 @@
       "permanent": true
     },
     {
-      "source": "/ixerasitecomplet/blogue/:path+",
-      "destination": "/blogue/:path+",
+      "source": "/ixerasitecomplet/blogue/en",
+      "destination": "/blogue/en/",
       "permanent": true
     },
     {
-      "source": "/ixerasitecomplet/:path*",
+      "source": "/ixerasitecomplet/blogue/:path(.*)",
+      "destination": "/blogue/:path",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitecomplet/:path(.*)",
       "destination": "/",
       "permanent": true
     }
