@@ -3907,3 +3907,37 @@ p,li,dd,blockquote{
   .section-copy .services-two > :nth-child(4){ order:4; margin-bottom:0; }
   .section-copy .service-tie-half{ padding:0 4px 12px; }
 }
+
+
+/* ===== En-tête : accès direct au contact, sobre, à côté du bouton de langue ===== */
+.header-contact{
+  grid-column:3;
+  grid-row:1;
+  justify-self:end;
+  margin-right:64px;
+  border:1px solid var(--soft);
+  border-radius:999px;
+  padding:9px 15px;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+  color:var(--ink);
+  white-space:nowrap;
+  transition:border-color .18s ease;
+}
+.site-header .lang-toggle{
+  grid-column:3;
+  grid-row:1;
+}
+@media(hover:hover) and (pointer:fine){
+  .header-contact:hover{ border-color:var(--ink); }
+}
+@media(min-width:981px){
+  /* Le bouton remplace le lien Contact du menu : pas de doublon */
+  .nav-links a[href$="#contact"]{ display:none; }
+}
+@media(max-width:980px){
+  /* Sur téléphone et tablette, le contact reste dans le menu */
+  .header-contact{ display:none; }
+  .site-header .lang-toggle{ grid-column:auto; grid-row:auto; }
+}
