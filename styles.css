@@ -233,7 +233,7 @@ a{
   border:1px solid var(--line);
   background:#fffaf6;
   border-radius:999px;
-  padding:9px 8px 9px 12px;
+  padding:9px 12px 9px 13px;
   font-family:inherit;
   font-size:13.5px;
   font-weight:800;
@@ -244,26 +244,23 @@ a{
 }
 
 .value-chip-plus{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:18px;
-  height:18px;
-  border-radius:50%;
-  background:var(--red);
-  color:#fff;
   font-style:normal;
-  font-size:14px;
-  font-weight:800;
+  font-size:17px;
+  font-weight:500;
   line-height:1;
+  color:#9a9289;
   flex:none;
+  transition:color .18s ease;
 }
 
 @media(hover:hover) and (pointer:fine){
   .value-chip:hover{
-    border-color:var(--red);
+    border-color:var(--ink);
     transform:translateY(-1px);
     box-shadow:0 8px 18px rgba(17,17,15,.10);
+  }
+  .value-chip:hover .value-chip-plus{
+    color:var(--red);
   }
 }
 
