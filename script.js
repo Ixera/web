@@ -183,8 +183,8 @@ var heroVariants = {
         leadEn: "We recruit the executives you need and anticipate what comes next."
       },
       {
-        titleFr: "Un dirigeant clé peut partir demain.",
-        titleEn: "A key executive can leave tomorrow.",
+        titleFr: "Un dirigeant clé pourrait partir demain.",
+        titleEn: "A key executive could leave tomorrow.",
         leadFr: "Nous suivons vos postes critiques, la relève et le marché pour préparer vos options avant l’urgence.",
         leadEn: "We track your critical roles, succession and the market to prepare your options before it becomes urgent."
       }
