@@ -175,25 +175,26 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
+  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun. Textes : deux lignes chacun.
   pdg: {
     messages: [
       {
         titleFr: "Une stratégie vaut l’équipe qui l’exécute.",
-        titleEn: "A strategy is only as good as the team that executes it.",
+        titleEn: "A strategy needs the right team.",
         leadFr: "Nous recrutons les dirigeants qu’il vous faut et anticipons vos prochains besoins.",
         leadEn: "We recruit the executives you need and anticipate what comes next."
       },
       {
         titleFr: "Un dirigeant clé pourrait partir demain.",
         titleEn: "A key executive could leave tomorrow.",
-        leadFr: "Nous suivons vos postes critiques, la relève et le marché pour préparer vos options avant l’urgence.",
-        leadEn: "We track your critical roles, succession and the market to prepare your options before it becomes urgent."
+        leadFr: "Nous suivons vos postes clés et préparons vos options avant toute urgence.",
+        leadEn: "We track your key roles and prepare your options before urgency sets in."
       },
       {
-        titleFr: "Votre prochain dirigeant ne cherche peut\u2060-\u2060être pas d’emploi.", // trait d’union insécable : « peut-être » ne se coupe pas
-        titleEn: "Your next executive may not be looking for a job.",
-        leadFr: "Nous cartographions le marché et entretenons nos relations bien avant votre besoin.",
-        leadEn: "We map the market and nurture our relationships long before you need them."
+        titleFr: "Votre prochain dirigeant réussit déjà ailleurs.",
+        titleEn: "Your next executive is thriving elsewhere.",
+        leadFr: "Nous cartographions le marché des dirigeants et entretenons nos relations en continu.",
+        leadEn: "We map the executive market and keep our relationships active year-round."
       }
     ]
   },
@@ -201,21 +202,21 @@ var heroVariants = {
     messages: [
       {
         titleFr: "Un plan d’investissement vaut l’équipe qui l’exécute.",
-        titleEn: "An investment plan is only as good as the team that executes it.",
-        leadFr: "Nous contrôlons votre risque managérial,\nde l’entrée à la sortie.",
-        leadEn: "We manage your leadership risk,\nfrom entry to exit."
+        titleEn: "An investment plan needs the right team.",
+        leadFr: "Nous vous aidons à maîtriser le risque managérial, de l’entrée à la sortie.",
+        leadEn: "We help you manage leadership risk, from entry all the way to exit."
       },
       {
-        titleFr: "Un dirigeant clé pourrait partir au mauvais moment.",
-        titleEn: "A key executive could leave at the wrong time.",
-        leadFr: "Nous suivons les postes critiques de vos participations et préparons les options internes et externes avant l’urgence.",
-        leadEn: "We track the critical roles in your portfolio companies and prepare internal and external options before it becomes urgent."
+        titleFr: "Un dirigeant clé pourrait partir trop tôt.",
+        titleEn: "A key executive could leave too soon.",
+        leadFr: "Nous suivons les postes clés de vos participations et préparons vos options.",
+        leadEn: "We track the key roles in your portfolio companies and prepare your options."
       },
       {
-        titleFr: "L’équipe qui vous convainc n’est pas toujours celle qu’il vous faudra.",
-        titleEn: "The team that wins you over is not always the one you will need.",
-        leadFr: "Nous faisons évoluer la direction de vos participations selon leur plan de création de valeur.",
-        leadEn: "We evolve the leadership of your portfolio companies in line with their value creation plan."
+        titleFr: "La direction doit évoluer avec le plan.",
+        titleEn: "Leadership teams must evolve with the plan.",
+        leadFr: "Nous renforçons la direction de vos participations pour soutenir la création de valeur.",
+        leadEn: "We strengthen the leadership of your portfolio companies to support value creation."
       }
     ]
   }
@@ -243,19 +244,78 @@ function writeHeroMessage(m) {
   setLang(document.documentElement.lang === "en" ? "en" : "fr");
 }
 
+// Nombre de lignes réellement affichées par un élément de texte
+function heroLineCount(el) {
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  const tops = [];
+  Array.prototype.forEach.call(r.getClientRects(), (x) => {
+    if (x.width > 2 && !tops.some((y) => Math.abs(y - x.top) < 6)) tops.push(x.top);
+  });
+  return tops.length;
+}
+
+// Ajuste la taille d’un texte du hero pour que tous les messages prennent le même nombre de lignes.
+// La police vient de l’ordinateur du lecteur (Aptos, Segoe UI, San Francisco…) : sa largeur varie,
+// donc on mesure sur place plutôt que de se fier à un nombre de caractères.
+// Ordinateur : deux lignes au plus. Partout : le moins d’écart possible entre le message le plus long
+// et le plus court, en gardant la plus grande taille qui y arrive. Jamais sous « floor » (part de la taille d’origine).
+function fitHeroText(el, texts, floor) {
+  el.style.fontSize = "";
+  const base = parseFloat(getComputedStyle(el).fontSize);
+  if (!base || !texts.length) return;
+  const desktop = window.matchMedia("(min-width: 981px)").matches;
+  const measure = () => {
+    let max = 0, min = Infinity;
+    texts.forEach((t) => {
+      el.textContent = t;
+      const n = heroLineCount(el);
+      max = Math.max(max, n);
+      min = Math.min(min, n);
+    });
+    return [desktop && max > 2 ? 1 : 0, max - min];
+  };
+  let best = measure(), bestSize = null;
+  if (best[0] === 0 && best[1] === 0) return; // déjà égal à la taille d’origine
+  for (let size = Math.floor(base) - 1; size >= base * floor; size -= 1) {
+    el.style.fontSize = size + "px";
+    const score = measure();
+    if (score[0] < best[0] || (score[0] === best[0] && score[1] < best[1])) {
+      best = score;
+      bestSize = size;
+      if (score[0] === 0 && score[1] === 0) break;
+    }
+  }
+  el.style.fontSize = bestSize === null ? "" : bestSize + "px";
+}
+
+var heroFitKey = "";
+
 // Réserve, sur le bloc du message, la hauteur du plus long message du profil :
-// le titre et le sous-titre coulent naturellement, mais les traits, les bulles et la carte noire ne bougent pas.
-function reserveHeroHeight() {
+// les traits, les bulles et la carte noire ne bougent pas quand le message change.
+function reserveHeroHeight(force) {
   if (typeof heroVariants === "undefined") return;
   const { title, lead } = heroEls();
   if (!title || !lead) return;
   const box = document.getElementById("heroMessage") || title.parentElement;
   if (!box) return;
   const v = heroVariants[heroRole] || heroVariants.pdg;
-  box.style.minHeight = "";
-  if (v.messages.length < 2) return;
   const lang = document.documentElement.lang === "en" ? "en" : "fr";
   const keepT = title.innerHTML, keepL = lead.innerHTML;
+  box.style.minHeight = "";
+
+  // Refait seulement si la largeur, la langue, le profil ou la police ont changé (pas à chaque changement de message).
+  // Ordinateur : les six messages ensemble, pour garder la même taille d’un profil à l’autre.
+  // Téléphone : profil par profil, la colonne est trop étroite pour égaliser les six.
+  const desktop = window.matchMedia("(min-width: 981px)").matches;
+  const key = window.innerWidth + "|" + lang + "|" + (desktop ? "" : heroRole);
+  if (force || key !== heroFitKey) {
+    heroFitKey = key;
+    const set = desktop ? heroVariants.pdg.messages.concat(heroVariants.invest.messages) : v.messages;
+    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), 0.8);
+    fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), 0.88);
+  }
+
   let max = 0;
   v.messages.forEach((m) => {
     title.textContent = lang === "en" ? m.titleEn : m.titleFr;
@@ -264,7 +324,7 @@ function reserveHeroHeight() {
   });
   title.innerHTML = keepT;
   lead.innerHTML = keepL;
-  box.style.minHeight = max + "px";
+  if (v.messages.length > 1) box.style.minHeight = max + "px";
 }
 
 // Traits sous le message : un par message, le trait actif est foncé
@@ -391,11 +451,11 @@ function applyRole(role) {
 // Au chargement: message 1 du profil Direction & Gouvernance, puis alternance
 window.addEventListener("load", () => {
   renderHeroDots();
-  reserveHeroHeight();
+  reserveHeroHeight(true);
   scheduleHeroRotation();
 });
 window.addEventListener("resize", reserveHeroHeight);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveHeroHeight);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => reserveHeroHeight(true));
 
 // Onglets de profil du hero
 const roleTabs = document.querySelectorAll(".hero-role");
