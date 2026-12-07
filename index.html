@@ -215,7 +215,7 @@
       <button class="hero-toggle" type="button" aria-expanded="false" aria-controls="hero-panel-3">
         <span data-fr="Comparer" data-en="Compare"
               data-fr-pdg="Comparer" data-en-pdg="Compare"
-              data-fr-invest="Contrôler" data-en-invest="Manage">Comparer</span>
+              data-fr-invest="Surveiller" data-en-invest="Monitor">Comparer</span>
         <span class="hero-plus" aria-hidden="true">+</span>
       </button>
 
@@ -225,8 +225,8 @@
   data-en="Your internal options and the capabilities available in the executive talent market."
   data-fr-pdg="Vos possibilités à l’interne et les capacités accessibles sur le marché des dirigeants."
   data-en-pdg="Your internal options and the capabilities available in the executive talent market."
-  data-fr-invest="Le risque managérial de vos participations, tout au long de la période de détention."
-  data-en-invest="Leadership risk across your portfolio companies, throughout the holding period.">
+  data-fr-invest="L’évolution du risque managérial à l’échelle de votre portefeuille d’investissement."
+  data-en-invest="How leadership risk evolves across your investment portfolio.">
   Vos possibilités à l’interne et les capacités accessibles sur le marché des dirigeants.
 </p>
       </div>
@@ -317,9 +317,9 @@
           <h3 class="service-name" data-fr="Continuité managériale" data-en="Leadership continuity"
               data-fr-pdg="Continuité managériale" data-en-pdg="Leadership continuity"
               data-fr-invest="Continuité managériale" data-en-invest="Leadership continuity">Continuité managériale</h3>
-          <p class="service-desc" data-fr="Évaluer l’adéquation entre votre stratégie, votre équipe de direction et le marché des dirigeants." data-en="Assess the fit between your strategy, your leadership team and the executive market."
-             data-fr-pdg="Évaluer l’adéquation entre votre stratégie, votre équipe de direction et le marché des dirigeants." data-en-pdg="Assess the fit between your strategy, your leadership team and the executive market."
-             data-fr-invest="Contrôler dans le temps l’adéquation entre l’équipe de direction et le plan d’investissement." data-en-invest="Manage the alignment between the leadership team and the investment plan over time.">Évaluer l’adéquation entre votre stratégie, votre équipe de direction et le marché des dirigeants.</p>
+          <p class="service-desc" data-fr="Anticiper vos besoins managériaux et faire évoluer votre équipe de direction avec votre stratégie." data-en="Anticipate your leadership needs and evolve your leadership team with your strategy."
+             data-fr-pdg="Anticiper vos besoins managériaux et faire évoluer votre équipe de direction avec votre stratégie." data-en-pdg="Anticipate your leadership needs and evolve your leadership team with your strategy."
+             data-fr-invest="Faire évoluer les équipes de direction de vos participations selon le plan d’investissement." data-en-invest="Evolve the leadership teams of your portfolio companies in line with the investment plan.">Anticiper vos besoins managériaux et faire évoluer votre équipe de direction avec votre stratégie.</p>
           <div class="service-actions">
             <a class="service-more" href="#approche" data-fr="En 4 étapes" data-en="In 4 steps">En 4 étapes</a>
           </div>
@@ -408,14 +408,41 @@
 </div>
 
 <div class="distinction-overlay chip-overlay" id="chip-continuite" hidden>
-  <div class="distinction-modal chip-modal chip-modal--stat" role="dialog" aria-modal="true" aria-labelledby="chipContinuiteTitle">
+  <div class="distinction-modal chip-modal chip-modal--venn" role="dialog" aria-modal="true" aria-labelledby="chipContinuiteTitle">
     <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
     <p class="eyebrow" data-fr="Protéger votre continuité" data-en="Protect your continuity">Protéger votre continuité</p>
-    <p class="chip-figure" data-fr="72&nbsp;%" data-en="72%">72&nbsp;%</p>
-    <h2 id="chipContinuiteTitle" class="chip-figure-text" data-fr="des dirigeants ne jugent pas leur organisation pleinement prête pour la suite." data-en="of leaders say their organization is not fully ready for what’s next.">des dirigeants ne jugent pas leur organisation pleinement prête pour la suite.</h2>
-    <p class="chip-ask" data-fr="Et votre équipe de direction?" data-en="What about your leadership team?">Et votre équipe de direction?</p>
-    <a class="service-more" href="#approche" data-chip-close data-fr="Notre approche en 4 étapes" data-en="Our approach in 4 steps">Notre approche en 4 étapes</a>
-    <p class="chip-source" data-fr="Source : McKinsey, The State of Organizations 2026." data-en="Source: McKinsey, The State of Organizations 2026.">Source : McKinsey, The State of Organizations 2026.</p>
+    <h2 id="chipContinuiteTitle" data-dot data-fr="Trois dimensions. Une continuité." data-en="Three dimensions. One continuity.">Trois dimensions. Une continuité.</h2>
+
+    <!-- Les trois dimensions de la continuité managériale : là où elles se rejoignent, le point rouge de la marque -->
+    <svg class="venn" viewBox="0 -4 600 528" role="img" aria-labelledby="vennDesc">
+      <desc id="vennDesc" data-fr="Trois cercles qui se recoupent : votre stratégie, votre équipe de direction et le marché des dirigeants. Ixera travaille à leur intersection." data-en="Three overlapping circles: your strategy, your leadership team and the executive market. Ixera works where they meet.">Trois cercles qui se recoupent : votre stratégie, votre équipe de direction et le marché des dirigeants. Ixera travaille à leur intersection.</desc>
+      <defs>
+        <clipPath id="vennClipA"><circle cx="300" cy="175" r="170"/></clipPath>
+        <clipPath id="vennClipB"><circle cx="200" cy="348" r="170"/></clipPath>
+      </defs>
+      <g class="venn-ring venn-ring--a"><circle cx="300" cy="175" r="170"/></g>
+      <g class="venn-ring venn-ring--b"><circle cx="200" cy="348" r="170"/></g>
+      <g class="venn-ring venn-ring--c"><circle cx="400" cy="348" r="170"/></g>
+      <g class="venn-core">
+        <g clip-path="url(#vennClipA)"><g clip-path="url(#vennClipB)"><circle class="venn-core-fill" cx="400" cy="348" r="170"/></g></g>
+        <text class="venn-core-word" x="300" y="288" text-anchor="middle">ixera</text>
+      </g>
+      <g class="venn-labels">
+        <text class="venn-name" x="300" y="100" text-anchor="middle" data-fr="Votre stratégie" data-en="Your strategy">Votre stratégie</text>
+        <text class="venn-cap" x="300" y="127" text-anchor="middle" data-fr="Les capacités requises" data-en="Capabilities required">Les capacités requises</text>
+
+        <text class="venn-name" x="134" y="370" text-anchor="middle" data-fr="Votre équipe" data-en="Your leadership">Votre équipe</text>
+        <text class="venn-name" x="134" y="397" text-anchor="middle" data-fr="de direction" data-en="team">de direction</text>
+        <text class="venn-cap" x="146" y="424" text-anchor="middle" data-fr="Les capacités en place" data-en="Capabilities in place">Les capacités en place</text>
+
+        <text class="venn-name" x="466" y="370" text-anchor="middle" data-fr="Le marché" data-en="The executive">Le marché</text>
+        <text class="venn-name" x="466" y="397" text-anchor="middle" data-fr="des dirigeants" data-en="market">des dirigeants</text>
+        <text class="venn-cap" x="454" y="424" text-anchor="middle" data-fr="Les capacités accessibles" data-en="Capabilities within reach">Les capacités accessibles</text>
+      </g>
+    </svg>
+
+    <p class="venn-key" data-fr="Les bonnes capacités managériales, au bon moment." data-en="The right leadership capabilities, at the right time.">Les bonnes capacités managériales, au bon moment.</p>
+    <p class="venn-sub" data-fr="Réduire votre risque managérial. Préserver votre capacité d’exécution." data-en="Reduce your leadership risk. Preserve your capacity to execute.">Réduire votre risque managérial. Préserver votre capacité d’exécution.</p>
   </div>
 </div>
 
