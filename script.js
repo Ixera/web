@@ -189,7 +189,7 @@ var heroVariants = {
         titleFr: "Un dirigeant clé pourrait partir demain.",
         titleEn: "A key executive could leave tomorrow.",
         leadFr: "Nous suivons vos postes clés\net préparons vos options avant toute urgence.",
-        leadEn: "We track your key roles\nand prepare your options before urgency sets in."
+        leadEn: "We track your key roles and prepare your options\nbefore urgency strikes."
       },
       {
         titleFr: "Votre prochain dirigeant réussit déjà ailleurs.",
