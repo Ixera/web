@@ -579,7 +579,16 @@ if (mvOverlay) {
     document.body.style.overflow = "";
   }
 
-  openBtns.forEach((b) => b.addEventListener("click", openContact));
+  openBtns.forEach((b) => b.addEventListener("click", (e) => {
+    e.preventDefault(); // le bouton de l’en-tête est un lien : on ouvre la fenêtre au lieu de descendre
+    openContact();
+  }));
+
+  // Depuis une autre page (blogue) : index.html#joindre ouvre la fenêtre directement
+  if (location.hash === "#joindre") {
+    openContact();
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   if (closeBtn) closeBtn.addEventListener("click", closeContact);
 
   overlay.addEventListener("click", (e) => {

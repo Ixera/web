@@ -3932,12 +3932,25 @@ p,li,dd,blockquote{
 @media(hover:hover) and (pointer:fine){
   .header-contact:hover{ border-color:var(--ink); }
 }
-@media(min-width:981px){
-  /* Le bouton remplace le lien Contact du menu : pas de doublon */
-  .nav-links a[href$="#contact"]{ display:none; }
-}
 @media(max-width:980px){
   /* Sur téléphone et tablette, le contact reste dans le menu */
   .header-contact{ display:none; }
   .site-header .lang-toggle{ grid-column:auto; grid-row:auto; }
+}
+
+
+/* ===== Approche : les quatre boîtes partagent les mêmes rangées, le bas s’aligne partout ===== */
+@supports (grid-template-rows:subgrid){
+  @media(min-width:981px){
+    .approach-system{
+      grid-template-rows:auto auto auto;
+    }
+    .approach-system > .approach-step{
+      display:grid;
+      grid-template-rows:subgrid;
+      grid-row:span 3;
+      row-gap:0;
+      align-content:start;
+    }
+  }
 }
