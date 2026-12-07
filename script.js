@@ -18,7 +18,20 @@ function getInitialLang() {
 
 // Texte affiché tel qu'écrit : continuité managériale traitée comme nom commun, sans MC ni TM.
 function renderText(el, text) {
-  el.textContent = text == null ? "" : text;
+  const t = text == null ? "" : text;
+  // Touche de marque : le signe final (point ou point d’interrogation) des grands titres est rouge
+  if (el.hasAttribute("data-dot")) {
+    const m = t.match(/^([\s\S]*?)([.?!])\s*$/);
+    if (m) {
+      el.textContent = m[1];
+      const dot = document.createElement("span");
+      dot.className = "brand-dot";
+      dot.textContent = m[2];
+      el.appendChild(dot);
+      return;
+    }
+  }
+  el.textContent = t;
 }
 
 function setLang(lang) {
@@ -222,15 +235,15 @@ function reserveHeroHeight() {
   col.style.minHeight = "";
   if (v.messages.length < 2) return;
   const lang = document.documentElement.lang === "en" ? "en" : "fr";
-  const keepT = title.textContent, keepL = lead.textContent;
+  const keepT = title.innerHTML, keepL = lead.innerHTML;
   let max = 0;
   v.messages.forEach((m) => {
     title.textContent = lang === "en" ? m.titleEn : m.titleFr;
     lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
     max = Math.max(max, col.offsetHeight);
   });
-  title.textContent = keepT;
-  lead.textContent = keepL;
+  title.innerHTML = keepT;
+  lead.innerHTML = keepL;
   col.style.minHeight = max + "px";
 }
 

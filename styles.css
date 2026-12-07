@@ -3821,3 +3821,21 @@ footer{
   .chip-step{ grid-template-columns:28px 1fr; gap:12px; }
   .value-chip{ padding:9px 10px 9px 13px; }
 }
+
+
+/* ===== Touche de marque : signe final rouge, comme sur la bannière ===== */
+.brand-dot{
+  color:var(--red);
+}
+
+/* ===== Cadrage des phrases : lignes équilibrées, aucun mot seul sur une ligne ===== */
+h1,h2,h3,
+.large,.results-intro,.contact-intro,.governance-title,
+.article-dek,.blog-feature-quote,.article-cta p,.blog-cta p,
+.chip-ask,.stat-bottom,.service-tie{
+  text-wrap:balance;
+}
+
+p,li,dd,blockquote{
+  text-wrap:pretty;
+}
