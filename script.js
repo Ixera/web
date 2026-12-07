@@ -214,10 +214,10 @@ var heroVariants = {
         leadEn: "We track the key roles in your portfolio companies\nand prepare your options."
       },
       {
-        titleFr: "La direction doit évoluer avec le plan.",
+        titleFr: "L’équipe de direction évolue avec le plan.",
         titleEn: "Leadership teams must evolve with the plan.",
-        leadFr: "Nous renforçons l’équipe de vos participations\npour soutenir la création de valeur.",
-        leadEn: "We strengthen leadership across your portfolio\nto support value creation."
+        leadFr: "Nous ajustons l’équipe de vos participations\nau rythme de la création de valeur.",
+        leadEn: "We align leadership teams across your portfolio\nwith the pace of value creation."
       }
     ]
   }
