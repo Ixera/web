@@ -4047,3 +4047,15 @@ p,li,dd,blockquote{
   border-radius:4px;
 }
 .hero-dots + .value-line{ margin-top:12px; }
+
+/* ===== Hero, ordinateur : la phrase sous le titre est le deuxième niveau de lecture ===== */
+/* Taille posée (27 px sur un portable courant), deux lignes coupées au sens, 20 px sous le titre. Le script veille à ne pas dépasser le titre. */
+@media(min-width:981px){
+  .hero h1{ margin-bottom:20px; }
+  .hero-lead{
+    font-size:clamp(23px,1.76vw,30px);
+    font-weight:400;
+    line-height:1.4;
+    letter-spacing:-.012em;
+  }
+}

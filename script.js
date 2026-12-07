@@ -175,26 +175,27 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun. Phrase sous le titre : une ligne sur ordinateur.
+  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun.
+  // Phrase sous le titre : deux lignes sur ordinateur, coupées au sens (\n) : ce qu’on fait, puis le reste.
   pdg: {
     messages: [
       {
         titleFr: "Une stratégie vaut l’équipe qui l’exécute.",
         titleEn: "A strategy needs the right team.",
-        leadFr: "Nous recrutons les dirigeants qu’il vous faut et anticipons vos prochains besoins.",
-        leadEn: "We recruit the executives you need and anticipate what comes next."
+        leadFr: "Nous recrutons les dirigeants qu’il vous faut\net anticipons vos prochains besoins.",
+        leadEn: "We recruit the executives you need\nand anticipate what comes next."
       },
       {
         titleFr: "Un dirigeant clé pourrait partir demain.",
         titleEn: "A key executive could leave tomorrow.",
-        leadFr: "Nous suivons vos postes clés et préparons vos options avant toute urgence.",
-        leadEn: "We track your key roles and prepare your options before urgency sets in."
+        leadFr: "Nous suivons vos postes clés\net préparons vos options avant toute urgence.",
+        leadEn: "We track your key roles\nand prepare your options before urgency sets in."
       },
       {
         titleFr: "Votre prochain dirigeant réussit déjà ailleurs.",
         titleEn: "Your next executive is thriving elsewhere.",
-        leadFr: "Nous cartographions le marché des dirigeants et entretenons nos relations en continu.",
-        leadEn: "We map the executive market and keep our relationships active year-round."
+        leadFr: "Nous cartographions le marché des dirigeants\net entretenons nos relations en continu.",
+        leadEn: "We continuously map the executive market\nand keep our relationships active."
       }
     ]
   },
@@ -203,20 +204,20 @@ var heroVariants = {
       {
         titleFr: "Un plan d’investissement vaut l’équipe qui l’exécute.",
         titleEn: "An investment plan needs the right team.",
-        leadFr: "Nous vous aidons à maîtriser le risque managérial, de l’entrée à la sortie.",
-        leadEn: "We help you manage leadership risk, from entry all the way to exit."
+        leadFr: "Nous vous aidons à maîtriser le risque managérial,\nde l’entrée à la sortie.",
+        leadEn: "We help you manage leadership risk,\nfrom entry all the way to exit."
       },
       {
         titleFr: "Un dirigeant clé pourrait partir trop tôt.",
         titleEn: "A key executive could leave too soon.",
-        leadFr: "Nous suivons les postes clés de vos participations et préparons vos options.",
-        leadEn: "We track the key roles in your portfolio companies and prepare your options."
+        leadFr: "Nous suivons les postes clés de vos participations\net préparons vos options.",
+        leadEn: "We track the key roles in your portfolio companies\nand prepare your options."
       },
       {
         titleFr: "La direction doit évoluer avec le plan.",
         titleEn: "Leadership teams must evolve with the plan.",
-        leadFr: "Nous renforçons la direction de vos participations pour soutenir la création de valeur.",
-        leadEn: "We strengthen the leadership of your portfolio companies to support value creation."
+        leadFr: "Nous renforçons l’équipe de vos participations\npour soutenir la création de valeur.",
+        leadEn: "We strengthen leadership across your portfolio\nto support value creation."
       }
     ]
   }
@@ -293,12 +294,12 @@ function fitHeroText(el, texts, opts) {
   el.style.fontSize = bestSize === null ? "" : bestSize + "px";
 }
 
-// Ordinateur : la phrase sous le titre tient sur une seule ligne et ne dépasse jamais la largeur du titre.
-// Même taille pour tous les messages : c’est la phrase la plus longue, par rapport à son titre, qui décide.
-// Si la taille tombait sous « minPx », on abandonne : la phrase garde sa taille d’origine, sur deux lignes.
-function fitHeroLead(title, lead, messages, lang, minPx) {
+// Ordinateur : la phrase sous le titre occupe deux lignes, coupées au sens dans les textes (\n).
+// Ici, une seule règle à faire respecter : aucune ligne plus large que son titre.
+// Si une phrase dépasse, on réduit un peu la taille de toutes (jusqu’à 85 %), pour garder la même partout.
+function fitHeroLead(title, lead, messages, lang) {
   lead.style.fontSize = "";
-  lead.style.maxWidth = "";
+  lead.style.maxWidth = "none";
   const base = parseFloat(getComputedStyle(lead).fontSize);
   if (!base) return;
   const widestLine = (el) => {
@@ -308,21 +309,17 @@ function fitHeroLead(title, lead, messages, lang, minPx) {
     Array.prototype.forEach.call(r.getClientRects(), (x) => { w = Math.max(w, x.width); });
     return w;
   };
-  const prevWs = lead.style.whiteSpace;
-  lead.style.whiteSpace = "nowrap";
-  let ratio = Infinity;
+  let ratio = 1;
   messages.forEach((m) => {
     title.textContent = lang === "en" ? m.titleEn : m.titleFr;
     lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
     const tw = widestLine(title), lw = widestLine(lead);
     if (tw && lw) ratio = Math.min(ratio, tw / lw);
   });
-  lead.style.whiteSpace = prevWs;
-  if (!isFinite(ratio)) return;
-  const size = Math.floor(Math.min(base, base * ratio * 0.995) * 2) / 2; // au demi-pixel, avec une petite marge
-  if (size < minPx) return;
-  lead.style.fontSize = size + "px";
-  lead.style.maxWidth = "none";
+  if (ratio < 1) {
+    const size = Math.max(base * 0.85, Math.floor(base * ratio * 0.995 * 2) / 2);
+    lead.style.fontSize = size + "px";
+  }
 }
 
 var heroFitKey = "";
@@ -348,9 +345,9 @@ function reserveHeroHeight(force) {
   if (force || key !== heroFitKey) {
     heroFitKey = key;
     const set = desktop ? heroVariants.pdg.messages.concat(heroVariants.invest.messages) : v.messages;
-    // Titre : deux lignes. Phrase sous le titre, sur ordinateur : une ligne, jamais plus large que le titre.
+    // Titre : deux lignes. Phrase sous le titre, sur ordinateur : deux lignes, jamais plus large que le titre.
     fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: 2 });
-    if (desktop) fitHeroLead(title, lead, set, lang, 14);
+    if (desktop) fitHeroLead(title, lead, set, lang);
     else {
       lead.style.maxWidth = "";
       fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), { floor: 0.88 });
