@@ -19,9 +19,9 @@ function getInitialLang() {
 // Texte affiché tel qu'écrit : continuité managériale traitée comme nom commun, sans MC ni TM.
 function renderText(el, text) {
   const t = text == null ? "" : text;
-  // Touche de marque : le signe final (point ou point d’interrogation) des grands titres est rouge
+  // Touche de marque : le point final des grands titres est rouge (jamais le point d’interrogation)
   if (el.hasAttribute("data-dot")) {
-    const m = t.match(/^([\s\S]*?)([.?!])\s*$/);
+    const m = t.match(/^([\s\S]*?)(\.)\s*$/);
     if (m) {
       el.textContent = m[1];
       const dot = document.createElement("span");
@@ -177,24 +177,24 @@ var heroVariants = {
   pdg: {
     messages: [
       {
-        titleFr: "Avez-vous les bonnes personnes aux bons postes de direction?",
-        titleEn: "Do you have the right people in the right leadership roles?",
-        leadFr: "Nous relions votre stratégie, votre équipe et le marché des dirigeants pour bâtir et renforcer l’équipe qu’il vous faut.",
-        leadEn: "We connect your strategy, your team and the executive market to build and reinforce the team you need."
+        titleFr: "Une stratégie vaut l’équipe qui l’exécute.",
+        titleEn: "A strategy is only as good as the team that executes it.",
+        leadFr: "Nous recrutons les dirigeants qu’il vous faut et anticipons vos prochains besoins.",
+        leadEn: "We recruit the executives you need and anticipate what comes next."
       },
       {
-        titleFr: "Et si un membre clé de votre équipe de direction partait demain?",
-        titleEn: "What if a key member of your leadership team left tomorrow?",
-        leadFr: "Nous suivons vos postes clés, la relève et le marché des dirigeants pour préparer vos options avant l’urgence.",
-        leadEn: "We track your key positions, succession and the executive market to prepare your options before urgency strikes."
+        titleFr: "Un dirigeant clé peut partir demain.",
+        titleEn: "A key executive can leave tomorrow.",
+        leadFr: "Nous suivons vos postes critiques, la relève et le marché pour préparer vos options avant l’urgence.",
+        leadEn: "We track your critical roles, succession and the market to prepare your options before it becomes urgent."
       }
     ]
   },
   invest: {
     messages: [
       {
-        titleFr: "Votre plan d’investissement est solide. L’équipe de direction l’est‑elle autant?",
-        titleEn: "Your investment plan is solid. Is the leadership team just as strong?",
+        titleFr: "Un plan d’investissement vaut l’équipe qui l’exécute.",
+        titleEn: "An investment plan is only as good as the team that executes it.",
         leadFr: "Nous contrôlons votre risque managérial,\nde l’entrée à la sortie.",
         leadEn: "We manage your leadership risk,\nfrom entry to exit."
       }
