@@ -4015,3 +4015,35 @@ p,li,dd,blockquote{
   transition:color .18s ease;
 }
 .footer-link:hover{ color:var(--red); }
+
+/* ===== Hero : traits de navigation entre les messages ===== */
+.hero-dots{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+.hero-dots[hidden]{ display:none; }
+.hero-dot{
+  appearance:none;
+  width:30px;
+  padding:11px 0;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+.hero-dot::before{
+  content:"";
+  display:block;
+  height:3px;
+  border-radius:2px;
+  background:rgba(17,17,15,.18);
+  transition:background .2s ease;
+}
+.hero-dot:hover::before{ background:rgba(17,17,15,.45); }
+.hero-dot.is-active::before{ background:var(--ink); }
+.hero-dot:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+  border-radius:4px;
+}
+.hero-dots + .value-line{ margin-top:12px; }

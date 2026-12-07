@@ -81,6 +81,7 @@ function setLang(lang) {
   localStorage.setItem("ixera-language", lang);
   if (typeof sizeAboutPortrait === "function") sizeAboutPortrait();
   if (typeof reserveHeroHeight === "function") reserveHeroHeight();
+  if (typeof renderHeroDots === "function") renderHeroDots();
 }
 
 setLang(getInitialLang());
@@ -171,8 +172,8 @@ approachToggles.forEach((toggle) => {
 });
 
 // Variantes du hero selon le rôle choisi (FR + EN)
-// Direction & Gouvernance alterne entre deux messages (fondu, 5 s chacun).
-// Investisseurs & Fonds affiche un seul message fixe.
+// Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
+// laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
   pdg: {
     messages: [
@@ -187,6 +188,12 @@ var heroVariants = {
         titleEn: "A key executive could leave tomorrow.",
         leadFr: "Nous suivons vos postes critiques, la relève et le marché pour préparer vos options avant l’urgence.",
         leadEn: "We track your critical roles, succession and the market to prepare your options before it becomes urgent."
+      },
+      {
+        titleFr: "Votre prochain dirigeant ne cherche peut\u2060-\u2060être pas d’emploi.", // trait d’union insécable : « peut-être » ne se coupe pas
+        titleEn: "Your next executive may not be looking for a job.",
+        leadFr: "Nous cartographions le marché et entretenons nos relations bien avant votre besoin.",
+        leadEn: "We map the market and nurture our relationships long before you need them."
       }
     ]
   },
@@ -197,16 +204,29 @@ var heroVariants = {
         titleEn: "An investment plan is only as good as the team that executes it.",
         leadFr: "Nous contrôlons votre risque managérial,\nde l’entrée à la sortie.",
         leadEn: "We manage your leadership risk,\nfrom entry to exit."
+      },
+      {
+        titleFr: "Un dirigeant clé pourrait partir au mauvais moment.",
+        titleEn: "A key executive could leave at the wrong time.",
+        leadFr: "Nous suivons les postes critiques de vos participations et préparons les options internes et externes avant l’urgence.",
+        leadEn: "We track the critical roles in your portfolio companies and prepare internal and external options before it becomes urgent."
+      },
+      {
+        titleFr: "L’équipe qui vous convainc n’est pas toujours celle qu’il vous faudra.",
+        titleEn: "The team that wins you over is not always the one you will need.",
+        leadFr: "Nous faisons évoluer la direction de vos participations selon leur plan de création de valeur.",
+        leadEn: "We evolve the leadership of your portfolio companies in line with their value creation plan."
       }
     ]
   }
 };
 
-const HERO_ROTATE_MS = 10000;  // durée d’affichage de chaque message
+const HERO_ROTATE_MS = 12000;  // durée d’affichage de chaque message
 const HERO_FADE_MS = 450;      // durée du fondu (doit suivre styles.css)
 var heroTimer = null;
 var heroIndex = 0;
 var heroRole = "pdg";
+var heroManual = false;        // le lecteur a pris le contrôle : plus d’alternance automatique
 
 function heroEls() {
   return {
@@ -223,16 +243,16 @@ function writeHeroMessage(m) {
   setLang(document.documentElement.lang === "en" ? "en" : "fr");
 }
 
-// Réserve, sur la colonne de texte, la hauteur du plus long message du profil:
-// le titre et le sous-titre coulent naturellement, mais la carte noire et la mise en page ne bougent pas.
+// Réserve, sur le bloc du message, la hauteur du plus long message du profil :
+// le titre et le sous-titre coulent naturellement, mais les traits, les bulles et la carte noire ne bougent pas.
 function reserveHeroHeight() {
   if (typeof heroVariants === "undefined") return;
   const { title, lead } = heroEls();
   if (!title || !lead) return;
-  const col = title.closest(".hero-copy") || title.parentElement;
-  if (!col) return;
+  const box = document.getElementById("heroMessage") || title.parentElement;
+  if (!box) return;
   const v = heroVariants[heroRole] || heroVariants.pdg;
-  col.style.minHeight = "";
+  box.style.minHeight = "";
   if (v.messages.length < 2) return;
   const lang = document.documentElement.lang === "en" ? "en" : "fr";
   const keepT = title.innerHTML, keepL = lead.innerHTML;
@@ -240,11 +260,39 @@ function reserveHeroHeight() {
   v.messages.forEach((m) => {
     title.textContent = lang === "en" ? m.titleEn : m.titleFr;
     lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
-    max = Math.max(max, col.offsetHeight);
+    max = Math.max(max, box.offsetHeight);
   });
   title.innerHTML = keepT;
   lead.innerHTML = keepL;
-  col.style.minHeight = max + "px";
+  box.style.minHeight = max + "px";
+}
+
+// Traits sous le message : un par message, le trait actif est foncé
+function renderHeroDots(active) {
+  const box = document.getElementById("heroDots");
+  if (!box || typeof heroVariants === "undefined") return;
+  const v = heroVariants[heroRole] || heroVariants.pdg;
+  const n = v.messages.length;
+  const en = document.documentElement.lang === "en";
+  const current = typeof active === "number" ? active : heroIndex;
+  box.hidden = n < 2;
+  box.setAttribute("aria-label", en ? "Opening messages" : "Messages d’accueil");
+  if (box.children.length !== n) {
+    box.textContent = "";
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "hero-dot";
+      b.addEventListener("click", () => showHeroMessage(i, true));
+      box.appendChild(b);
+    }
+  }
+  Array.prototype.forEach.call(box.children, (b, i) => {
+    const on = i === current;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-current", on ? "true" : "false");
+    b.setAttribute("aria-label", "Message " + (i + 1) + (en ? " of " : " de ") + n);
+  });
 }
 
 function stopHeroRotation() {
@@ -254,25 +302,66 @@ function stopHeroRotation() {
   if (lead) lead.classList.remove("is-fading");
 }
 
+// Affiche le message demandé (fondu). manual = le lecteur a cliqué ou glissé : l’alternance s’arrête.
+function showHeroMessage(index, manual) {
+  const v = heroVariants[heroRole];
+  if (!v) return;
+  const n = v.messages.length;
+  const target = ((index % n) + n) % n;
+  if (manual) heroManual = true;
+  stopHeroRotation();
+  renderHeroDots(target);
+  if (target === heroIndex) { scheduleHeroRotation(); return; }
+  const { title, lead } = heroEls();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swap = () => {
+    heroIndex = target;
+    writeHeroMessage(v.messages[heroIndex]);
+    if (title) title.classList.remove("is-fading");
+    if (lead) lead.classList.remove("is-fading");
+    scheduleHeroRotation();
+  };
+  if (reduce || !title || !lead) { swap(); return; }
+  title.classList.add("is-fading");
+  lead.classList.add("is-fading");
+  heroTimer = setTimeout(swap, HERO_FADE_MS);
+}
+
 function scheduleHeroRotation() {
   const v = heroVariants[heroRole];
-  if (!v || v.messages.length < 2) return;
-  heroTimer = setTimeout(() => {
-    const { title, lead } = heroEls();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const next = () => {
-      heroIndex = (heroIndex + 1) % v.messages.length;
-      writeHeroMessage(v.messages[heroIndex]);
-      if (title) title.classList.remove("is-fading");
-      if (lead) lead.classList.remove("is-fading");
-      scheduleHeroRotation();
-    };
-    if (reduce || !title || !lead) { next(); return; }
-    title.classList.add("is-fading");
-    lead.classList.add("is-fading");
-    heroTimer = setTimeout(next, HERO_FADE_MS);
-  }, HERO_ROTATE_MS);
+  if (heroManual || !v || v.messages.length < 2) return;
+  heroTimer = setTimeout(() => showHeroMessage(heroIndex + 1, false), HERO_ROTATE_MS);
 }
+
+// Contrôle du lecteur : flèches du clavier sur les traits, glissement du doigt sur le message
+(function () {
+  const dots = document.getElementById("heroDots");
+  if (dots) {
+    dots.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const n = dots.children.length;
+      const next = (heroIndex + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
+      showHeroMessage(next, true);
+      if (dots.children[next]) dots.children[next].focus();
+    });
+  }
+  const msg = document.getElementById("heroMessage");
+  if (!msg) return;
+  let x0 = null, y0 = null;
+  msg.addEventListener("touchstart", (e) => {
+    const t = e.changedTouches[0];
+    x0 = t.clientX; y0 = t.clientY;
+  }, { passive: true });
+  msg.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = y0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // défilement vertical : on laisse passer
+    showHeroMessage(heroIndex + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+})();
 
 // Textes qui varient selon le profil ailleurs dans la page (carte noire, Services).
 // Chaque élément porte data-fr-pdg / data-en-pdg et data-fr-invest / data-en-invest.
@@ -294,12 +383,14 @@ function applyRole(role) {
   const v = heroVariants[heroRole];
   applyRoleVariants(heroRole);
   writeHeroMessage(v.messages[0]);
+  renderHeroDots();
   reserveHeroHeight();
   scheduleHeroRotation();
 }
 
 // Au chargement: message 1 du profil Direction & Gouvernance, puis alternance
 window.addEventListener("load", () => {
+  renderHeroDots();
   reserveHeroHeight();
   scheduleHeroRotation();
 });
