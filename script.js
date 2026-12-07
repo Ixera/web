@@ -350,6 +350,46 @@ if (distinctionOpen && distinctionOverlay) {
   });
 }
 
+// ===== BULLES DU HERO : trois fenêtres (postes clés, méthodologie, continuité) =====
+(function () {
+  const chips = document.querySelectorAll("[data-chip]");
+  const overlays = document.querySelectorAll(".chip-overlay");
+  if (!chips.length || !overlays.length) return;
+  let lastChip = null;
+
+  function closeChips(restoreFocus) {
+    overlays.forEach((o) => { o.hidden = true; });
+    document.body.style.overflow = "";
+    if (restoreFocus && lastChip) lastChip.focus();
+    lastChip = null;
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const overlay = document.getElementById("chip-" + chip.dataset.chip);
+      if (!overlay) return;
+      lastChip = chip;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      const close = overlay.querySelector(".distinction-close");
+      if (close) close.focus();
+    });
+  });
+
+  overlays.forEach((overlay) => {
+    overlay.addEventListener("click", (e) => {
+      const closer = e.target.closest("[data-chip-close]");
+      if (e.target === overlay) closeChips(true);
+      // Un lien (ex. vers la section Approche) ferme la fenêtre sans ramener le focus sur la bulle
+      else if (closer) closeChips(closer.tagName !== "A");
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.querySelector(".chip-overlay:not([hidden])")) closeChips(true);
+  });
+})();
+
 // ===== POP-UP MISSION ET VISION =====
 const mvOverlay = document.getElementById("mvOverlay");
 const mvClose = document.getElementById("mvClose");

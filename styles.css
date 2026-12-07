@@ -221,21 +221,55 @@ a{
 .value-line{
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
+  gap:8px;
   margin-top:28px;
   max-width:780px;
 }
 
-.value-line span{
+.value-chip{
   display:inline-flex;
   align-items:center;
+  gap:7px;
   border:1px solid var(--line);
   background:#fffaf6;
   border-radius:999px;
-  padding:10px 14px;
+  padding:9px 8px 9px 12px;
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+
+.value-chip-plus{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--red);
+  color:#fff;
+  font-style:normal;
   font-size:14px;
   font-weight:800;
-  color:var(--ink);
+  line-height:1;
+  flex:none;
+}
+
+@media(hover:hover) and (pointer:fine){
+  .value-chip:hover{
+    border-color:var(--red);
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(17,17,15,.10);
+  }
+}
+
+.value-chip:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:2px;
 }
 
 .hero-actions{
@@ -3651,4 +3685,142 @@ footer{
   .chart-narrow{ display:block; }
   .chart-head strong{ font-size:17.5px; }
   .chart-tip{ top:20px; min-width:160px; font-size:12.5px; }
+}
+
+
+/* ===== Fenêtres des trois bulles du hero ===== */
+.distinction-modal.chip-modal{
+  width:min(100%,680px);
+  padding:clamp(24px,3vw,38px);
+}
+
+#chip-methode .chip-modal{
+  width:min(100%,780px);
+}
+
+.distinction-modal.chip-modal h2{
+  margin:0 0 14px;
+  padding-right:44px;
+  font-size:clamp(26px,2.8vw,36px);
+  line-height:1.06;
+  letter-spacing:-.04em;
+}
+
+.chip-modal .eyebrow{
+  margin:0 0 14px;
+  padding-right:44px;
+}
+
+.chip-intro{
+  margin:0 0 22px;
+  font-size:16px;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+.chip-roles{
+  margin:0;
+  border-top:1px solid var(--ink);
+}
+
+.chip-role{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:6px 20px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.chip-role dt{
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+}
+
+.chip-role dd{
+  margin:0;
+  font-size:15px;
+  line-height:1.45;
+  color:#3b3a36;
+}
+
+.chip-steps{
+  list-style:none;
+  margin:8px 0 0;
+  padding:0;
+  border-top:1px solid var(--ink);
+}
+
+.chip-step{
+  display:grid;
+  grid-template-columns:30px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.chip-step-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--red);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+
+.chip-step strong{
+  display:block;
+  font-size:15.5px;
+  font-weight:800;
+  line-height:1.3;
+  color:var(--ink);
+}
+
+.chip-step p{
+  margin:3px 0 0;
+  font-size:14.5px;
+  line-height:1.45;
+  color:var(--muted);
+}
+
+.chip-figure{
+  margin:6px 0 10px;
+  font-size:clamp(72px,11vw,120px);
+  font-weight:900;
+  line-height:.9;
+  letter-spacing:-.06em;
+  color:var(--red);
+}
+
+.distinction-modal.chip-modal h2.chip-figure-text{
+  max-width:520px;
+  font-size:clamp(22px,2.4vw,28px);
+  line-height:1.18;
+  letter-spacing:-.03em;
+  padding-right:0;
+}
+
+.chip-ask{
+  margin:0 0 24px;
+  font-size:20px;
+  font-weight:800;
+  color:var(--ink);
+}
+
+.chip-source{
+  margin:26px 0 0;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+@media(max-width:640px){
+  .chip-role{ grid-template-columns:1fr; gap:2px; padding:11px 0; }
+  .chip-step{ grid-template-columns:28px 1fr; gap:12px; }
+  .value-chip{ padding:9px 10px 9px 13px; }
 }

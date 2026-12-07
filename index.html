@@ -140,23 +140,20 @@
 </p>
 
 <div class="value-line">
-  <span
-    data-fr="Évaluer vos postes clés."
-    data-en="Assess your key positions.">
-    Évaluer vos postes clés.
-  </span>
+  <button type="button" class="value-chip" data-chip="postes" aria-haspopup="dialog">
+    <span data-fr="Évaluer vos postes clés." data-en="Assess your key positions.">Évaluer vos postes clés.</span>
+    <i class="value-chip-plus" aria-hidden="true">+</i>
+  </button>
 
-  <span
-    data-fr="Recruter les bons dirigeants."
-    data-en="Recruit the right executives.">
-    Recruter les bons dirigeants.
-  </span>
+  <button type="button" class="value-chip" data-chip="methode" aria-haspopup="dialog">
+    <span data-fr="Recruter les bons dirigeants." data-en="Recruit the right executives.">Recruter les bons dirigeants.</span>
+    <i class="value-chip-plus" aria-hidden="true">+</i>
+  </button>
 
-  <span
-    data-fr="Protéger votre continuité."
-    data-en="Protect your continuity.">
-    Protéger votre continuité.
-  </span>
+  <button type="button" class="value-chip" data-chip="continuite" aria-haspopup="dialog">
+    <span data-fr="Protéger votre continuité." data-en="Protect your continuity.">Protéger votre continuité.</span>
+    <i class="value-chip-plus" aria-hidden="true">+</i>
+  </button>
 </div>
 
       </div>
@@ -370,6 +367,54 @@
       </div>
     </div>
 
+  </div>
+</div>
+
+<!-- ===== Fenêtres des trois bulles du hero ===== -->
+<div class="distinction-overlay chip-overlay" id="chip-postes" hidden>
+  <div class="distinction-modal chip-modal" role="dialog" aria-modal="true" aria-labelledby="chipPostesTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <p class="eyebrow" data-fr="Évaluer vos postes clés" data-en="Assess your key positions">Évaluer vos postes clés</p>
+    <h2 id="chipPostesTitle" data-fr="Les postes dont votre stratégie dépend." data-en="The roles your strategy depends on.">Les postes dont votre stratégie dépend.</h2>
+    <p class="chip-intro" data-fr="Direction ou vice-présidence : le titre change d’une entreprise à l’autre. Le rôle clé reste le même." data-en="Director, vice-president or chief officer: titles vary from one company to the next. The key role stays the same.">Direction ou vice-présidence : le titre change d’une entreprise à l’autre. Le rôle clé reste le même.</p>
+    <dl class="chip-roles">
+      <div class="chip-role"><dt data-fr="Direction générale" data-en="Executive leadership">Direction générale</dt><dd data-fr="PDG, direction générale, relève et reprise d’entreprise" data-en="CEO, general manager, succession and business transfer">PDG, direction générale, relève et reprise d’entreprise</dd></div>
+      <div class="chip-role"><dt data-fr="Finances" data-en="Finance">Finances</dt><dd data-fr="direction des finances, vice-présidence Finances" data-en="finance director, VP Finance, CFO">direction des finances, vice-présidence Finances</dd></div>
+      <div class="chip-role"><dt data-fr="Opérations" data-en="Operations">Opérations</dt><dd data-fr="direction des opérations, direction d’usine, vice-présidence Opérations" data-en="operations director, plant manager, VP Operations">direction des opérations, direction d’usine, vice-présidence Opérations</dd></div>
+      <div class="chip-role"><dt data-fr="Ventes et marketing" data-en="Sales and marketing">Ventes et marketing</dt><dd data-fr="direction des ventes, direction du développement des affaires, vice-présidence Ventes" data-en="sales director, business development director, VP Sales">direction des ventes, direction du développement des affaires, vice-présidence Ventes</dd></div>
+      <div class="chip-role"><dt data-fr="Ressources humaines" data-en="Human resources">Ressources humaines</dt><dd data-fr="direction ou vice-présidence" data-en="director or vice-president">direction ou vice-présidence</dd></div>
+      <div class="chip-role"><dt data-fr="Technologies" data-en="Technology">Technologies</dt><dd data-fr="direction ou vice-présidence TI" data-en="IT director or vice-president">direction ou vice-présidence TI</dd></div>
+      <div class="chip-role"><dt data-fr="Gouvernance" data-en="Governance">Gouvernance</dt><dd data-fr="conseil d’administration, présidence du conseil" data-en="board of directors, board chair">conseil d’administration, présidence du conseil</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="distinction-overlay chip-overlay" id="chip-methode" hidden>
+  <div class="distinction-modal chip-modal" role="dialog" aria-modal="true" aria-labelledby="chipMethodeTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <p class="eyebrow" data-fr="Recruter les bons dirigeants" data-en="Recruit the right executives">Recruter les bons dirigeants</p>
+    <h2 id="chipMethodeTitle" data-fr="Notre méthodologie, en sept étapes." data-en="Our methodology, in seven steps.">Notre méthodologie, en sept étapes.</h2>
+    <ol class="chip-steps">
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">1</span><div><strong data-fr="Diagnostic stratégique" data-en="Strategic diagnostic">Diagnostic stratégique</strong><p data-fr="Contexte d’affaires, capacités de management requises, profil recherché et critères d’évaluation." data-en="Business context, required leadership capabilities, target profile and assessment criteria.">Contexte d’affaires, capacités de management requises, profil recherché et critères d’évaluation.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">2</span><div><strong data-fr="Cartographie du marché, appuyée par Claude (IA)" data-en="Market mapping, supported by Claude (AI)">Cartographie du marché, appuyée par Claude (IA)</strong><p data-fr="Secteurs, organisations et bassins de talents pertinents. Dirigeants ciblés et priorisés." data-en="Relevant sectors, organizations and talent pools. Executives identified and prioritized.">Secteurs, organisations et bassins de talents pertinents. Dirigeants ciblés et priorisés.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">3</span><div><strong data-fr="Approche directe et confidentielle" data-en="Direct, confidential approach">Approche directe et confidentielle</strong><p data-fr="Entrevues exploratoires pour valider le parcours, les motivations et l’intérêt réel." data-en="Exploratory interviews to validate background, motivations and genuine interest.">Entrevues exploratoires pour valider le parcours, les motivations et l’intérêt réel.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">4</span><div><strong data-fr="Évaluation structurée" data-en="Structured assessment">Évaluation structurée</strong><p data-fr="Expérience, leadership, jugement et capacité d’exécution. Un sommaire stratégique pour chaque finaliste." data-en="Experience, leadership, judgment and ability to execute. A strategic summary for each finalist.">Expérience, leadership, jugement et capacité d’exécution. Un sommaire stratégique pour chaque finaliste.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">5</span><div><strong data-fr="Liste courte de trois à cinq candidats" data-en="Shortlist of three to five candidates">Liste courte de trois à cinq candidats</strong><p data-fr="Analyse comparative des profils selon les critères établis." data-en="Comparative analysis of profiles against the agreed criteria.">Analyse comparative des profils selon les critères établis.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">6</span><div><strong data-fr="Offre et validation finale" data-en="Offer and final validation">Offre et validation finale</strong><p data-fr="Vérification des antécédents, prises de références et appui à la conclusion de l’offre." data-en="Background checks, reference checks and support in closing the offer.">Vérification des antécédents, prises de références et appui à la conclusion de l’offre.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">7</span><div><strong data-fr="Intégration et suivi" data-en="Onboarding and follow-up">Intégration et suivi</strong><p data-fr="Suivis après l’embauche, avec vous et la personne retenue." data-en="Post-hire follow-ups with you and the person selected.">Suivis après l’embauche, avec vous et la personne retenue.</p></div></li>
+    </ol>
+  </div>
+</div>
+
+<div class="distinction-overlay chip-overlay" id="chip-continuite" hidden>
+  <div class="distinction-modal chip-modal chip-modal--stat" role="dialog" aria-modal="true" aria-labelledby="chipContinuiteTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <p class="eyebrow" data-fr="Protéger votre continuité" data-en="Protect your continuity">Protéger votre continuité</p>
+    <p class="chip-figure" data-fr="14&nbsp;%" data-en="14%">14&nbsp;%</p>
+    <h2 id="chipContinuiteTitle" class="chip-figure-text" data-fr="Seulement 14&nbsp;% des PDG croient avoir les leaders qu’il faut pour exécuter leur stratégie." data-en="Only 14% of CEOs believe they have the leadership talent to execute their strategy.">Seulement 14&nbsp;% des PDG croient avoir les leaders qu’il faut pour exécuter leur stratégie.</h2>
+    <p class="chip-ask" data-fr="Et vous?" data-en="What about you?">Et vous?</p>
+    <a class="service-more" href="#approche" data-chip-close data-fr="Notre approche en 4 étapes" data-en="Our approach in 4 steps">Notre approche en 4 étapes</a>
+    <p class="chip-source" data-fr="Source : DDI, The Conference Board et EY, Global Leadership Forecast 2018." data-en="Source: DDI, The Conference Board and EY, Global Leadership Forecast 2018.">Source : DDI, The Conference Board et EY, Global Leadership Forecast 2018.</p>
   </div>
 </div>
 
