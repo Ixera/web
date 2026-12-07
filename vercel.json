@@ -1,0 +1,64 @@
+{
+  "redirects": [
+    {
+      "source": "/ixerasitefinal/blogue/en",
+      "destination": "/blogue/en/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitefinal/blogue",
+      "destination": "/blogue/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitefinal/blogue/:path+",
+      "destination": "/blogue/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitefinal/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerablogue/blogue/en",
+      "destination": "/blogue/en/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerablogue/blogue",
+      "destination": "/blogue/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerablogue/blogue/:path+",
+      "destination": "/blogue/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/ixerablogue/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitecomplet/blogue/en",
+      "destination": "/blogue/en/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitecomplet/blogue",
+      "destination": "/blogue/",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitecomplet/blogue/:path+",
+      "destination": "/blogue/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/ixerasitecomplet/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

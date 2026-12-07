@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ixera | Blog</title>
+    <link>https://www.ixera.ca/blogue/en/</link>
+    <description>Short columns by Jean-François Lavigne on leadership continuity, executive search and the leadership teams that carry strategy.</description>
+    <language>en-ca</language>
+    <atom:link href="https://www.ixera.ca/blogue/en/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 19:40:10 +0000</lastBuildDate>
+    <image>
+      <url>https://www.ixera.ca/assets/ixera-logo.png</url>
+      <title>Ixera | Blog</title>
+      <link>https://www.ixera.ca/blogue/en/</link>
+    </image>
+    <item>
+      <title>You’ve built the right leadership team. Now what?</title>
+      <link>https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>The team that convinces you to invest may not be the team the business needs tomorrow. Leadership risk for investors, citing La Caisse, Investissement Québec, AlixPartners, Novacap and Meloche Group.</description>
+    </item>
+    <item>
+      <title>Nvidia and the Cost of Dependency</title>
+      <link>https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Jensen Huang leaves Nvidia. The stock drops as much as 14% within minutes. The products did not change. Only the person at the top did. That is the cost of dependency.</description>
+    </item>
+    <item>
+      <title>Nvidia and the Risk of Depending on a Single Leader</title>
+      <link>https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Nvidia has named no successor to Jensen Huang. Why succession for key roles must be prepared before it becomes urgent.</description>
+    </item>
+    <item>
+      <title>Building the Future in a Time of Turbulence</title>
+      <link>https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html</guid>
+      <pubDate>Wed, 26 Feb 2025 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>In uncertainty, aligning the right leaders with the right roles is the most immediate lever to build stronger organizations.</description>
+    </item>
+    <item>
+      <title>Boss, the headhunting season is over</title>
+      <link>https://www.ixera.ca/blogue/en/headhunting-season-is-over.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/headhunting-season-is-over.html</guid>
+      <pubDate>Sat, 15 Jun 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Twenty years around executive recruitment led me to one conclusion: headhunting is broken. Time for the executive search strategist.</description>
+    </item>
+  </channel>
+</rss>

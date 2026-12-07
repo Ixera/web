@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Ixera | Blogue</title>
+    <link>https://www.ixera.ca/blogue/</link>
+    <description>Chroniques de Jean-François Lavigne sur la continuité managériale et le recrutement de cadres. Pour les PDG, conseils, propriétaires et investisseurs.</description>
+    <language>fr-ca</language>
+    <atom:link href="https://www.ixera.ca/blogue/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 19:40:10 +0000</lastBuildDate>
+    <image>
+      <url>https://www.ixera.ca/assets/ixera-logo.png</url>
+      <title>Ixera | Blogue</title>
+      <link>https://www.ixera.ca/blogue/</link>
+    </image>
+    <item>
+      <title>BlackBerry : quand le succès devient un piège</title>
+      <link>https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>De BlackBerry à WhatsApp, une réflexion sur les choix stratégiques, la gouvernance et la capacité des équipes de direction à transformer l’entreprise.</description>
+    </item>
+    <item>
+      <title>Bien s’entourer, et après?</title>
+      <link>https://www.ixera.ca/blogue/bien-sentourer.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/bien-sentourer.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>L’équipe qui vous convainc d’investir n’est pas toujours celle dont l’entreprise aura besoin demain. Le risque managérial vu par l’investisseur, en référence à La Caisse, Investissement Québec, AlixPartners, Novacap et Groupe Meloche.</description>
+    </item>
+    <item>
+      <title>Nvidia et le prix de la dépendance</title>
+      <link>https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Jensen Huang quitte Nvidia. L’action perd jusqu’à 14% en quelques minutes. Les produits n’ont pas changé. Seule la personne à sa tête a changé. C’est le prix de la dépendance.</description>
+    </item>
+    <item>
+      <title>Nvidia et le risque de dépendre d’un seul dirigeant</title>
+      <link>https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Nvidia n’a désigné aucun successeur à Jensen Huang. Pourquoi la relève des postes clés doit se préparer avant l’urgence.</description>
+    </item>
+    <item>
+      <title>Bâtir l'avenir du Québec en période de turbulence</title>
+      <link>https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html</guid>
+      <pubDate>Wed, 26 Feb 2025 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Face à l'incertitude, aligner les bons talents aux bonnes fonctions est le levier le plus immédiat pour bâtir des organisations plus fortes.</description>
+    </item>
+    <item>
+      <title>IA et RH, le duo stratégique de l'avenir</title>
+      <link>https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html</guid>
+      <pubDate>Thu, 14 Nov 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>L'IA redéfinit chaque fonction de management. Pourquoi les RH doivent devenir un acteur stratégique central pour une intégration éthique et efficace de l'IA.</description>
+    </item>
+    <item>
+      <title>Le recrutement, un pilier de l'exécution stratégique</title>
+      <link>https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html</guid>
+      <pubDate>Mon, 09 Sep 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Une entreprise ne peut exécuter sa stratégie sans les bonnes personnes aux bons postes. Pourquoi le recrutement de cadres est une activité stratégique, jamais à déléguer.</description>
+    </item>
+    <item>
+      <title>Patron, la saison de chasse de têtes est terminée</title>
+      <link>https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html</guid>
+      <pubDate>Fri, 12 Apr 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Vingt ans dans le recrutement de cadres, une conclusion: la chasse de têtes est brisée. Place au stratège en recherche de cadres.</description>
+    </item>
+  </channel>
+</rss>
