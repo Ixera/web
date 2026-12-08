@@ -188,8 +188,8 @@ var heroVariants = {
       {
         titleFr: "La complémentarité fait\nla force d’une équipe.",
         titleEn: "Complementarity is\nthe strength of a team.",
-        leadFr: "Nous évaluons chaque dirigeant autant\npour ses qualités que pour sa contribution collective.",
-        leadEn: "We assess each executive as much for their qualities\nas for their contribution to the team."
+        leadFr: "Nous évaluons chaque dirigeant autant pour\nses qualités que pour sa contribution collective.",
+        leadEn: "We assess each executive as much for\ntheir qualities as for their contribution to the team."
       },
       {
         titleFr: "Les besoins de demain\nne sont pas ceux d’hier.",
@@ -204,8 +204,8 @@ var heroVariants = {
       {
         titleFr: "Chaque investissement\nrepose sur une équipe.",
         titleEn: "Every investment\nrests on a team.",
-        leadFr: "Nous recrutons les dirigeants\ncapables de porter votre plan de création de valeur.",
-        leadEn: "We recruit the executives\nable to carry your value creation plan."
+        leadFr: "Nous recrutons les dirigeants capables\nde porter votre plan de création de valeur.",
+        leadEn: "We recruit the executives able\nto carry your value creation plan."
       },
       {
         titleFr: "Chaque mois compte dans\nun plan d’investissement.",
