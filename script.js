@@ -303,13 +303,22 @@ function writeHeroMessage(m) {
 
 // Nombre de lignes réellement affichées par un élément de texte
 function heroLineCount(el) {
+  // Seulement les boîtes de texte (pas celles des éléments, dont la hauteur varie selon la police),
+  // et deux boîtes sont sur la même ligne si leurs centres sont à moins d’une demi-hauteur.
+  const mids = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const r = document.createRange();
-  r.selectNodeContents(el);
-  const tops = [];
-  Array.prototype.forEach.call(r.getClientRects(), (x) => {
-    if (x.width > 2 && !tops.some((y) => Math.abs(y - x.top) < 6)) tops.push(x.top);
-  });
-  return tops.length;
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.textContent.trim()) continue;
+    r.selectNodeContents(node);
+    Array.prototype.forEach.call(r.getClientRects(), (x) => {
+      if (x.width < 2) return;
+      const mid = x.top + x.height / 2;
+      if (!mids.some((y) => Math.abs(y - mid) < x.height / 2)) mids.push(mid);
+    });
+  }
+  return mids.length;
 }
 
 // Ajuste la taille d’un texte du hero pour que tous les messages prennent le même nombre de lignes.
