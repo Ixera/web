@@ -1123,12 +1123,12 @@ sup.tm{
 .about-copy p.about-signature{
   margin-top:24px;
   color:var(--ink);
-  font-size:clamp(17px,1.34vw,21px);
+  font-size:17px;
   font-weight:700;
-  line-height:1.45;
-  letter-spacing:-.02em;
+  line-height:1.5;
+  letter-spacing:-.01em;
 }
-.about-signature span{ display:block; }
+.about-signature span{ display:inline; white-space:nowrap; }
 
 .about-copy .mv-buttons{
   margin-top:14px;
