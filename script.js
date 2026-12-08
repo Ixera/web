@@ -17,6 +17,19 @@ function getInitialLang() {
 }
 
 // Texte affiché tel qu'écrit : continuité managériale traitée comme nom commun, sans MC ni TM.
+// « | » dans un titre : coupure de ligne sur téléphone seulement (sur ordinateur, un simple espace).
+function appendWithBreaks(el, text) {
+  text.split("|").forEach((part, k) => {
+    if (k) {
+      el.appendChild(document.createTextNode(" "));
+      const br = document.createElement("br");
+      br.className = "mbr";
+      el.appendChild(br);
+    }
+    el.appendChild(document.createTextNode(part));
+  });
+}
+
 function renderText(el, text) {
   const t = text == null ? "" : text;
   // Titre en deux tons (haut de page) : première ligne légère et grise, la suite en gras
@@ -26,11 +39,11 @@ function renderText(el, text) {
       el.textContent = "";
       const light = document.createElement("span");
       light.className = "title-light";
-      light.textContent = t.slice(0, i);
+      appendWithBreaks(light, t.slice(0, i));
       el.appendChild(light);
       const rest = t.slice(i + 1);
       const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(\.)\s*$/) : null;
-      el.appendChild(document.createTextNode(m ? m[1] : rest));
+      appendWithBreaks(el, m ? m[1] : rest);
       if (m) {
         const dot = document.createElement("span");
         dot.className = "brand-dot";
@@ -52,6 +65,7 @@ function renderText(el, text) {
       return;
     }
   }
+  if (t.indexOf("|") >= 0) { el.textContent = ""; appendWithBreaks(el, t); return; }
   el.textContent = t;
 }
 
@@ -222,44 +236,44 @@ var heroVariants = {
   pdg: {
     messages: [
       {
-        titleFr: "Votre stratégie et votre équipe\ndoivent évoluer ensemble.",
-        titleEn: "Your strategy and team\nmust evolve together.",
-        leadFr: "Nous recrutons des dirigeants qui contribuent\nà vos ambitions et renforcent votre équipe.",
-        leadEn: "We recruit executives who will contribute\nto your ambitions and strengthen your team."
+        titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
+        titleEn: "Your strategy|and team\nmust evolve|together.",
+        leadFr: "Nous recrutons des dirigeants|qui contribuent\nà vos ambitions|et renforcent votre équipe.",
+        leadEn: "We recruit executives who will|contribute\nto your ambitions|and strengthen your team."
       },
       {
-        titleFr: "La complémentarité fait\nla force d’une équipe.",
-        titleEn: "A team’s strength lies\nin its complementarity.",
-        leadFr: "Nous évaluons chaque dirigeant autant pour\nses qualités que pour sa contribution collective.",
-        leadEn: "We assess each executive for their qualities\nas much as for their contribution to the team."
+        titleFr: "Une équipe|est plus forte\nquand chacun|complète l’autre.",
+        titleEn: "A team’s|strength lies\nin its|complementarity.",
+        leadFr: "Nous évaluons chaque dirigeant|autant pour\nses qualités|que pour sa contribution collective.",
+        leadEn: "We assess each executive|for their qualities\nas much as|for their contribution to the team."
       },
       {
-        titleFr: "Les besoins de demain\nne sont pas ceux d’hier.",
-        titleEn: "Tomorrow’s needs\nare not yesterday’s.",
-        leadFr: "Notre connaissance du marché des dirigeants\nvous aide à préparer vos prochaines décisions.",
-        leadEn: "Our knowledge of the executive market\nhelps you prepare your next decisions."
+        titleFr: "Les besoins|de demain\nne sont pas|ceux d’hier.",
+        titleEn: "Tomorrow’s|needs\nare not|yesterday’s.",
+        leadFr: "Notre connaissance du marché|des dirigeants\nvous aide à préparer|vos prochaines décisions.",
+        leadEn: "Our knowledge of the executive|market\nhelps you prepare|your next decisions."
       }
     ]
   },
   invest: {
     messages: [
       {
-        titleFr: "Chaque investissement\nrepose sur une équipe.",
-        titleEn: "Every investment\nrests on a team.",
-        leadFr: "Nous recrutons les dirigeants capables\nde porter votre plan de création de valeur.",
-        leadEn: "We recruit the executives who can\ndeliver on your value creation plan."
+        titleFr: "Chaque|investissement\nrepose sur|une équipe.",
+        titleEn: "Every|investment\nrests on|a team.",
+        leadFr: "Nous recrutons les dirigeants|capables\nde porter votre plan|de création de valeur.",
+        leadEn: "We recruit the executives|who can\ndeliver on|your value creation plan."
       },
       {
-        titleFr: "Dans un plan d’investissement,\nchaque mois compte.",
-        titleEn: "In an investment plan,\nevery month counts.",
-        leadFr: "Nous éclairons vos décisions de management\nà chaque étape de la période de détention.",
-        leadEn: "We inform your management decisions\nat every stage of the holding period."
+        titleFr: "Dans un plan|d’investissement,\nchaque mois|compte.",
+        titleEn: "In an|investment plan,\nevery month|counts.",
+        leadFr: "Nous éclairons vos décisions|de management\nà chaque étape|de la période de détention.",
+        leadEn: "We inform your management|decisions\nat every stage|of the holding period."
       },
       {
-        titleFr: "Le risque managérial\nse gère dans le temps.",
-        titleEn: "Managing leadership risk\nis an ongoing responsibility.",
-        leadFr: "Nous vous aidons à anticiper les vulnérabilités\nqui pourraient compromettre votre rendement.",
-        leadEn: "We help you anticipate vulnerabilities\nthat could compromise your return."
+        titleFr: "Le risque|managérial\nse gère dans|le temps.",
+        titleEn: "Managing|leadership risk\nis an ongoing|responsibility.",
+        leadFr: "Nous vous aidons à anticiper|les vulnérabilités\nqui pourraient|compromettre votre rendement.",
+        leadEn: "We help you anticipate|vulnerabilities\nthat could|compromise your return."
       }
     ]
   }
@@ -320,7 +334,7 @@ function fitHeroText(el, texts, opts) {
       max = Math.max(max, n);
       min = Math.min(min, n);
     });
-    return [desktop && max > lines ? 1 : 0, opts.equalize === false ? 0 : max - min];
+    return [(desktop || opts.strict) && max > lines ? 1 : 0, opts.equalize === false ? 0 : max - min];
   };
   let best = measure(), bestSize = null;
   if (best[0] === 0 && best[1] === 0) return; // déjà bon à la taille d’origine
@@ -354,7 +368,7 @@ function fitHeroLead(title, lead, messages, lang) {
   let ratio = 1;
   messages.forEach((m) => {
     renderText(title, lang === "en" ? m.titleEn : m.titleFr);
-    lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
+    renderText(lead, lang === "en" ? m.leadEn : m.leadFr);
     const tw = widestLine(title), lw = widestLine(lead);
     if (tw && lw) ratio = Math.min(ratio, tw / lw);
   });
@@ -387,20 +401,24 @@ function reserveHeroHeight(force) {
   if (force || key !== heroFitKey) {
     heroFitKey = key;
     const set = desktop ? heroVariants.pdg.messages.concat(heroVariants.invest.messages) : v.messages;
-    // Titre : deux lignes. Phrase sous le titre, sur ordinateur : deux lignes, jamais plus large que le titre.
-    // Téléphone : le titre garde sa taille; le nombre de lignes peut varier d’un message à l’autre (la hauteur est réservée plus bas).
-    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: 2, equalize: desktop });
+    const all = heroVariants.pdg.messages.concat(heroVariants.invest.messages);
+    // Titre : ordinateur et tablette, deux lignes. Téléphone (moins de 600 px), quatre lignes coupées à la main (« | »).
+    // Une seule taille pour les six titres; elle baisse seulement si une ligne ne tient pas dans la largeur.
+    const narrow = window.matchMedia("(max-width: 599px)").matches;
+    fitHeroText(title, all.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: narrow ? 4 : 2, strict: true, equalize: false });
     if (desktop) fitHeroLead(title, lead, set, lang);
     else {
       lead.style.maxWidth = "";
-      fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), { floor: 0.88 });
+      // Téléphone : trois lignes coupées à la main, une seule taille pour les six phrases. Tablette : même nombre de lignes.
+      if (narrow) fitHeroText(lead, all.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), { floor: 0.88, lines: 3, strict: true, equalize: false });
+      else fitHeroText(lead, set.map((m) => (lang === "en" ? m.leadEn : m.leadFr)), { floor: 0.88 });
     }
   }
 
   let max = 0;
   v.messages.forEach((m) => {
     renderText(title, lang === "en" ? m.titleEn : m.titleFr);
-    lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
+    renderText(lead, lang === "en" ? m.leadEn : m.leadFr);
     max = Math.max(max, box.offsetHeight);
   });
   title.innerHTML = keepT;

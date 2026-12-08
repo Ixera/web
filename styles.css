@@ -4230,6 +4230,9 @@ footer .footer-nav a{
   color:inherit;
 }
 #heroTitle{ font-weight:800; }
+/* Coupures « | » des titres du haut de page : téléphone seulement */
+@media(min-width:600px){ #heroTitle .mbr, #heroLead .mbr{ display:none; } }
+@media(max-width:899px){ #heroLead{ text-wrap:balance; } }
 
 /* À propos : le lien « Ce qui nous guide » reste aligné à gauche avec le texte, même sur téléphone */
 .about-copy .mv-buttons{ text-align:left; }
