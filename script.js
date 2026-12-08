@@ -103,7 +103,28 @@ function setLang(lang) {
   if (typeof sizeAboutPortrait === "function") sizeAboutPortrait();
   if (typeof reserveHeroHeight === "function") reserveHeroHeight();
   if (typeof renderHeroDots === "function") renderHeroDots();
+  if (typeof fitServicesTitle === "function") fitServicesTitle();
 }
+
+// Titre de la section Services : sur ordinateur, chaque phrase tient sur une ligne.
+// Si la première phrase dépasse la colonne, le titre rapetisse juste assez (police du lecteur mesurée sur place).
+function fitServicesTitle() {
+  const t = document.querySelector(".services-title");
+  if (!t) return;
+  t.style.fontSize = "";
+  t.classList.remove("is-wrapping");
+  const light = t.querySelector(".title-light");
+  if (!light || !window.matchMedia("(min-width: 900px)").matches) return;
+  const base = parseFloat(getComputedStyle(t).fontSize);
+  const need = Math.max(light.scrollWidth, t.scrollWidth), have = t.clientWidth;
+  if (!base || need <= have) return;
+  const size = Math.floor(base * (have / need) * 0.99 * 2) / 2;
+  // Trop petit : on garde la taille normale et on laisse la phrase passer à la ligne
+  if (size < 28) t.classList.add("is-wrapping");
+  else t.style.fontSize = size + "px";
+}
+window.addEventListener("resize", fitServicesTitle);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitServicesTitle);
 
 setLang(getInitialLang());
 

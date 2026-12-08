@@ -3800,6 +3800,13 @@ p,li,dd,blockquote{
 
 /* ===== Services : sobre et calme. Surtitre discret, titre en gras, lien texte rouge ===== */
 .section-copy .services-title{ font-weight:800; }
+.service-layout > .section-copy{ min-width:0; }
+@media(min-width:900px){
+  .section-copy .services-title,
+  .section-copy .services-title .title-light{ white-space:nowrap; text-wrap:nowrap; }
+  .section-copy .services-title.is-wrapping,
+  .section-copy .services-title.is-wrapping .title-light{ white-space:normal; text-wrap:balance; }
+}
 .section-copy .services-two{
   gap:clamp(22px,2.6vw,36px);
   margin:44px 0 0;
@@ -3818,7 +3825,7 @@ p,li,dd,blockquote{
   font-weight:500;
   line-height:1.4;
   letter-spacing:-.005em;
-  color:var(--muted);
+  color:#3f3c37;
   text-wrap:balance;
 }
 .section-copy .services-two .service-name{
