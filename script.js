@@ -229,8 +229,8 @@ var heroVariants = {
         leadEn: "We recruit the executives able\nto carry your value creation plan."
       },
       {
-        titleFr: "Chaque mois compte dans\nun plan d’investissement.",
-        titleEn: "Every month counts\nin an investment plan.",
+        titleFr: "Dans un plan d’investissement,\nchaque mois compte.",
+        titleEn: "In an investment plan,\nevery month counts.",
         leadFr: "Nous éclairons vos décisions de management\nà chaque étape de la période de détention.",
         leadEn: "We inform your management decisions\nat every stage of the holding period."
       },

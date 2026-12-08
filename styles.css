@@ -4223,6 +4223,6 @@ footer .footer-nav a{
   display:block;
   text-wrap:balance;
   font-weight:400;
-  color:#6b6964;
+  color:inherit;
 }
 #heroTitle{ font-weight:800; }
