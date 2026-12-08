@@ -1119,13 +1119,12 @@ sup.tm{
   letter-spacing:-.018em;
 }
 
-/* Signature : trois lignes, en gras italique, un peu plus petites que le texte */
+/* Signature : trois lignes, en gras, un peu plus petites que le texte */
 .about-copy p.about-signature{
   margin-top:24px;
   color:var(--ink);
   font-size:clamp(17px,1.34vw,21px);
   font-weight:700;
-  font-style:italic;
   line-height:1.45;
   letter-spacing:-.02em;
 }
@@ -1209,7 +1208,7 @@ sup.tm{
   height:26px;
   margin-top:6px;
   border-radius:6px;
-  background:#0a66c2;
+  background:var(--ink);
   color:#fff;
   transition:background .18s ease,transform .18s ease;
 }
@@ -1218,7 +1217,7 @@ sup.tm{
   height:13px;
 }
 .about-in:hover{
-  background:#004182;
+  background:#3f3c37;
   transform:translateY(-1px);
 }
 /* Écran moyen : les portraits passent sous le texte, pour garder une colonne de texte confortable */
@@ -4231,3 +4230,6 @@ footer .footer-nav a{
   color:inherit;
 }
 #heroTitle{ font-weight:800; }
+
+/* À propos : le lien « Ce qui nous guide » reste aligné à gauche avec le texte, même sur téléphone */
+.about-copy .mv-buttons{ text-align:left; }
