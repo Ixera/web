@@ -4250,7 +4250,8 @@ footer .footer-nav a{
 /* ===== Titres de section : une seule taille, une seule graisse, partout (Services, Résultats, Dirigeants) ===== */
 .section-copy .large,
 .results-intro,
-.leaders-title{
+.leaders-title,
+.about-title{
   font-size:clamp(30px,3vw,46px);
   font-weight:800;
   line-height:1.06;
@@ -4259,5 +4260,12 @@ footer .footer-nav a{
 @media(max-width:640px){
   .section-copy .large,
   .results-intro,
-  .leaders-title{ font-size:29px; }
+  .leaders-title,
+  .about-title{ font-size:29px; }
+}
+
+/* À propos : titre de section, même style que les autres */
+.about-title{
+  margin:0 0 22px;
+  color:var(--ink);
 }
