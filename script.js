@@ -175,49 +175,49 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Titres : 6 mots (Direction) et 7 mots (Investisseur), deux lignes chacun, coupées au sens (\n).
-  // Phrase sous le titre : deux lignes sur ordinateur, coupées au sens (\n) : ce qu’on fait, puis le reste.
+  // Six messages, un rôle chacun : stratégie, complémentarité, anticipation / création de valeur, temps, risque.
+  // Titres et phrases sur deux lignes, coupées au sens (\n). Aucune ligne de phrase plus large que son titre (voir fitHeroLead).
   pdg: {
     messages: [
       {
-        titleFr: "Votre stratégie vaut\nl’équipe qui l’exécute.",
-        titleEn: "Your strategy needs\nthe right team.",
-        leadFr: "Nous bâtissons votre équipe de direction\net anticipons vos prochains besoins.",
-        leadEn: "We build your leadership team\nand anticipate what comes next."
+        titleFr: "Votre stratégie et\nvotre équipe vont de pair.",
+        titleEn: "Your strategy and\nyour team go hand in hand.",
+        leadFr: "Nous recrutons des dirigeants qui contribuent\nà vos ambitions et renforcent votre équipe.",
+        leadEn: "We recruit executives who contribute\nto your ambitions and strengthen your team."
       },
       {
-        titleFr: "Votre meilleur dirigeant\npourrait partir demain.",
-        titleEn: "Your best executive\ncould leave tomorrow.",
-        leadFr: "Nous suivons vos postes clés\net préparons vos options avant l’urgence.",
-        leadEn: "We track your key roles and prepare your options\nbefore urgency strikes."
+        titleFr: "La complémentarité fait\nla force d’une équipe.",
+        titleEn: "Complementarity is\nthe strength of a team.",
+        leadFr: "Nous évaluons chaque dirigeant autant\npour ses qualités que pour sa contribution collective.",
+        leadEn: "We assess each executive as much for their qualities\nas for their contribution to the team."
       },
       {
-        titleFr: "Votre prochain dirigeant\nréussit déjà ailleurs.",
-        titleEn: "Your next executive\nis thriving elsewhere.",
-        leadFr: "Nous cartographions le marché des dirigeants\net entretenons nos relations en continu.",
-        leadEn: "We continuously map the executive market\nand keep our relationships active."
+        titleFr: "Les besoins de demain\nne sont pas ceux d’hier.",
+        titleEn: "Tomorrow’s needs\nare not yesterday’s.",
+        leadFr: "Notre connaissance du marché des dirigeants\nvous aide à préparer vos prochaines décisions.",
+        leadEn: "Our knowledge of the executive market\nhelps you prepare your next decisions."
       }
     ]
   },
   invest: {
     messages: [
       {
-        titleFr: "Votre rendement dépend\nde l’équipe de direction.",
-        titleEn: "Your return depends\non the leadership team.",
-        leadFr: "Nous vous aidons à maîtriser le risque managérial,\nde l’entrée à la sortie.",
-        leadEn: "We help you manage leadership risk,\nfrom entry all the way to exit."
+        titleFr: "Chaque investissement\nrepose sur une équipe.",
+        titleEn: "Every investment\nrests on a team.",
+        leadFr: "Nous recrutons les dirigeants\ncapables de porter votre plan de création de valeur.",
+        leadEn: "We recruit the executives\nable to carry your value creation plan."
       },
       {
-        titleFr: "Un seul départ pourrait\nretarder votre sortie.",
-        titleEn: "A single departure\ncould delay your exit.",
-        leadFr: "Nous suivons les postes clés de vos participations\net préparons vos options.",
-        leadEn: "We track the key roles in your portfolio companies\nand prepare your options."
+        titleFr: "Chaque mois compte dans\nun plan d’investissement.",
+        titleEn: "Every month counts\nin an investment plan.",
+        leadFr: "Nous éclairons vos décisions de management\nà chaque étape de la période de détention.",
+        leadEn: "We inform your management decisions\nat every stage of the holding period."
       },
       {
-        titleFr: "L’équipe qui vous a convaincu devra évoluer.",
-        titleEn: "The team that convinced you must evolve.",
-        leadFr: "Nous ajustons l’équipe de vos participations\nau rythme de la création de valeur.",
-        leadEn: "We align leadership teams across your portfolio\nwith the pace of value creation."
+        titleFr: "Le risque managérial\nse gère dans le temps.",
+        titleEn: "Leadership risk\nis managed over time.",
+        leadFr: "Nous vous aidons à anticiper les vulnérabilités\nqui pourraient compromettre votre rendement.",
+        leadEn: "We help you anticipate the vulnerabilities\nthat could compromise your return."
       }
     ]
   }
