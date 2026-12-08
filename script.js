@@ -225,13 +225,13 @@ var heroVariants = {
         titleFr: "Votre stratégie et votre équipe\ndoivent évoluer ensemble.",
         titleEn: "Your strategy and your team\nmust evolve together.",
         leadFr: "Nous recrutons des dirigeants qui contribuent\nà vos ambitions et renforcent votre équipe.",
-        leadEn: "We recruit executives who contribute\nto your ambitions and strengthen your team."
+        leadEn: "We recruit executives who will contribute\nto your ambitions and strengthen your team."
       },
       {
         titleFr: "La complémentarité fait\nla force d’une équipe.",
         titleEn: "Complementarity is\nthe strength of a team.",
         leadFr: "Nous évaluons chaque dirigeant autant pour\nses qualités que pour sa contribution collective.",
-        leadEn: "We assess each executive as much for\ntheir qualities as for their contribution to the team."
+        leadEn: "We assess each executive for their qualities\nas much as for their contribution to the team."
       },
       {
         titleFr: "Les besoins de demain\nne sont pas ceux d’hier.",
@@ -259,7 +259,7 @@ var heroVariants = {
         titleFr: "Le risque managérial\nse gère dans le temps.",
         titleEn: "Leadership risk\nis managed over time.",
         leadFr: "Nous vous aidons à anticiper les vulnérabilités\nqui pourraient compromettre votre rendement.",
-        leadEn: "We help you anticipate the vulnerabilities\nthat could compromise your return."
+        leadEn: "We help you anticipate vulnerabilities\nthat could compromise your return."
       }
     ]
   }
