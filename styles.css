@@ -4233,3 +4233,16 @@ footer .footer-nav a{
 
 /* À propos : le lien « Ce qui nous guide » reste aligné à gauche avec le texte, même sur téléphone */
 .about-copy .mv-buttons{ text-align:left; }
+
+/* Mission, vision et valeurs : petits titres rouges discrets, sans pastille */
+.mv-modal-grid--trio .mv-modal-tag{
+  display:block;
+  background:none;
+  color:var(--red);
+  padding:0;
+  border-radius:0;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.14em;
+  margin-bottom:12px;
+}
