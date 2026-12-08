@@ -223,13 +223,13 @@ var heroVariants = {
     messages: [
       {
         titleFr: "Votre stratégie et votre équipe\ndoivent évoluer ensemble.",
-        titleEn: "Your strategy and your team\nmust evolve together.",
+        titleEn: "Your strategy and team\nmust evolve together.",
         leadFr: "Nous recrutons des dirigeants qui contribuent\nà vos ambitions et renforcent votre équipe.",
         leadEn: "We recruit executives who will contribute\nto your ambitions and strengthen your team."
       },
       {
         titleFr: "La complémentarité fait\nla force d’une équipe.",
-        titleEn: "Complementarity is\nthe strength of a team.",
+        titleEn: "A team’s strength lies\nin its complementarity.",
         leadFr: "Nous évaluons chaque dirigeant autant pour\nses qualités que pour sa contribution collective.",
         leadEn: "We assess each executive for their qualities\nas much as for their contribution to the team."
       },
@@ -247,7 +247,7 @@ var heroVariants = {
         titleFr: "Chaque investissement\nrepose sur une équipe.",
         titleEn: "Every investment\nrests on a team.",
         leadFr: "Nous recrutons les dirigeants capables\nde porter votre plan de création de valeur.",
-        leadEn: "We recruit the executives able\nto carry your value creation plan."
+        leadEn: "We recruit the executives who can\ndeliver on your value creation plan."
       },
       {
         titleFr: "Dans un plan d’investissement,\nchaque mois compte.",
@@ -257,7 +257,7 @@ var heroVariants = {
       },
       {
         titleFr: "Le risque managérial\nse gère dans le temps.",
-        titleEn: "Leadership risk\nis managed over time.",
+        titleEn: "Managing leadership risk\nis an ongoing responsibility.",
         leadFr: "Nous vous aidons à anticiper les vulnérabilités\nqui pourraient compromettre votre rendement.",
         leadEn: "We help you anticipate vulnerabilities\nthat could compromise your return."
       }
@@ -320,7 +320,7 @@ function fitHeroText(el, texts, opts) {
       max = Math.max(max, n);
       min = Math.min(min, n);
     });
-    return [desktop && max > lines ? 1 : 0, max - min];
+    return [desktop && max > lines ? 1 : 0, opts.equalize === false ? 0 : max - min];
   };
   let best = measure(), bestSize = null;
   if (best[0] === 0 && best[1] === 0) return; // déjà bon à la taille d’origine
@@ -388,7 +388,8 @@ function reserveHeroHeight(force) {
     heroFitKey = key;
     const set = desktop ? heroVariants.pdg.messages.concat(heroVariants.invest.messages) : v.messages;
     // Titre : deux lignes. Phrase sous le titre, sur ordinateur : deux lignes, jamais plus large que le titre.
-    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: 2 });
+    // Téléphone : le titre garde sa taille; le nombre de lignes peut varier d’un message à l’autre (la hauteur est réservée plus bas).
+    fitHeroText(title, set.map((m) => (lang === "en" ? m.titleEn : m.titleFr)), { floor: 0.8, lines: 2, equalize: desktop });
     if (desktop) fitHeroLead(title, lead, set, lang);
     else {
       lead.style.maxWidth = "";
