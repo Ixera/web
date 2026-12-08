@@ -190,6 +190,33 @@
   </url>
 
   <url>
+    <loc>https://www.ixera.ca/blogue/moi-administrateur-pourquoi-pas.html</loc>
+    <lastmod>2019-09-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/moi-administrateur-pourquoi-pas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/moi-administrateur-pourquoi-pas.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/un-pour-tous-tous-pour-un.html</loc>
+    <lastmod>2019-03-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/un-pour-tous-tous-pour-un.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/un-pour-tous-tous-pour-un.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/apres-moi-le-deluge.html</loc>
+    <lastmod>2018-04-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/apres-moi-le-deluge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/apres-moi-le-deluge.html"/>
+  </url>
+
+  <url>
     <loc>https://www.ixera.ca/confidentialite.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
