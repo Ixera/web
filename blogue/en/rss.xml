@@ -6,12 +6,20 @@
     <description>Short columns by Jean-François Lavigne on leadership continuity, executive search and the leadership teams that carry strategy.</description>
     <language>en-ca</language>
     <atom:link href="https://www.ixera.ca/blogue/en/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 19:40:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image>
       <url>https://www.ixera.ca/assets/ixera-logo.png</url>
       <title>Ixera | Blog</title>
       <link>https://www.ixera.ca/blogue/en/</link>
     </image>
+    <item>
+      <title>BlackBerry: When Success Becomes a Trap</title>
+      <link>https://www.ixera.ca/blogue/en/blackberry-when-success-becomes-a-trap.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/blackberry-when-success-becomes-a-trap.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>From BlackBerry to WhatsApp, a reflection on strategic choices, governance and the ability of leadership teams to transform a company.</description>
+    </item>
     <item>
       <title>You’ve built the right leadership team. Now what?</title>
       <link>https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html</link>
@@ -43,6 +51,22 @@
       <pubDate>Wed, 26 Feb 2025 12:00:00 +0000</pubDate>
       <dc:creator>Jean-François Lavigne</dc:creator>
       <description>In uncertainty, aligning the right leaders with the right roles is the most immediate lever to build stronger organizations.</description>
+    </item>
+    <item>
+      <title>AI and HR, the Strategic Duo of the Future</title>
+      <link>https://www.ixera.ca/blogue/en/ai-and-hr-the-strategic-duo-of-the-future.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/ai-and-hr-the-strategic-duo-of-the-future.html</guid>
+      <pubDate>Thu, 14 Nov 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>AI will redefine every management function, from IT to marketing. To capture its value without bearing its risks, HR must become a central strategic player, guardian of culture and ethics.</description>
+    </item>
+    <item>
+      <title>Executive Recruitment Is a Pillar of Strategic Execution</title>
+      <link>https://www.ixera.ca/blogue/en/executive-recruitment-a-pillar-of-strategic-execution.html</link>
+      <guid isPermaLink="true">https://www.ixera.ca/blogue/en/executive-recruitment-a-pillar-of-strategic-execution.html</guid>
+      <pubDate>Mon, 09 Sep 2024 12:00:00 +0000</pubDate>
+      <dc:creator>Jean-François Lavigne</dc:creator>
+      <description>Why executive recruitment is a management decision at the heart of strategic execution, and a governance responsibility.</description>
     </item>
     <item>
       <title>Boss, the headhunting season is over</title>

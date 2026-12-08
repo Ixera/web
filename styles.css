@@ -4273,3 +4273,9 @@ footer .footer-nav a{
 @media(min-width:1201px){
   .about-side{ padding-top:calc(2 * 1.06 * clamp(30px,3vw,46px) + 22px); }
 }
+
+/* Blogue : l'en-tête part du même bord gauche que la carte À la une, à toutes les largeurs */
+.blog-page .blog-hero{
+  padding-left:clamp(24px,5vw,94px);
+  padding-right:clamp(24px,5vw,94px);
+}

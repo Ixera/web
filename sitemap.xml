@@ -4,109 +4,49 @@
 
   <url>
     <loc>https://www.ixera.ca/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.ixera.ca/blogue/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/"/>
   </url>
 
   <url>
     <loc>https://www.ixera.ca/blogue/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/"/>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/"/>
   </url>
 
   <url>
-    <loc>https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/blackberry-when-success-becomes-a-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html"/>
   </url>
 
   <url>
-    <loc>https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <loc>https://www.ixera.ca/blogue/en/blackberry-when-success-becomes-a-trap.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html</loc>
-    <lastmod>2025-02-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html</loc>
-    <lastmod>2025-02-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html</loc>
-    <lastmod>2024-11-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html</loc>
-    <lastmod>2024-09-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html</loc>
-    <lastmod>2024-04-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/headhunting-season-is-over.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/en/headhunting-season-is-over.html</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/headhunting-season-is-over.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html"/>
-  </url>
-
-  <url>
-    <loc>https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/blackberry-when-success-becomes-a-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html"/>
   </url>
 
   <url>
@@ -116,6 +56,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
   </url>
 
   <url>
@@ -123,24 +64,145 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
     <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/bien-sentourer.html"/>
   </url>
 
   <url>
-    <loc>https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
   </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-cost-of-dependency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/nvidia-sans-son-pdg-ce-que-linterim-nous-apprend.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/nvidia-and-the-risk-of-depending-on-a-single-leader.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/nvidia-et-le-risque-de-dependre-dun-seul-dirigeant.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html</loc>
+    <lastmod>2025-02-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html</loc>
+    <lastmod>2025-02-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/building-the-future-in-a-time-of-turbulence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/batir-lavenir-du-quebec-en-periode-de-turbulence.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html</loc>
+    <lastmod>2024-11-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/ai-and-hr-the-strategic-duo-of-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/ai-and-hr-the-strategic-duo-of-the-future.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/ai-and-hr-the-strategic-duo-of-the-future.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/ia-et-rh-le-duo-strategique-de-lavenir.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/executive-recruitment-a-pillar-of-strategic-execution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/executive-recruitment-a-pillar-of-strategic-execution.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/executive-recruitment-a-pillar-of-strategic-execution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/le-recrutement-un-pilier-de-lexecution-strategique.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html</loc>
+    <lastmod>2024-04-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/headhunting-season-is-over.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.ixera.ca/blogue/en/headhunting-season-is-over.html</loc>
+    <lastmod>2024-06-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/blogue/en/headhunting-season-is-over.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/blogue/chasse-de-tetes-terminee.html"/>
+  </url>
+
   <url>
     <loc>https://www.ixera.ca/confidentialite.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/confidentialite.html"/>
   </url>
   <url>
     <loc>https://www.ixera.ca/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fr-ca" href="https://www.ixera.ca/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ixera.ca/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ixera.ca/confidentialite.html"/>
   </url>
 </urlset>
