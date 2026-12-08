@@ -1112,11 +1112,11 @@ sup.tm{
 
 .about-copy p:not(.eyebrow){
   max-width:none;
-  margin:0 0 16px;
+  margin:0 0 14px;
   color:#343029;
-  font-size:clamp(20px,1.58vw,25px);
-  line-height:1.45;
-  letter-spacing:-.018em;
+  font-size:clamp(18px,1.35vw,21px); /* même texte que la section Dirigeants */
+  line-height:1.5;
+  letter-spacing:-.015em;
 }
 
 /* Signature : trois lignes, en gras, un peu plus petites que le texte */
