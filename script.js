@@ -265,7 +265,7 @@ var heroVariants = {
   }
 };
 
-const HERO_ROTATE_MS = 12000;  // durée d’affichage de chaque message
+const HERO_ROTATE_MS = 6000;  // durée d’affichage de chaque message
 const HERO_FADE_MS = 450;      // durée du fondu (doit suivre styles.css)
 var heroTimer = null;
 var heroIndex = 0;
