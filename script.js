@@ -182,8 +182,8 @@ var heroVariants = {
       {
         titleFr: "Votre stratégie vaut\nl’équipe qui l’exécute.",
         titleEn: "Your strategy needs\nthe right team.",
-        leadFr: "Nous recrutons les dirigeants qu’il vous faut\net anticipons vos prochains besoins.",
-        leadEn: "We recruit the executives you need\nand anticipate what comes next."
+        leadFr: "Nous bâtissons votre équipe de direction\net anticipons vos prochains besoins.",
+        leadEn: "We build your leadership team\nand anticipate what comes next."
       },
       {
         titleFr: "Votre meilleur dirigeant\npourrait partir demain.",
@@ -866,3 +866,13 @@ if (mvOverlay) {
   if (lt) lt.addEventListener("click", function () { setTimeout(fitBrandDesc, 40); });
   fitBrandDesc();
 })();
+
+// ===== Section Dirigeants : le bouton ouvre le formulaire avec « Dirigeant | Carrière » déjà choisi =====
+document.querySelectorAll("[data-contact-role]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    setTimeout(() => {
+      const sel = document.querySelector('#contactForm select[name="role"]');
+      if (sel) sel.value = btn.dataset.contactRole;
+    }, 0);
+  });
+});
