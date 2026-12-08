@@ -4217,3 +4217,12 @@ footer .footer-nav a{
   font-size:1em;
   font-weight:400;
 }
+
+/* Titre du haut de page en deux tons, comme les bannières LinkedIn */
+#heroTitle .title-light{
+  display:block;
+  text-wrap:balance;
+  font-weight:300;
+  color:#8c8781;
+  letter-spacing:-.02em;
+}

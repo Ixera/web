@@ -19,6 +19,27 @@ function getInitialLang() {
 // Texte affiché tel qu'écrit : continuité managériale traitée comme nom commun, sans MC ni TM.
 function renderText(el, text) {
   const t = text == null ? "" : text;
+  // Titre en deux tons (haut de page) : première ligne légère et grise, la suite en gras
+  if (el.hasAttribute("data-two-tone")) {
+    const i = t.indexOf("\n");
+    if (i >= 0) {
+      el.textContent = "";
+      const light = document.createElement("span");
+      light.className = "title-light";
+      light.textContent = t.slice(0, i);
+      el.appendChild(light);
+      const rest = t.slice(i + 1);
+      const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(\.)\s*$/) : null;
+      el.appendChild(document.createTextNode(m ? m[1] : rest));
+      if (m) {
+        const dot = document.createElement("span");
+        dot.className = "brand-dot";
+        dot.textContent = m[2];
+        el.appendChild(dot);
+      }
+      return;
+    }
+  }
   // Touche de marque : le point final des grands titres est rouge (jamais le point d’interrogation)
   if (el.hasAttribute("data-dot")) {
     const m = t.match(/^([\s\S]*?)(\.)\s*$/);
@@ -273,7 +294,7 @@ function fitHeroText(el, texts, opts) {
   const measure = () => {
     let max = 0, min = Infinity;
     texts.forEach((t) => {
-      el.textContent = t;
+      renderText(el, t);
       const n = heroLineCount(el);
       max = Math.max(max, n);
       min = Math.min(min, n);
@@ -311,7 +332,7 @@ function fitHeroLead(title, lead, messages, lang) {
   };
   let ratio = 1;
   messages.forEach((m) => {
-    title.textContent = lang === "en" ? m.titleEn : m.titleFr;
+    renderText(title, lang === "en" ? m.titleEn : m.titleFr);
     lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
     const tw = widestLine(title), lw = widestLine(lead);
     if (tw && lw) ratio = Math.min(ratio, tw / lw);
@@ -356,7 +377,7 @@ function reserveHeroHeight(force) {
 
   let max = 0;
   v.messages.forEach((m) => {
-    title.textContent = lang === "en" ? m.titleEn : m.titleFr;
+    renderText(title, lang === "en" ? m.titleEn : m.titleFr);
     lead.textContent = lang === "en" ? m.leadEn : m.leadFr;
     max = Math.max(max, box.offsetHeight);
   });
