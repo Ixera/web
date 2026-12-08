@@ -56,8 +56,8 @@ function setLang(lang) {
     metaDescription.setAttribute(
       "content",
       lang === "fr"
-        ? "Votre stratégie dépend de quelques postes clés. Ixera gère ce risque, du recrutement de dirigeants à la continuité de votre équipe de direction."
-        : "Your strategy depends on a few key roles. Ixera manages that risk, from executive recruitment to the continuity of your leadership team."
+        ? "Votre stratégie dépend de quelques postes clés. Ixera vous aide à anticiper, du recrutement de dirigeants à la continuité de votre équipe de direction."
+        : "Your strategy depends on a few key roles. Ixera helps you anticipate, from executive search to the continuity of your leadership team."
     );
   }
   const ogTitle = document.querySelector('meta[property="og:title"]');
