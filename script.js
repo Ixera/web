@@ -119,8 +119,8 @@ function fitServicesTitle() {
   const need = Math.max(light.scrollWidth, t.scrollWidth), have = t.clientWidth;
   if (!base || need <= have) return;
   const size = Math.floor(base * (have / need) * 0.99 * 2) / 2;
-  // Trop petit : on garde la taille normale et on laisse la phrase passer à la ligne
-  if (size < 28) t.classList.add("is-wrapping");
+  // Même taille que les autres titres de section : on rapetisse d’au plus 5 %, sinon la phrase passe à la ligne
+  if (size < base * 0.95) t.classList.add("is-wrapping");
   else t.style.fontSize = size + "px";
 }
 window.addEventListener("resize", fitServicesTitle);

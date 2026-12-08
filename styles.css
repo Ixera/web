@@ -4246,3 +4246,18 @@ footer .footer-nav a{
   letter-spacing:.14em;
   margin-bottom:12px;
 }
+
+/* ===== Titres de section : une seule taille, une seule graisse, partout (Services, Résultats, Dirigeants) ===== */
+.section-copy .large,
+.results-intro,
+.leaders-title{
+  font-size:clamp(30px,3vw,46px);
+  font-weight:800;
+  line-height:1.06;
+  letter-spacing:-.052em;
+}
+@media(max-width:640px){
+  .section-copy .large,
+  .results-intro,
+  .leaders-title{ font-size:29px; }
+}
