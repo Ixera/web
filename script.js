@@ -201,8 +201,8 @@ var heroVariants = {
   pdg: {
     messages: [
       {
-        titleFr: "Votre stratégie et\nvotre équipe vont de pair.",
-        titleEn: "Your strategy and\nyour team go hand in hand.",
+        titleFr: "Stratégie et équipe\nvont de pair.",
+        titleEn: "Strategy and team\nmove as one.",
         leadFr: "Nous recrutons des dirigeants qui contribuent\nà vos ambitions et renforcent votre équipe.",
         leadEn: "We recruit executives who contribute\nto your ambitions and strengthen your team."
       },
