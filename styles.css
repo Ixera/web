@@ -4271,7 +4271,10 @@ footer .footer-nav a{
 .about-title{
   margin:0 0 22px;
   color:var(--ink);
+  transition:opacity .45s ease; /* alternance des deux titres (script.js) */
 }
+.about-title.is-fading{ opacity:0; }
+@media (prefers-reduced-motion: reduce){ .about-title{ transition:none; } }
 /* Les photos commencent à la hauteur du texte, sous le titre */
 @media(min-width:1201px){
   .about-side{ padding-top:calc(2 * 1.06 * clamp(30px,3vw,46px) + 22px); }

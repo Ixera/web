@@ -946,3 +946,41 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
     }, 0);
   });
 });
+
+// À propos : le titre alterne entre deux messages, au même rythme que le haut de page.
+// La hauteur est réservée pour le plus haut des deux : le texte en dessous ne bouge pas.
+(function () {
+  const el = document.getElementById("aboutTitle");
+  if (!el) return;
+  const titles = [
+    { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
+    { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
+  ];
+  let i = 0;
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
+  const show = (k) => {
+    el.dataset.fr = titles[k].fr;
+    el.dataset.en = titles[k].en;
+    renderText(el, titles[k][lang()]);
+  };
+  const reserve = () => {
+    el.style.minHeight = "";
+    let h = 0;
+    titles.forEach((t, k) => { renderText(el, t[lang()]); h = Math.max(h, el.getBoundingClientRect().height); });
+    el.style.minHeight = Math.ceil(h) + "px";
+    show(i);
+  };
+  const next = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const k = (i + 1) % titles.length;
+    if (reduce) { i = k; show(i); return; }
+    el.classList.add("is-fading");
+    setTimeout(() => { i = k; show(i); el.classList.remove("is-fading"); }, HERO_FADE_MS);
+  };
+  reserve();
+  setInterval(next, HERO_ROTATE_MS);
+  window.addEventListener("resize", reserve);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+  if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));
+})();
+
