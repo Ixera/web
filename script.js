@@ -220,7 +220,11 @@ const approachToggles = document.querySelectorAll(".approach-toggle");
 approachToggles.forEach((toggle) => {
   toggle.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
+    // Ordinateur : les quatre boîtes s’ouvrent ensemble (elles sont côte à côte).
+    // Téléphone et tablette (une boîte par rangée) : chaque + n’ouvre que sa boîte.
+    const together = window.matchMedia("(min-width: 981px)").matches;
     approachToggles.forEach((item) => {
+      if (!together && item !== toggle) return;
       const detail = item.closest(".approach-step").querySelector(".approach-detail");
       item.setAttribute("aria-expanded", String(open));
       if (detail) detail.hidden = !open;
@@ -1159,5 +1163,12 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   window.addEventListener("resize", center);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(center);
   document.querySelectorAll("#langToggle, .hero-role").forEach((b) => b.addEventListener("click", () => setTimeout(center, 60)));
+})();
+
+// Menu du téléphone : il se referme dès qu’on choisit un lien.
+(function () {
+  const cb = document.getElementById("nav-toggle");
+  if (!cb) return;
+  document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => { cb.checked = false; }));
 })();
 
