@@ -57,7 +57,8 @@ function renderText(el, text) {
   if (el.hasAttribute("data-dot")) {
     const m = t.match(/^([\s\S]*?)(\.)\s*$/);
     if (m) {
-      el.textContent = m[1];
+      el.textContent = "";
+      appendWithBreaks(el, m[1]);
       const dot = document.createElement("span");
       dot.className = "brand-dot";
       dot.textContent = m[2];
