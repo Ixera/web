@@ -4412,7 +4412,7 @@ footer .footer-nav a{
 /* À propos : traits de navigation sous le titre qui alterne */
 .about-dots{ margin:-8px 0 18px; }
 /* Le premier trait (« ixera est née… ») est plus long : c'est le message principal */
-.about-dots .hero-dot:first-child{ width:54px; }
+.about-dots .hero-dot:first-child{ width:108px; }
 
 /* Cartes Services : fond blanc qui se détache de la section, bordure plus visible, fin trait avant le lien */
 .section-copy .services-two .service-card{
