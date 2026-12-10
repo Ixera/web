@@ -1013,3 +1013,50 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   io.observe(svg);
 })();
 
+// Chiffres clés (95 %, 8x, 70 %) : le chiffre monte quand il arrive à l'écran (une seule fois).
+(function () {
+  const nums = document.querySelectorAll(".stat-number");
+  if (!nums.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = (el) => el.getAttribute(document.documentElement.lang === "en" ? "data-en" : "data-fr") || el.textContent.trim();
+  const run = (el) => {
+    const t0 = performance.now();
+    const dur = 1400;
+    el.style.minWidth = el.getBoundingClientRect().width + "px"; // la largeur ne bouge pas pendant le compte
+    el.style.textAlign = "right";
+    const step = (now) => {
+      const m = target(el).match(/^(\D*?)(\d+)([\s\S]*)$/);
+      if (!m) { el.style.minWidth = ""; el.style.textAlign = ""; return; }
+      const end = parseInt(m[2], 10);
+      const start = /x/i.test(m[3]) ? 1 : 0;
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + Math.round(start + (end - start) * e) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = target(el); el.style.minWidth = ""; el.style.textAlign = ""; }
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      run(e.target);
+    });
+  }, { threshold: 0.6 });
+  nums.forEach((el) => io.observe(el));
+  // Changement de profil (Direction / Investisseurs) : un chiffre déjà affiché qui change remonte aussi.
+  document.querySelectorAll(".hero-role").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const before = Array.from(nums, (el) => el.textContent.trim());
+      setTimeout(() => {
+        nums.forEach((el, k) => {
+          const r = el.getBoundingClientRect();
+          const visible = r.bottom > 0 && r.top < window.innerHeight;
+          if (visible && el.textContent.trim() !== before[k]) run(el);
+        });
+      }, 0);
+    });
+  });
+})();
+
