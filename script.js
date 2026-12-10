@@ -948,8 +948,8 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   });
 });
 
-// À propos : le titre alterne entre deux messages, au même rythme que le haut de page.
-// La hauteur est réservée pour le plus haut des deux : le texte en dessous ne bouge pas.
+// À propos : le titre fait tourner cinq messages; le premier reste plus longtemps.
+// La hauteur est réservée pour le plus haut des cinq : le texte en dessous ne bouge pas.
 (function () {
   const el = document.getElementById("aboutTitle");
   if (!el) return;
@@ -957,7 +957,11 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
     { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
     { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
     { fr: "Aucun raccourci\nvers le succès.", en: "No shortcuts\nto lasting success." },
+    { fr: "Les grandes ambitions\nse réalisent ensemble.", en: "Great ambitions\nare achieved together." },
+    { fr: "L’avenir d’une entreprise\nse bâtit avec des personnes.", en: "A company’s future\nis built with people." },
   ];
+  // « ixera est née » reste plus longtemps; les autres passent plus vite.
+  const holdMs = (k) => (k === 0 ? 8000 : 3500);
   let i = 0;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
   const show = (k) => {
@@ -979,8 +983,9 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
     el.classList.add("is-fading");
     setTimeout(() => { i = k; show(i); el.classList.remove("is-fading"); }, HERO_FADE_MS);
   };
+  const loop = () => setTimeout(() => { next(); setTimeout(loop, HERO_FADE_MS); }, holdMs(i));
   reserve();
-  setInterval(next, HERO_ROTATE_MS);
+  loop();
   window.addEventListener("resize", reserve);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));

@@ -4339,3 +4339,9 @@ footer .footer-nav a{
 .venn--two.is-in .v-right{ transform:none; transition:transform 1.3s cubic-bezier(.2,.7,.2,1); }
 .venn--two.is-in .venn-core{ opacity:1; transform:none; transition:opacity .6s ease 1.05s, transform .7s cubic-bezier(.2,.7,.2,1) 1.05s; }
 .leaders-figure.is-in .leaders-caption{ opacity:1; transform:none; transition:opacity .6s ease 1.55s, transform .6s ease 1.55s; }
+
+/* À propos : sur grand écran, chaque ligne du titre reste entière; elle peut s'étendre au-dessus de la colonne des portraits,
+   qui commence plus bas (padding-top de .about-side). */
+@media(min-width:1201px){
+  .about-title, .about-title .title-light{ white-space:nowrap; }
+}
