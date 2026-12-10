@@ -4327,3 +4327,15 @@ footer .footer-nav a{
   letter-spacing:-.015em;
   text-wrap:balance;
 }
+
+/* Dirigeants : à l'arrivée à l'écran, les deux cercles se rejoignent, puis la zone rouge et la légende apparaissent (une seule fois).
+   .is-ready = point de départ (sans transition), .is-in = mouvement. */
+.venn--two.is-ready .v-left{ transform:translateX(-66px); }
+.venn--two.is-ready .v-right{ transform:translateX(66px); }
+.venn--two{ overflow:visible; }
+.venn--two.is-ready .venn-core{ opacity:0; transform:scale(.86); transform-origin:260px 150px; }
+.leaders-figure.is-ready .leaders-caption{ opacity:0; transform:translateY(6px); }
+.venn--two.is-in .v-left,
+.venn--two.is-in .v-right{ transform:none; transition:transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.venn--two.is-in .venn-core{ opacity:1; transform:none; transition:opacity .6s ease 1.05s, transform .7s cubic-bezier(.2,.7,.2,1) 1.05s; }
+.leaders-figure.is-in .leaders-caption{ opacity:1; transform:none; transition:opacity .6s ease 1.55s, transform .6s ease 1.55s; }

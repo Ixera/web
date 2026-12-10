@@ -995,3 +995,21 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   });
 });
 
+// Dirigeants : les deux cercles se rejoignent quand le schéma arrive à l'écran (une seule fois).
+(function () {
+  const fig = document.querySelector(".leaders-figure");
+  const svg = fig && fig.querySelector(".venn--two");
+  if (!svg || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  fig.classList.add("is-ready");
+  svg.classList.add("is-ready");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      requestAnimationFrame(() => { fig.classList.add("is-in"); svg.classList.add("is-in"); });
+      io.disconnect();
+    });
+  }, { threshold: 0.45 });
+  io.observe(svg);
+})();
+
