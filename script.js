@@ -1051,22 +1051,29 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   });
 });
 
-// Dirigeants : les deux cercles se rejoignent quand le schéma arrive à l'écran (une seule fois).
+// Dirigeants : le schéma se forme au fil du défilement. Il commence quand il entre par le bas de l'écran
+// et il est complet quand son centre atteint le milieu de l'écran. En remontant, il se défait.
 (function () {
   const fig = document.querySelector(".leaders-figure");
-  const svg = fig && fig.querySelector(".venn--two");
-  if (!svg || !("IntersectionObserver" in window)) return;
+  if (!fig || !fig.querySelector(".venn--two")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  fig.classList.add("is-ready");
-  svg.classList.add("is-ready");
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      requestAnimationFrame(() => { fig.classList.add("is-in"); svg.classList.add("is-in"); });
-      io.disconnect();
-    });
-  }, { threshold: 0.45 });
-  io.observe(svg);
+  fig.classList.add("is-scroll");
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => 1 - Math.pow(1 - x, 2);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = fig.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = clamp((vh - r.top) / (vh / 2 + r.height / 2));
+    fig.style.setProperty("--vp-move", ease(clamp(p / 0.8)).toFixed(3));
+    fig.style.setProperty("--vp-core", clamp((p - 0.72) / 0.2).toFixed(3));
+    fig.style.setProperty("--vp-cap", clamp((p - 0.85) / 0.15).toFixed(3));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 })();
 
 // Chiffres clés (95 %, 8x, 70 %) : pendant que la page défile, le chiffre tourne comme un compteur.

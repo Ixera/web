@@ -4328,17 +4328,13 @@ footer .footer-nav a{
   text-wrap:balance;
 }
 
-/* Dirigeants : à l'arrivée à l'écran, les deux cercles se rejoignent, puis la zone rouge et la légende apparaissent (une seule fois).
-   .is-ready = point de départ (sans transition), .is-in = mouvement. */
-.venn--two.is-ready .v-left{ transform:translateX(-66px); }
-.venn--two.is-ready .v-right{ transform:translateX(66px); }
+/* Dirigeants : le schéma se forme au fil du défilement (script.js règle --vp de 0 à 1).
+   Les cercles se rejoignent, puis la zone rouge et la légende apparaissent; tout est en place quand le schéma atteint le milieu de l'écran. */
 .venn--two{ overflow:visible; }
-.venn--two.is-ready .venn-core{ opacity:0; transform:scale(.86); transform-origin:260px 150px; }
-.leaders-figure.is-ready .leaders-caption{ opacity:0; transform:translateY(6px); }
-.venn--two.is-in .v-left,
-.venn--two.is-in .v-right{ transform:none; transition:transform 1.3s cubic-bezier(.2,.7,.2,1); }
-.venn--two.is-in .venn-core{ opacity:1; transform:none; transition:opacity .6s ease 1.05s, transform .7s cubic-bezier(.2,.7,.2,1) 1.05s; }
-.leaders-figure.is-in .leaders-caption{ opacity:1; transform:none; transition:opacity .6s ease 1.55s, transform .6s ease 1.55s; }
+.leaders-figure.is-scroll .v-left{ transform:translateX(calc(-70px * (1 - var(--vp-move, 1)))); }
+.leaders-figure.is-scroll .v-right{ transform:translateX(calc(70px * (1 - var(--vp-move, 1)))); }
+.leaders-figure.is-scroll .venn-core{ opacity:var(--vp-core, 1); transform:scale(calc(.86 + .14 * var(--vp-core, 1))); transform-origin:260px 150px; }
+.leaders-figure.is-scroll .leaders-caption{ opacity:var(--vp-cap, 1); transform:translateY(calc(8px * (1 - var(--vp-cap, 1)))); }
 
 /* À propos : sur grand écran, chaque ligne du titre reste entière; elle peut s'étendre au-dessus de la colonne des portraits,
    qui commence plus bas (padding-top de .about-side). */
@@ -4415,3 +4411,5 @@ footer .footer-nav a{
 
 /* À propos : traits de navigation sous le titre qui alterne */
 .about-dots{ margin:-8px 0 18px; }
+/* Le premier trait (« ixera est née… ») est plus long : c'est le message principal */
+.about-dots .hero-dot:first-child{ width:54px; }
