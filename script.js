@@ -956,6 +956,7 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   const titles = [
     { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
     { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
+    { fr: "Aucun raccourci\nvers le succès.", en: "No shortcuts\nto lasting success." },
   ];
   let i = 0;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
