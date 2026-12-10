@@ -984,3 +984,14 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));
 })();
 
+// Services : toute la carte ouvre la même fenêtre que son lien.
+document.querySelectorAll(".services-two .service-card").forEach((card) => {
+  const more = card.querySelector(".service-more");
+  if (!more) return;
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("button, a")) return;
+    if (window.getSelection && String(window.getSelection())) return;
+    more.click();
+  });
+});
+

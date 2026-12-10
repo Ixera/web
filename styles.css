@@ -3881,13 +3881,41 @@ p,li,dd,blockquote{
   content:"\2192";
   transition:transform .18s ease;
 }
+/* Lien des cartes Services : un petit dessin annonce le contenu de la fenêtre,
+   un trait rouge se dessine sous le texte et la flèche avance. Toute la carte est cliquable. */
+.service-more{ gap:.55em; }
+.service-more .more-text{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  background-size:0 1px;
+  padding-bottom:2px;
+  transition:background-size .35s ease;
+}
+.services-two .service-card:has(.service-more){ cursor:pointer; transition:border-color .25s ease, transform .3s ease, box-shadow .3s ease; }
 @media(hover:hover) and (pointer:fine){
-  .service-more:hover{
-    text-decoration:underline;
-    text-underline-offset:4px;
-    text-decoration-thickness:1px;
+  .service-more:hover .more-text,
+  .service-card:hover .service-more .more-text{ background-size:100% 1px; }
+  .service-more:hover::after,
+  .service-card:hover .service-more::after{ transform:translateX(4px); }
+  .services-two .service-card:has(.service-more):hover{ border-color:#cfc7bc; }
+  .services-two .service-card:has(.service-more):hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px -24px rgba(30,24,18,.35);
   }
-  .service-more:hover::after{ transform:translateX(3px); }
+  .services-two .service-card:has(.service-more):hover::before{ transform:scaleX(1); }
+}
+/* Un trait rouge se dessine en haut de la carte au survol */
+.services-two .service-card:has(.service-more){ position:relative; overflow:hidden; }
+.services-two .service-card:has(.service-more)::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:0;
+  height:3px;
+  background:var(--red);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
 }
 .service-more:focus-visible{
   outline:2px solid var(--ink);
@@ -3895,7 +3923,10 @@ p,li,dd,blockquote{
   border-radius:2px;
 }
 @media(prefers-reduced-motion:reduce){
-  .service-more::after{ transition:none; }
+  .service-more::after,
+  .service-more .more-text,
+  .services-two .service-card,
+  .services-two .service-card::before{ transition:none !important; }
 }
 
 
