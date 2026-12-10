@@ -4285,3 +4285,14 @@ footer .footer-nav a{
   padding-left:clamp(24px,5vw,94px);
   padding-right:clamp(24px,5vw,94px);
 }
+
+/* Services : phrase des situations d'affaires, même texte que les sections Dirigeants et À propos */
+.section-copy .services-intro{
+  margin:22px 0 0;
+  max-width:none;
+  color:#343029;
+  font-size:clamp(18px,1.35vw,21px);
+  line-height:1.5;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
