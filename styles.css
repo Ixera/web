@@ -4413,3 +4413,14 @@ footer .footer-nav a{
 .about-dots{ margin:-8px 0 18px; }
 /* Le premier trait (« ixera est née… ») est plus long : c'est le message principal */
 .about-dots .hero-dot:first-child{ width:54px; }
+
+/* Cartes Services : fond blanc qui se détache de la section, bordure plus visible, fin trait avant le lien */
+.section-copy .services-two .service-card{
+  background:#fff;
+  border-color:#e3dcd2;
+}
+.section-copy .services-two .service-actions{
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid #ece6de;
+}
