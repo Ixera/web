@@ -42,7 +42,7 @@ function renderText(el, text) {
       appendWithBreaks(light, t.slice(0, i));
       el.appendChild(light);
       const rest = t.slice(i + 1);
-      const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(\.)\s*$/) : null;
+      const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(…|\.)\s*$/) : null;
       appendWithBreaks(el, m ? m[1] : rest);
       if (m) {
         const dot = document.createElement("span");
@@ -55,7 +55,7 @@ function renderText(el, text) {
   }
   // Touche de marque : le point final des grands titres est rouge (jamais le point d’interrogation)
   if (el.hasAttribute("data-dot")) {
-    const m = t.match(/^([\s\S]*?)(\.)\s*$/);
+    const m = t.match(/^([\s\S]*?)(…|\.)\s*$/);
     if (m) {
       el.textContent = "";
       appendWithBreaks(el, m[1]);
@@ -584,6 +584,8 @@ roleTabs.forEach((tab) => {
       applyRole(role);
       setActiveTab(role);
       localStorage.setItem("ixera-role", role);
+      // Le choix est dans l'en-tête : si on est plus bas dans la page, on remonte pour voir le message changer.
+      if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: "smooth" });
     }
   });
 });
@@ -948,23 +950,24 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   });
 });
 
-// À propos : le titre fait tourner cinq messages; le premier reste plus longtemps.
+// À propos : au repos, le titre affiche « ixera est née d’une conviction… ».
+// Pendant que la page défile et que le titre est à l’écran, les quatre autres messages défilent très vite;
+// dès que le défilement s’arrête, on revient à « ixera est née… », qu’on peut lire.
 // La hauteur est réservée pour le plus haut des cinq : le texte en dessous ne bouge pas.
 (function () {
   const el = document.getElementById("aboutTitle");
   if (!el) return;
   const titles = [
-    { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
+    { fr: "ixera est née\nd’une conviction…", en: "ixera was born\nfrom a conviction…" },
     { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
     { fr: "Aucun raccourci\nvers le succès.", en: "No shortcuts\nto lasting success." },
     { fr: "Les grandes ambitions\nse réalisent ensemble.", en: "Great ambitions\nare achieved together." },
     { fr: "L’avenir d’une entreprise\nse bâtit avec des personnes.", en: "A company’s future\nis built with people." },
   ];
-  // « ixera est née » reste plus longtemps; les autres passent plus vite.
-  const holdMs = (k) => (k === 0 ? 8000 : 3500);
   let i = 0;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
   const show = (k) => {
+    i = k;
     el.dataset.fr = titles[k].fr;
     el.dataset.en = titles[k].en;
     renderText(el, titles[k][lang()]);
@@ -972,23 +975,30 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   const reserve = () => {
     el.style.minHeight = "";
     let h = 0;
-    titles.forEach((t, k) => { renderText(el, t[lang()]); h = Math.max(h, el.getBoundingClientRect().height); });
+    titles.forEach((t) => { renderText(el, t[lang()]); h = Math.max(h, el.getBoundingClientRect().height); });
     el.style.minHeight = Math.ceil(h) + "px";
     show(i);
   };
-  const next = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const k = (i + 1) % titles.length;
-    if (reduce) { i = k; show(i); return; }
-    el.classList.add("is-fading");
-    setTimeout(() => { i = k; show(i); el.classList.remove("is-fading"); }, HERO_FADE_MS);
-  };
-  const loop = () => setTimeout(() => { next(); setTimeout(loop, HERO_FADE_MS); }, holdMs(i));
   reserve();
-  loop();
   window.addEventListener("resize", reserve);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const FLASH_MS = 130;
+  let flashing = 0, stopTimer = 0;
+  const visible = () => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  const stop = () => { clearInterval(flashing); flashing = 0; show(0); };
+  window.addEventListener("scroll", () => {
+    if (visible()) {
+      if (!flashing) {
+        show(1);
+        flashing = setInterval(() => show(i >= titles.length - 1 ? 1 : i + 1), FLASH_MS);
+      }
+    } else if (flashing) stop();
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(stop, 220);
+  }, { passive: true });
 })();
 
 // Services : toute la carte ouvre la même fenêtre que son lien.
@@ -1020,50 +1030,66 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   io.observe(svg);
 })();
 
-// Chiffres clés (95 %, 8x, 70 %) : le chiffre monte quand il arrive à l'écran (une seule fois).
+// Chiffres clés (95 %, 8x, 70 %) : pendant que la page défile, le chiffre tourne comme un compteur.
+// Dès que le défilement s'arrête, il ralentit et se pose sur la bonne valeur. Rien ne bouge si les animations sont désactivées.
 (function () {
-  const nums = document.querySelectorAll(".stat-number");
-  if (!nums.length || !("IntersectionObserver" in window)) return;
+  const nums = Array.from(document.querySelectorAll(".stat-number"));
+  if (!nums.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const target = (el) => el.getAttribute(document.documentElement.lang === "en" ? "data-en" : "data-fr") || el.textContent.trim();
-  const run = (el) => {
-    const t0 = performance.now();
-    const dur = 1400;
-    el.style.minWidth = el.getBoundingClientRect().width + "px"; // la largeur ne bouge pas pendant le compte
-    el.style.textAlign = "right";
-    const step = (now) => {
-      const m = target(el).match(/^(\D*?)(\d+)([\s\S]*)$/);
-      if (!m) { el.style.minWidth = ""; el.style.textAlign = ""; return; }
-      const end = parseInt(m[2], 10);
-      const start = /x/i.test(m[3]) ? 1 : 0;
-      const p = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - p, 3);
-      el.textContent = m[1] + Math.round(start + (end - start) * e) + m[3];
-      if (p < 1) requestAnimationFrame(step);
-      else { el.textContent = target(el); el.style.minWidth = ""; el.style.textAlign = ""; }
-    };
-    requestAnimationFrame(step);
+  const parts = (el) => {
+    const m = target(el).match(/^(\D*?)(\d+)([\s\S]*)$/);
+    return m ? { pre: m[1], end: parseInt(m[2], 10), post: m[3], min: /x/i.test(m[3]) ? 1 : 0 } : null;
   };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      run(e.target);
-    });
-  }, { threshold: 0.6 });
-  nums.forEach((el) => io.observe(el));
-  // Changement de profil (Direction / Investisseurs) : un chiffre déjà affiché qui change remonte aussi.
-  document.querySelectorAll(".hero-role").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const before = Array.from(nums, (el) => el.textContent.trim());
-      setTimeout(() => {
-        nums.forEach((el, k) => {
-          const r = el.getBoundingClientRect();
-          const visible = r.bottom > 0 && r.top < window.innerHeight;
-          if (visible && el.textContent.trim() !== before[k]) run(el);
-        });
-      }, 0);
-    });
-  });
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  const state = new Map(); // el -> { spinning, raf, value }
+  const lock = (el) => { if (!el.style.minWidth) { el.style.minWidth = el.getBoundingClientRect().width + "px"; el.style.textAlign = "right"; } };
+  const unlock = (el) => { el.style.minWidth = ""; el.style.textAlign = ""; };
+
+  const spin = (el) => {
+    const st = state.get(el) || {};
+    if (st.spinning) return;
+    const p = parts(el); if (!p) return;
+    lock(el);
+    st.spinning = true;
+    cancelAnimationFrame(st.raf);
+    let last = 0;
+    const max = p.end < 10 ? 9 : 99;
+    const tick = (now) => {
+      if (!st.spinning) return;
+      if (now - last > 55) {
+        last = now;
+        const q = parts(el); if (!q) return;
+        st.value = q.min + Math.floor(Math.random() * (max - q.min + 1));
+        el.textContent = q.pre + st.value + q.post;
+      }
+      st.raf = requestAnimationFrame(tick);
+    };
+    st.raf = requestAnimationFrame(tick);
+    state.set(el, st);
+  };
+
+  const settle = (el) => {
+    const st = state.get(el); if (!st || !st.spinning) return;
+    st.spinning = false;
+    cancelAnimationFrame(st.raf);
+    const from = typeof st.value === "number" ? st.value : 0;
+    const t0 = performance.now(), dur = 900;
+    const step = (now) => {
+      const q = parts(el); if (!q) { unlock(el); return; }
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = q.pre + Math.round(from + (q.end - from) * e) + q.post;
+      if (k < 1) st.raf = requestAnimationFrame(step);
+      else { el.textContent = target(el); unlock(el); }
+    };
+    st.raf = requestAnimationFrame(step);
+  };
+
+  let stopTimer = 0;
+  window.addEventListener("scroll", () => {
+    nums.forEach((el) => { if (visible(el)) spin(el); else settle(el); });
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => nums.forEach(settle), 220);
+  }, { passive: true });
 })();
 
