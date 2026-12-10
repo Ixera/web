@@ -950,19 +950,21 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   });
 });
 
-// À propos : cinq messages. « ixera est née d’une conviction. » reste plus longtemps, les autres passent plus vite.
+// À propos : sept messages. « ixera est née d’une conviction. » reste plus longtemps, les autres passent plus vite.
 // Les traits sous le titre permettent de choisir un message. Pendant que la page défile, les messages défilent très vite;
 // quand elle s’arrête, on revient à « ixera est née… » et la rotation normale reprend.
-// La hauteur est réservée pour le plus haut des cinq : le texte en dessous ne bouge pas.
+// La hauteur est réservée pour le plus haut des sept : le texte en dessous ne bouge pas.
 (function () {
   const el = document.getElementById("aboutTitle");
   if (!el) return;
   const titles = [
     { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
     { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
+    { fr: "Osez rêver grand.\nBâtissons l’équipe.", en: "Dare to dream big.\nLet’s build the team." },
     { fr: "Aucun raccourci\nvers le succès.", en: "No shortcuts\nto lasting success." },
     { fr: "Les grandes ambitions\nse réalisent ensemble.", en: "Great ambitions\nare achieved together." },
     { fr: "L’avenir d’une entreprise\nse bâtit avec des personnes.", en: "A company’s future\nis built with people." },
+    { fr: "Bâtissez l’équipe,\nla réussite suivra.", en: "Build the team,\nsuccess will follow." },
   ];
   const HOLD_FIRST = 8000, HOLD_OTHERS = 3500, FLASH_MS = 130, PAUSE_AFTER_CLICK = 15000;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
