@@ -4412,3 +4412,6 @@ footer .footer-nav a{
   .site-header .nav-links{ gap:13px; }
   .aud-switch{ gap:12px; margin-left:10px; }
 }
+
+/* À propos : traits de navigation sous le titre qui alterne */
+.about-dots{ margin:-8px 0 18px; }

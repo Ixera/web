@@ -950,27 +950,65 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   });
 });
 
-// À propos : au repos, le titre affiche « ixera est née d’une conviction… ».
-// Pendant que la page défile et que le titre est à l’écran, les quatre autres messages défilent très vite;
-// dès que le défilement s’arrête, on revient à « ixera est née… », qu’on peut lire.
+// À propos : cinq messages. « ixera est née d’une conviction. » reste plus longtemps, les autres passent plus vite.
+// Les traits sous le titre permettent de choisir un message. Pendant que la page défile, les messages défilent très vite;
+// quand elle s’arrête, on revient à « ixera est née… » et la rotation normale reprend.
 // La hauteur est réservée pour le plus haut des cinq : le texte en dessous ne bouge pas.
 (function () {
   const el = document.getElementById("aboutTitle");
   if (!el) return;
   const titles = [
-    { fr: "ixera est née\nd’une conviction…", en: "ixera was born\nfrom a conviction…" },
+    { fr: "ixera est née\nd’une conviction.", en: "ixera was born\nfrom a conviction." },
     { fr: "Comprendre avant\nde conseiller.", en: "Understand before\nadvising." },
     { fr: "Aucun raccourci\nvers le succès.", en: "No shortcuts\nto lasting success." },
     { fr: "Les grandes ambitions\nse réalisent ensemble.", en: "Great ambitions\nare achieved together." },
     { fr: "L’avenir d’une entreprise\nse bâtit avec des personnes.", en: "A company’s future\nis built with people." },
   ];
-  let i = 0;
+  const HOLD_FIRST = 8000, HOLD_OTHERS = 3500, FLASH_MS = 130, PAUSE_AFTER_CLICK = 15000;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = 0, flashing = 0, stopTimer = 0;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
+
+  // Traits de navigation, même style que ceux du haut de page
+  const dots = document.createElement("div");
+  dots.className = "hero-dots about-dots";
+  dots.setAttribute("role", "group");
+  dots.setAttribute("aria-label", "Messages");
+  titles.forEach((t, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hero-dot";
+    b.setAttribute("aria-label", "Message " + (k + 1));
+    b.addEventListener("click", () => { show(k); schedule(PAUSE_AFTER_CLICK); });
+    dots.appendChild(b);
+  });
+  el.insertAdjacentElement("afterend", dots);
+
   const show = (k) => {
     i = k;
     el.dataset.fr = titles[k].fr;
     el.dataset.en = titles[k].en;
     renderText(el, titles[k][lang()]);
+    Array.from(dots.children).forEach((d, n) => {
+      d.classList.toggle("is-active", n === k);
+      d.setAttribute("aria-pressed", String(n === k));
+    });
+  };
+  const fadeTo = (k) => {
+    if (reduce) { show(k); return; }
+    el.classList.add("is-fading");
+    setTimeout(() => { show(k); el.classList.remove("is-fading"); }, HERO_FADE_MS);
+  };
+  const holdFor = (k) => (k === 0 ? HOLD_FIRST : HOLD_OTHERS);
+  const tick = () => {
+    const k = (i + 1) % titles.length;
+    fadeTo(k);
+    timer = setTimeout(tick, HERO_FADE_MS + holdFor(k));
+  };
+  const schedule = (delay) => {
+    clearTimeout(timer);
+    if (reduce) return;
+    timer = setTimeout(tick, delay != null ? delay : holdFor(i));
   };
   const reserve = () => {
     el.style.minHeight = "";
@@ -980,24 +1018,25 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
     show(i);
   };
   reserve();
+  schedule();
   window.addEventListener("resize", reserve);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const FLASH_MS = 130;
-  let flashing = 0, stopTimer = 0;
+  if (reduce) return;
   const visible = () => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
-  const stop = () => { clearInterval(flashing); flashing = 0; show(0); };
+  const stopFlash = () => { clearInterval(flashing); flashing = 0; show(0); schedule(); };
   window.addEventListener("scroll", () => {
     if (visible()) {
       if (!flashing) {
+        clearTimeout(timer);
+        el.classList.remove("is-fading");
         show(1);
         flashing = setInterval(() => show(i >= titles.length - 1 ? 1 : i + 1), FLASH_MS);
       }
-    } else if (flashing) stop();
-    clearTimeout(stopTimer);
-    stopTimer = setTimeout(stop, 220);
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(stopFlash, 220);
+    } else if (flashing) { clearTimeout(stopTimer); stopFlash(); }
   }, { passive: true });
 })();
 
