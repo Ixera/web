@@ -1093,3 +1093,23 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   }, { passive: true });
 })();
 
+// Haut de page (ordinateur) : le bloc de gauche est centré verticalement sur le tableau noir fermé.
+// Calculé une fois fermé, pour que l'ouverture d'un volet du tableau ne fasse pas bouger le texte.
+(function () {
+  const copy = document.querySelector(".hero-copy");
+  const card = document.querySelector(".hero-card");
+  if (!copy || !card) return;
+  const center = () => {
+    if (!window.matchMedia("(min-width: 981px)").matches) { copy.style.marginTop = ""; return; }
+    if (card.querySelector(".hero-panel:not([hidden])")) return;
+    copy.style.marginTop = "";
+    const d = (card.getBoundingClientRect().height - copy.getBoundingClientRect().height) / 2;
+    copy.style.marginTop = d > 0 ? Math.round(d) + "px" : "";
+  };
+  center();
+  window.addEventListener("load", center);
+  window.addEventListener("resize", center);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(center);
+  document.querySelectorAll("#langToggle, .hero-role").forEach((b) => b.addEventListener("click", () => setTimeout(center, 60)));
+})();
+
