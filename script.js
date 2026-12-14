@@ -232,11 +232,94 @@ approachToggles.forEach((toggle) => {
   });
 });
 
+// ===== CARROUSELS : BALAYAGE COMMUN =====
+// Un seul mécanisme pour tous les carrousels du site : doigt (téléphone, tablette) et souris (ordinateur).
+// Un geste surtout horizontal prend la main; un geste vertical laisse défiler la page (touch-action: pan-y).
+// h.onStart() au début du glissement, h.onMove(dx) pendant, h.onEnd(dx, vitesse) au relâchement (dx = 0 si annulé).
+function attachSwipe(el, h) {
+  if (!el || !window.PointerEvent) return;
+  el.classList.add("swipe-zone");
+  let id = null, x0 = 0, y0 = 0, lastX = 0, lastT = 0, vx = 0, dragging = false;
+  const reset = () => { id = null; dragging = false; el.classList.remove("is-dragging"); };
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    id = e.pointerId; x0 = lastX = e.clientX; y0 = e.clientY; lastT = performance.now(); vx = 0; dragging = false;
+    if (e.pointerType === "mouse") e.preventDefault(); // la souris glisse le carrousel au lieu de sélectionner le texte
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!dragging) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { reset(); return; } // défilement vertical
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      dragging = true;
+      el.classList.add("is-dragging");
+      try { el.setPointerCapture(id); } catch (_) {}
+      if (h.onStart) h.onStart();
+    }
+    const now = performance.now();
+    if (now > lastT) vx = (e.clientX - lastX) / (now - lastT);
+    lastX = e.clientX; lastT = now;
+    if (h.onMove) h.onMove(dx);
+  });
+  const end = (e, cancel) => {
+    if (e.pointerId !== id) return;
+    const was = dragging, dx = e.clientX - x0;
+    reset();
+    if (!was) return;
+    // Un glissement n'est pas un clic
+    const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+    el.addEventListener("click", stop, { capture: true, once: true });
+    setTimeout(() => el.removeEventListener("click", stop, { capture: true }), 0);
+    if (h.onEnd) h.onEnd(cancel ? 0 : dx, cancel ? 0 : vx);
+  };
+  el.addEventListener("pointerup", (e) => end(e, false));
+  el.addEventListener("pointercancel", (e) => end(e, true));
+  el.addEventListener("dragstart", (e) => e.preventDefault());
+}
+
+// Carrousel de messages : le texte suit le geste, puis glisse vers le message voisin ou revient en place.
+// go(dir) affiche le message suivant (1) ou précédent (-1). hooks.onStart / hooks.onCancel : pause et reprise.
+function swipeMessages(zone, els, go, hooks) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  hooks = hooks || {};
+  const set = (x, o, t) => els.forEach((e) => {
+    e.style.transition = t || "none";
+    e.style.transform = x ? "translateX(" + x + "px)" : "";
+    e.style.opacity = o == null ? "" : String(o);
+  });
+  attachSwipe(zone, {
+    onStart: () => { if (hooks.onStart) hooks.onStart(); },
+    onMove: (dx) => { if (!reduce) set(dx * 0.5, Math.max(0.3, 1 - Math.abs(dx) / 400)); },
+    onEnd: (dx, vx) => {
+      const w = zone.getBoundingClientRect().width || 300;
+      const swipe = Math.abs(dx) > Math.min(80, w * 0.18) || (Math.abs(dx) > 30 && Math.abs(vx) > 0.4);
+      if (!swipe) {
+        set(0, null, reduce ? "none" : "transform .25s ease, opacity .25s ease");
+        setTimeout(() => set(0, null), 270);
+        if (hooks.onCancel) hooks.onCancel();
+        return;
+      }
+      const dir = dx < 0 ? 1 : -1;
+      if (reduce) { set(0, null); go(dir); return; }
+      set(-dir * 60, 0, "transform .2s ease-in, opacity .2s ease-in");
+      setTimeout(() => {
+        go(dir);
+        set(dir * 60, 0);
+        void els[0].offsetWidth;
+        set(0, 1, "transform .32s ease-out, opacity .32s ease-out");
+        setTimeout(() => set(0, null), 340);
+      }, 200);
+    },
+  });
+}
+
 // Variantes du hero selon le rôle choisi (FR + EN)
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Six messages : stratégie, complémentarité, gouvernance / création de valeur, temps, risque.
+  // Cinq messages par profil : stratégie, complémentarité, gouvernance / création de valeur, temps, risque,
+  // puis anticipation et passage du recrutement réactif au management stratégique.
   // Titres et phrases sur deux lignes sur ordinateur, coupées au sens (\n).
   // « | » : coupure sur téléphone seulement (titre sur quatre lignes, phrase sur trois).
   pdg: {
@@ -258,6 +341,18 @@ var heroVariants = {
         titleEn: "Leadership|risk\nis a governance|issue.",
         leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
         leadEn: "We help CEOs anticipate|leadership decisions\nand|boards oversee leadership risk."
+      },
+      {
+        titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
+        titleEn: "Don’t just|react to change.\nAnticipate it.",
+        leadFr: "Gérez l’évolution de votre équipe|de direction\navec la même|rigueur que votre stratégie.",
+        leadEn: "Manage the evolution of your|leadership team\nwith the same|rigor as your business strategy."
+      },
+      {
+        titleFr: "Du recrutement|réactif\nau management|stratégique.",
+        titleEn: "From reactive|recruitment\nto strategic|management.",
+        leadFr: "N’attendez pas qu’un poste|se libère\npour repenser|votre équipe de direction.",
+        leadEn: "Don’t wait for a vacancy|to rethink\nthe composition|of your leadership team."
       }
     ]
   },
@@ -280,6 +375,18 @@ var heroVariants = {
         titleEn: "Leadership|risk\nis managed|over time.",
         leadFr: "Nous identifions les vulnérabilités|managériales\nà l’échelle de votre|portefeuille d’investissement.",
         leadEn: "We identify leadership|vulnerabilities\nacross|your investment portfolio."
+      },
+      {
+        titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
+        titleEn: "Don’t just|react to change.\nAnticipate it.",
+        leadFr: "Planifiez l’évolution des équipes|de direction\nau rythme de|votre plan de création de valeur.",
+        leadEn: "Plan the evolution of leadership|teams\nwith the same rigor|as your value creation plan."
+      },
+      {
+        titleFr: "Du recrutement|réactif\nau management|stratégique.",
+        titleEn: "From reactive|recruitment\nto strategic|management.",
+        leadFr: "Intégrez la gestion des|équipes de direction\nà votre|stratégie d’investissement.",
+        leadEn: "Make leadership team|management\nan integral part|of your investment strategy."
       }
     ]
   }
@@ -507,6 +614,19 @@ function scheduleHeroRotation() {
   heroTimer = setTimeout(() => showHeroMessage(heroIndex + 1, false), HERO_ROTATE_MS);
 }
 
+// Glissement : le message change tout de suite (l'animation de glissement remplace le fondu).
+// Le lecteur a pris la main : l'alternance automatique s'arrête, comme avec les traits.
+function jumpHeroMessage(index) {
+  const v = heroVariants[heroRole];
+  if (!v) return;
+  const n = v.messages.length;
+  heroManual = true;
+  stopHeroRotation();
+  heroIndex = ((index % n) + n) % n;
+  renderHeroDots(heroIndex);
+  writeHeroMessage(v.messages[heroIndex]);
+}
+
 // Contrôle du lecteur : flèches du clavier sur les traits, glissement du doigt sur le message
 (function () {
   const dots = document.getElementById("heroDots");
@@ -520,21 +640,14 @@ function scheduleHeroRotation() {
       if (dots.children[next]) dots.children[next].focus();
     });
   }
+  // Glissement du doigt ou de la souris sur le message (mécanisme commun des carrousels)
   const msg = document.getElementById("heroMessage");
   if (!msg) return;
-  let x0 = null, y0 = null;
-  msg.addEventListener("touchstart", (e) => {
-    const t = e.changedTouches[0];
-    x0 = t.clientX; y0 = t.clientY;
-  }, { passive: true });
-  msg.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - x0, dy = t.clientY - y0;
-    x0 = y0 = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // défilement vertical : on laisse passer
-    showHeroMessage(heroIndex + (dx < 0 ? 1 : -1), true);
-  }, { passive: true });
+  const { title, lead } = heroEls();
+  swipeMessages(msg, [title, lead].filter(Boolean), (dir) => jumpHeroMessage(heroIndex + dir), {
+    onStart: stopHeroRotation,
+    onCancel: scheduleHeroRotation,
+  });
 })();
 
 // Textes qui varient selon le profil ailleurs dans la page (carte noire, Services).
@@ -1026,6 +1139,11 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
   };
   reserve();
   schedule();
+  // Glissement du doigt ou de la souris sur le titre : message voisin, puis pause comme après un clic
+  swipeMessages(el, [el], (dir) => { show((i + dir + titles.length) % titles.length); schedule(PAUSE_AFTER_CLICK); }, {
+    onStart: () => clearTimeout(timer),
+    onCancel: () => schedule(PAUSE_AFTER_CLICK),
+  });
   window.addEventListener("resize", reserve);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   if (btn) btn.addEventListener("click", () => setTimeout(reserve, 0));
@@ -1045,6 +1163,43 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
       stopTimer = setTimeout(stopFlash, 220);
     } else if (flashing) { clearTimeout(stopTimer); stopFlash(); }
   }, { passive: true });
+})();
+
+// Nos parcours : bandeau de logos. Il défile seul, s'arrête sous la souris,
+// et se glisse au doigt ou à la souris (mécanisme commun des carrousels). Sans script, l'animation CSS prend le relais.
+(function () {
+  const tk = document.querySelector(".logo-ticker");
+  const track = tk && tk.querySelector(".logo-track");
+  if (!track || !window.requestAnimationFrame) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CYCLE_MS = 28000; // même vitesse que l'animation CSS : un demi-bandeau en 28 s
+  tk.classList.add("is-js");
+  let half = 0, pos = 0, hover = false, drag = false, base = 0, last = 0, onScreen = true;
+  const apply = () => {
+    if (half) pos = ((((pos + half) % half) + half) % half) - half; // reste entre -half et 0 : la boucle ne se voit pas
+    track.style.transform = "translateX(" + pos + "px)";
+  };
+  const measure = () => { const h = track.scrollWidth / 2; if (h && h !== half) { pos = half ? (pos / half) * h : -h; half = h; } apply(); };
+  const frame = (t) => {
+    const dt = last ? Math.min(t - last, 64) : 0;
+    last = t;
+    if (!reduce && !hover && !drag && onScreen && half) { pos += (half / CYCLE_MS) * dt; apply(); }
+    requestAnimationFrame(frame);
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  if ("IntersectionObserver" in window) new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; }).observe(tk);
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tk.addEventListener("mouseenter", () => { hover = true; });
+    tk.addEventListener("mouseleave", () => { hover = false; });
+  }
+  attachSwipe(tk, {
+    onStart: () => { drag = true; base = pos; },
+    onMove: (dx) => { pos = base + dx; apply(); },
+    onEnd: () => { drag = false; },
+  });
+  requestAnimationFrame(frame);
 })();
 
 // Services : toute la carte ouvre la même fenêtre que son lien.

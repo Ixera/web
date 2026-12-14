@@ -4439,3 +4439,13 @@ footer .footer-nav a{
   #service .section-copy .services-intro{ margin-top:18px; text-wrap:pretty; }
   #service .services-two{ margin-top:36px; }
 }
+
+/* Carrousels : balayage au doigt et à la souris (script.js, attachSwipe).
+   pan-y : le défilement vertical de la page reste au navigateur; le geste horizontal va au carrousel. */
+.swipe-zone{ touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+@media(hover:hover) and (pointer:fine){
+  .swipe-zone{ cursor:grab; }
+  .swipe-zone.is-dragging{ cursor:grabbing; }
+}
+/* Le bandeau de logos est mené par le script quand il est là (sinon, l'animation CSS) */
+.logo-ticker.is-js .logo-track{ animation:none; }
