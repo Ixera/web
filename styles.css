@@ -1490,6 +1490,11 @@ sup.tm{
 @media(min-width:900px){
   #heroTitle, #heroLead{ white-space:pre-line; }
 }
+/* Petits portables (981 à 1099 px) : la colonne est étroite; la phrase se répartit seule sur deux lignes égales
+   au lieu de suivre la coupure prévue pour les écrans plus larges */
+@media(min-width:981px) and (max-width:1099px){
+  #heroLead{ white-space:normal; text-wrap:balance; }
+}
 
 @media(max-width:560px){
   .hero-roles{
