@@ -327,14 +327,14 @@ var heroVariants = {
       {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
         titleEn: "Your strategy|and your team\nmust evolve|together.",
-        leadFr: "Nous recrutons les dirigeants|dont votre équipe\na besoin|pour exécuter votre stratégie.",
+        leadFr: "Nous recrutons les dirigeants|dont\nvous avez besoin|pour exécuter votre stratégie.",
         leadEn: "We recruit the executives|you need\nto deliver|your strategy."
       },
       {
         titleFr: "Une équipe|est plus forte\nquand chacun|complète l’autre.",
         titleEn: "A team|is stronger\nwhen strengths|combine.",
         leadFr: "Nous évaluons les capacités|de l’équipe entière,\nau-delà|des qualités individuelles.",
-        leadEn: "We assess the capabilities|of the entire\nleadership team,|beyond individual strengths."
+        leadEn: "We assess the capabilities|of your entire\nleadership team,|beyond individual strengths."
       },
       {
         titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
