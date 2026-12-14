@@ -4424,3 +4424,18 @@ footer .footer-nav a{
   padding-top:20px;
   border-top:1px solid #ece6de;
 }
+
+/* Services, mobile : surtitre collé au titre, coupures de lignes choisies, moins de vide après les cartes.
+   Le « | » dans les textes du titre et de l'introduction ne coupe la ligne que sur téléphone. */
+@media(min-width:600px){ #service .services-title .mbr, #service .services-intro .mbr{ display:none; } }
+#service .service-layout{ margin-bottom:0; }
+/* Lien des cartes : quand il passe sur deux lignes, il reste aligné à gauche, coupé au point, la flèche suit le texte */
+#service .service-more{ display:block; text-align:left; text-wrap:balance; }
+#service .service-more::after{ display:inline-block; margin-left:.45em; }
+@media(max-width:980px){
+  #service .service-layout{ row-gap:16px; }
+  #service .service-layout .eyebrow{ margin:0; }
+  #service .section-copy .services-title{ margin:0; }
+  #service .section-copy .services-intro{ margin-top:18px; text-wrap:pretty; }
+  #service .services-two{ margin-top:36px; }
+}
