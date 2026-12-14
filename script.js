@@ -236,27 +236,28 @@ approachToggles.forEach((toggle) => {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Six messages, un rôle chacun : stratégie, complémentarité, anticipation / création de valeur, temps, risque.
-  // Titres et phrases sur deux lignes, coupées au sens (\n). Aucune ligne de phrase plus large que son titre (voir fitHeroLead).
+  // Six messages : stratégie, complémentarité, gouvernance / création de valeur, temps, risque.
+  // Titres et phrases sur deux lignes sur ordinateur, coupées au sens (\n).
+  // « | » : coupure sur téléphone seulement (titre sur quatre lignes, phrase sur trois).
   pdg: {
     messages: [
       {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
-        titleEn: "Your strategy|and team\nmust evolve|together.",
-        leadFr: "Nous recrutons des dirigeants|qui contribuent\nà vos ambitions|et renforcent votre équipe.",
-        leadEn: "We recruit executives who will|contribute\nto your ambitions|and strengthen your team."
+        titleEn: "Your strategy|and your team\nmust evolve|together.",
+        leadFr: "Nous bâtissons votre équipe|de direction\nselon les capacités|qu’exige votre stratégie.",
+        leadEn: "We build leadership teams|with the capabilities\n|your business strategy demands."
       },
       {
         titleFr: "Une équipe|est plus forte\nquand chacun|complète l’autre.",
-        titleEn: "A team’s|strength lies\nin its|complementarity.",
-        leadFr: "Nous évaluons chaque dirigeant|autant pour\nses qualités|que pour sa contribution collective.",
-        leadEn: "We assess each executive|for their qualities\nas much as|for their contribution to the team."
+        titleEn: "A team|is stronger\nwhen strengths|combine.",
+        leadFr: "Nous évaluons les capacités|de l’équipe entière,\n|au-delà des qualités individuelles.",
+        leadEn: "We assess the capabilities|of the entire\nleadership team,|beyond individual strengths."
       },
       {
-        titleFr: "Les besoins|de demain\nne sont pas|ceux d’hier.",
-        titleEn: "Tomorrow’s|needs\nare not|yesterday’s.",
-        leadFr: "Notre connaissance du marché|des dirigeants\nvous aide à préparer|vos prochaines décisions.",
-        leadEn: "Our knowledge of the executive|market\nhelps you prepare|your next decisions."
+        titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
+        titleEn: "Leadership|risk\nis a governance|issue.",
+        leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
+        leadEn: "We help CEOs anticipate|leadership decisions\nand|boards oversee leadership risk."
       }
     ]
   },
@@ -264,21 +265,21 @@ var heroVariants = {
     messages: [
       {
         titleFr: "Chaque|investissement\nrepose sur|une équipe.",
-        titleEn: "Every|investment\nrests on|a team.",
-        leadFr: "Nous recrutons les dirigeants|capables\nde porter votre plan|de création de valeur.",
-        leadEn: "We recruit the executives|who can\ndeliver on|your value creation plan."
+        titleEn: "Every|investment\ndepends on|a team.",
+        leadFr: "Nous bâtissons les équipes|de direction\nqui porteront|votre plan de création de valeur.",
+        leadEn: "We build leadership teams|capable\nof executing|your value creation plan."
       },
       {
         titleFr: "Dans un plan|d’investissement,\nchaque mois|compte.",
         titleEn: "In an|investment plan,\nevery month|counts.",
-        leadFr: "Nous éclairons vos décisions|de management\nà chaque étape|de la période de détention.",
-        leadEn: "We inform your management|decisions\nat every stage|of the holding period."
+        leadFr: "Nous anticipons les besoins|managériaux\npour avoir les|bonnes capacités au bon moment.",
+        leadEn: "We anticipate leadership needs|to ensure\nthe right capabilities|are available when needed."
       },
       {
         titleFr: "Le risque|managérial\nse gère dans|le temps.",
-        titleEn: "Managing|leadership risk\nis an ongoing|responsibility.",
-        leadFr: "Nous vous aidons à anticiper|les vulnérabilités\nqui pourraient|compromettre votre rendement.",
-        leadEn: "We help you anticipate|vulnerabilities\nthat could|compromise your return."
+        titleEn: "Leadership|risk\nis managed|over time.",
+        leadFr: "Nous identifions les vulnérabilités|managériales\nà l’échelle de votre|portefeuille d’investissement.",
+        leadEn: "We identify leadership|vulnerabilities\nacross|your investment portfolio."
       }
     ]
   }
