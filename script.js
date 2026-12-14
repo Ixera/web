@@ -340,7 +340,7 @@ var heroVariants = {
         titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
         titleEn: "Leadership|risk\nis a governance|issue.",
         leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
-        leadEn: "We help CEOs anticipate|leadership decisions\nand|boards oversee leadership risk."
+        leadEn: "We help CEOs plan leadership|decisions\nand boards|oversee leadership risk."
       },
       {
         titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
@@ -362,13 +362,13 @@ var heroVariants = {
         titleFr: "Chaque|investissement\nrepose sur|une équipe.",
         titleEn: "Every|investment\ndepends on|a team.",
         leadFr: "Nous bâtissons les équipes|de direction\nqui porteront|votre plan de création de valeur.",
-        leadEn: "We build leadership teams|capable\nof executing|your value creation plan."
+        leadEn: "We build the leadership|teams\nthat will deliver|your value creation plan."
       },
       {
         titleFr: "Dans un plan|d’investissement,\nchaque mois|compte.",
         titleEn: "In an|investment plan,\nevery month|counts.",
         leadFr: "Nous anticipons les besoins|managériaux\npour avoir les|bonnes capacités au bon moment.",
-        leadEn: "We anticipate leadership needs|to ensure\nthe right capabilities|are available when needed."
+        leadEn: "We anticipate leadership needs|so\nthe right capabilities|are in place when needed."
       },
       {
         titleFr: "Le risque|managérial\nse gère dans|le temps.",
@@ -380,13 +380,13 @@ var heroVariants = {
         titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
         titleEn: "Don’t just|react to change.\nAnticipate it.",
         leadFr: "Planifiez l’évolution des équipes|de direction\nau rythme de|votre plan de création de valeur.",
-        leadEn: "Plan the evolution of leadership|teams\nwith the same rigor|as your value creation plan."
+        leadEn: "Plan the evolution of|leadership teams\nin step with|your value creation plan."
       },
       {
         titleFr: "Du recrutement|réactif\nau management|stratégique.",
         titleEn: "From reactive|recruitment\nto strategic|management.",
         leadFr: "Intégrez la gestion des|équipes de direction\nà votre|stratégie d’investissement.",
-        leadEn: "Make leadership team|management\nan integral part|of your investment strategy."
+        leadEn: "Integrate leadership team|management\ninto your|investment strategy."
       }
     ]
   }
