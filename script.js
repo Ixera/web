@@ -42,7 +42,7 @@ function renderText(el, text) {
       appendWithBreaks(light, t.slice(0, i));
       el.appendChild(light);
       const rest = t.slice(i + 1);
-      const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(…|\.)\s*$/) : null;
+      const m = el.hasAttribute("data-dot") ? rest.match(/^([\s\S]*?)(…|\.|\?)\s*$/) : null;
       appendWithBreaks(el, m ? m[1] : rest);
       if (m) {
         const dot = document.createElement("span");
@@ -53,9 +53,9 @@ function renderText(el, text) {
       return;
     }
   }
-  // Touche de marque : le point final des grands titres est rouge (jamais le point d’interrogation)
+  // Touche de marque : le point final (ou le point d’interrogation) des grands titres est rouge
   if (el.hasAttribute("data-dot")) {
-    const m = t.match(/^([\s\S]*?)(…|\.)\s*$/);
+    const m = t.match(/^([\s\S]*?)(…|\.|\?)\s*$/);
     if (m) {
       el.textContent = "";
       appendWithBreaks(el, m[1]);
