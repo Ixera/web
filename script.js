@@ -244,8 +244,8 @@ var heroVariants = {
       {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
         titleEn: "Your strategy|and your team\nmust evolve|together.",
-        leadFr: "Nous bâtissons votre équipe|de direction\nselon les capacités|qu’exige votre stratégie.",
-        leadEn: "We build leadership teams|with the capabilities\n|your business strategy demands."
+        leadFr: "Nous recrutons les dirigeants|dont votre équipe\na besoin|pour exécuter votre stratégie.",
+        leadEn: "We recruit the executives|your team needs\n|to execute your strategy."
       },
       {
         titleFr: "Une équipe|est plus forte\nquand chacun|complète l’autre.",
