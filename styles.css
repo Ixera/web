@@ -4268,7 +4268,9 @@ footer .footer-nav a{
 }
 #heroTitle{ font-weight:800; }
 /* Coupures « | » des titres du haut de page : téléphone seulement */
-@media(min-width:600px){ #heroTitle .mbr, #heroLead .mbr{ display:none; } }
+@media(min-width:600px){ #heroTitle .mbr, #heroLead .mbr, .hero-copy > .eyebrow .mbr{ display:none; } }
+/* Surtitre du hero : une ligne sur cell (espacement resserré, même taille); deux lignes sous 360 px */
+@media(min-width:360px) and (max-width:599px){ .hero-copy > .eyebrow{ letter-spacing:.14em; } .hero-copy > .eyebrow .mbr{ display:none; } }
 @media(max-width:899px){ #heroLead{ text-wrap:balance; } }
 
 /* À propos : le lien « Ce qui nous guide » reste aligné à gauche avec le texte, même sur téléphone */
