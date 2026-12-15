@@ -343,8 +343,8 @@ var heroVariants = {
         leadEn: "We help CEOs plan|leadership decisions\nand boards|oversee leadership risk."
       },
       {
-        titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
-        titleEn: "Don’t just|react to change.\nAnticipate it.",
+        titleFr: "Ne subissez pas|le changement.\nAnticipez-le|et agissez tôt.",
+        titleEn: "Don’t just|react to change.\nAnticipate it|and act early.",
         leadFr: "Gérez l’évolution de votre équipe|de direction\navec la même|rigueur que votre stratégie.",
         leadEn: "Manage the evolution of your|leadership team\nwith the same|rigor as your business strategy."
       },
@@ -377,8 +377,8 @@ var heroVariants = {
         leadEn: "We identify|leadership vulnerabilities\nacross|your investment portfolio."
       },
       {
-        titleFr: "Ne subissez pas|le changement.\nAnticipez-le.",
-        titleEn: "Don’t just|react to change.\nAnticipate it.",
+        titleFr: "Ne subissez pas|le changement.\nAnticipez-le|et agissez tôt.",
+        titleEn: "Don’t just|react to change.\nAnticipate it|and act early.",
         leadFr: "Planifiez l’évolution des|équipes de direction\nau rythme de|votre plan de création de valeur.",
         leadEn: "Plan the evolution|of leadership teams\nin step with|your value creation plan."
       },
