@@ -392,6 +392,33 @@ var heroVariants = {
   }
 };
 
+// ===== Temps des Fêtes : actif jusqu’au 6 janvier 2027 inclus, puis disparaît tout seul =====
+// Test : ?fetes=1 pour forcer, ?fetes=0 pour couper.
+var IXERA_FETES = (function () {
+  const q = new URLSearchParams(window.location.search).get("fetes");
+  if (q === "1") return true;
+  if (q === "0") return false;
+  return new Date() < new Date(2027, 0, 7);
+})();
+if (IXERA_FETES) {
+  document.documentElement.classList.add("fetes");
+  const voeux = {
+    titleFr: "Les grandes|équipes\nfont les grandes|années.",
+    titleEn: "Great|teams\nmake great|years.",
+    leadFr: "Merci pour 2026.|Joyeuses Fêtes et au plaisir\n|de bâtir la suite ensemble.",
+    leadEn: "Thank you for 2026.|Happy holidays, and here’s to\n|building what’s next together."
+  };
+  heroVariants.pdg.messages.unshift(voeux);
+  heroVariants.invest.messages.unshift(voeux);
+  // Le premier message affiché au chargement est celui des Fêtes
+  const t0 = document.getElementById("heroTitle"), l0 = document.getElementById("heroLead");
+  if (t0) { t0.setAttribute("data-fr", voeux.titleFr); t0.setAttribute("data-en", voeux.titleEn); }
+  if (l0) { l0.setAttribute("data-fr", voeux.leadFr); l0.setAttribute("data-en", voeux.leadEn); }
+  const en0 = document.documentElement.lang === "en";
+  if (t0) renderText(t0, en0 ? voeux.titleEn : voeux.titleFr);
+  if (l0) renderText(l0, en0 ? voeux.leadEn : voeux.leadFr);
+}
+
 const HERO_ROTATE_MS = 6000;  // durée d’affichage de chaque message
 const HERO_FADE_MS = 450;      // durée du fondu (doit suivre styles.css)
 var heroTimer = null;
@@ -1328,3 +1355,72 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => { cb.checked = false; }));
 })();
 
+
+
+// ===== Temps des Fêtes : portrait de Noël et neige légère dans le haut de page =====
+(function () {
+  if (typeof IXERA_FETES === "undefined" || !IXERA_FETES) return;
+  const img = document.querySelector('.about-person img[src="assets/jfl-portrait.jpg"]');
+  if (img) img.src = "assets/jfl-portrait-noel.jpg";
+
+  // Neige : une douzaine de secondes, une fois par visite; rien si l’on préfère moins d’animation.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem("ixera-neige") === "1"; sessionStorage.setItem("ixera-neige", "1"); } catch (e) {}
+  if (seen) return;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const c = document.createElement("canvas");
+  c.className = "hero-snow";
+  c.setAttribute("aria-hidden", "true");
+  hero.appendChild(c);
+  const ctx = c.getContext("2d");
+  let w = 0, h = 0, dpr = 1;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener("resize", size);
+  const count = Math.round(Math.min(90, Math.max(35, w / 16)));
+  const flakes = [];
+  function flake(top) {
+    return {
+      x: Math.random() * w,
+      y: top ? -10 - Math.random() * h * 0.6 : Math.random() * h,
+      r: 1.4 + Math.random() * 2.6,
+      vy: 0.35 + Math.random() * 0.75,
+      vx: -0.2 + Math.random() * 0.4,
+      ph: Math.random() * Math.PI * 2
+    };
+  }
+  for (let i = 0; i < count; i++) flakes.push(flake(true));
+  const start = performance.now(), snowFor = 12000;
+  function frame(t) {
+    const el = t - start;
+    ctx.clearRect(0, 0, w, h);
+    let alive = 0;
+    for (const f of flakes) {
+      if (f.dead) continue;
+      f.ph += 0.02;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.ph) * 0.35;
+      if (f.y > h + 10) {
+        if (el < snowFor) Object.assign(f, flake(true), { y: -10 });
+        else { f.dead = true; continue; }
+      }
+      alive++;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,.96)";
+      ctx.shadowColor = "rgba(60,50,40,.28)";
+      ctx.shadowBlur = 3;
+      ctx.fill();
+    }
+    if (alive) requestAnimationFrame(frame);
+    else { c.remove(); window.removeEventListener("resize", size); }
+  }
+  requestAnimationFrame(frame);
+})();
