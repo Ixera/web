@@ -1384,41 +1384,56 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   }
   size();
   window.addEventListener("resize", size);
-  const count = Math.round(Math.min(90, Math.max(35, w / 16)));
+  // Tempête : beaucoup de flocons, du vent en rafales, une vingtaine de secondes.
+  const count = Math.round(Math.min(420, Math.max(160, (w * h) / 2600)));
+  // Flocons dessinés une fois (avec une ombre douce pour qu'ils ressortent sur le fond pâle), puis recopiés.
+  const sprites = [2, 3, 4.5, 6].map((r) => {
+    const sc = document.createElement("canvas"), pad = 6, sz = Math.ceil((r + pad) * 2 * dpr);
+    sc.width = sc.height = sz;
+    const g = sc.getContext("2d");
+    g.scale(dpr, dpr);
+    g.shadowColor = "rgba(40,35,30,.3)";
+    g.shadowBlur = 6;
+    g.fillStyle = "#fff";
+    g.beginPath(); g.arc(r + pad, r + pad, r, 0, Math.PI * 2); g.fill();
+    return { c: sc, half: r + pad };
+  });
   const flakes = [];
   function flake(top) {
+    const k = Math.floor(Math.random() * 4);
     return {
-      x: Math.random() * w,
-      y: top ? -10 - Math.random() * h * 0.6 : Math.random() * h,
-      r: 1.4 + Math.random() * 2.6,
-      vy: 0.35 + Math.random() * 0.75,
-      vx: -0.2 + Math.random() * 0.4,
-      ph: Math.random() * Math.PI * 2
+      k: k,
+      x: Math.random() * (w + 200) - 100,
+      y: top ? -20 - Math.random() * h : Math.random() * h,
+      vy: 1.2 + k * 0.55 + Math.random() * 1.2,
+      vx: 0.6 + Math.random() * 1.2,
+      ph: Math.random() * Math.PI * 2,
+      a: 0.75 + Math.random() * 0.25
     };
   }
-  for (let i = 0; i < count; i++) flakes.push(flake(true));
-  const start = performance.now(), snowFor = 12000;
+  for (let i = 0; i < count; i++) flakes.push(flake(false));
+  const start = performance.now(), snowFor = 20000;
   function frame(t) {
     const el = t - start;
+    // Vent en rafales
+    const gust = 1.2 + Math.sin(el / 1700) * 1.1 + Math.sin(el / 640) * 0.5;
     ctx.clearRect(0, 0, w, h);
     let alive = 0;
     for (const f of flakes) {
       if (f.dead) continue;
-      f.ph += 0.02;
+      f.ph += 0.03;
       f.y += f.vy;
-      f.x += f.vx + Math.sin(f.ph) * 0.35;
-      if (f.y > h + 10) {
-        if (el < snowFor) Object.assign(f, flake(true), { y: -10 });
+      f.x += f.vx * gust + Math.sin(f.ph) * 0.6;
+      if (f.y > h + 20 || f.x > w + 40) {
+        if (el < snowFor) { Object.assign(f, flake(true)); f.y = -20; f.x = Math.random() * (w + 200) - 200; }
         else { f.dead = true; continue; }
       }
       alive++;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,.96)";
-      ctx.shadowColor = "rgba(60,50,40,.28)";
-      ctx.shadowBlur = 3;
-      ctx.fill();
+      const sp = sprites[f.k];
+      ctx.globalAlpha = f.a;
+      ctx.drawImage(sp.c, f.x - sp.half, f.y - sp.half, sp.half * 2, sp.half * 2);
     }
+    ctx.globalAlpha = 1;
     if (alive) requestAnimationFrame(frame);
     else { c.remove(); window.removeEventListener("resize", size); }
   }
