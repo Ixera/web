@@ -4460,50 +4460,12 @@ footer .footer-nav a{
 
 
 /* ===== Temps des Fêtes (classe « fetes » sur html, jusqu’au 6 janvier 2027) ===== */
-/* Le point rouge du titre du haut de page devient une boule de Noël (fil, attache dorée) qui se balance doucement */
-.fetes #heroTitle .brand-dot{
-  display:inline-block;
-  position:relative;
-  color:transparent;
-  transform-origin:50% calc(100% - 0.84em);
-  animation:ixera-boule 3.4s ease-in-out infinite;
-}
-.fetes #heroTitle .brand-dot::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:0.08em;
-  width:0.19em;
-  height:0.19em;
-  margin-left:-0.095em;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 32%,#ff7a7f 0,#ed1c24 42%,#a8121a 100%);
-}
-.fetes #heroTitle .brand-dot::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:0.25em;
-  width:0.07em;
-  height:0.59em;
-  margin-left:-0.035em;
-  background:
-    linear-gradient(#c9a43a,#c9a43a) center bottom / 0.07em 0.05em no-repeat,
-    linear-gradient(rgba(17,17,15,.42),rgba(17,17,15,.42)) center top / 1.5px calc(100% - 0.05em) no-repeat;
-}
-@keyframes ixera-boule{
-  0%,100%{ transform:rotate(6deg); }
-  50%{ transform:rotate(-6deg); }
-}
-@media (prefers-reduced-motion: reduce){
-  .fetes #heroTitle .brand-dot{ animation:none; }
-}
-/* Neige légère : par-dessus le haut de page, sans bloquer les clics */
+/* Neige : par-dessus toute la page, fixe pendant le défilement, sans bloquer les clics */
 .hero-snow{
-  position:absolute;
+  position:fixed;
   inset:0;
-  width:100%;
-  height:100%;
+  width:100vw;
+  height:100vh;
   pointer-events:none;
-  z-index:3;
+  z-index:60;
 }

@@ -1363,22 +1363,17 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   const img = document.querySelector('.about-person img[src="assets/jfl-portrait.jpg"]');
   if (img) img.src = "assets/jfl-portrait-noel.jpg";
 
-  // Neige : une douzaine de secondes, une fois par visite; rien si l’on préfère moins d’animation.
+  // Neige en continu sur toute la page, même en défilant; rien si l’on préfère moins d’animation.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let seen = false;
-  try { seen = sessionStorage.getItem("ixera-neige") === "1"; sessionStorage.setItem("ixera-neige", "1"); } catch (e) {}
-  if (seen) return;
-  const hero = document.querySelector(".hero");
-  if (!hero) return;
   const c = document.createElement("canvas");
   c.className = "hero-snow";
   c.setAttribute("aria-hidden", "true");
-  hero.appendChild(c);
+  document.body.appendChild(c);
   const ctx = c.getContext("2d");
   let w = 0, h = 0, dpr = 1;
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = hero.clientWidth; h = hero.clientHeight;
+    w = window.innerWidth; h = window.innerHeight;
     c.width = w * dpr; c.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -1412,8 +1407,13 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     };
   }
   for (let i = 0; i < count; i++) flakes.push(flake(false));
-  const start = performance.now(), snowFor = 20000;
+  const start = performance.now();
+  // En pause seulement quand l’onglet est caché
+  let running = false;
+  function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); } }
+  document.addEventListener("visibilitychange", kick);
   function frame(t) {
+    if (document.hidden) { running = false; return; }
     const el = t - start;
     // Vent en rafales
     const gust = 1.2 + Math.sin(el / 1700) * 1.1 + Math.sin(el / 640) * 0.5;
@@ -1425,8 +1425,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       f.y += f.vy;
       f.x += f.vx * gust + Math.sin(f.ph) * 0.6;
       if (f.y > h + 20 || f.x > w + 40) {
-        if (el < snowFor) { Object.assign(f, flake(true)); f.y = -20; f.x = Math.random() * (w + 200) - 200; }
-        else { f.dead = true; continue; }
+        Object.assign(f, flake(true)); f.y = -20; f.x = Math.random() * (w + 200) - 200;
       }
       alive++;
       const sp = sprites[f.k];
@@ -1434,8 +1433,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       ctx.drawImage(sp.c, f.x - sp.half, f.y - sp.half, sp.half * 2, sp.half * 2);
     }
     ctx.globalAlpha = 1;
-    if (alive) requestAnimationFrame(frame);
-    else { c.remove(); window.removeEventListener("resize", size); }
+    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  kick();
 })();
