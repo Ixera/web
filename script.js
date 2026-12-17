@@ -1674,8 +1674,8 @@ const DIAG_R = [
      "Does the leadership team have the skills and experience the company’s strategy requires in the coming years?", [0, 1, 2]],
     ["Le risque de bris de continuité aux postes clés est-il revu régulièrement?",
      "Is the risk of a continuity break in key roles reviewed regularly?", [0, 1, 2]],
-    ["L’entreprise connaît-elle les dirigeants qu’elle pourrait approcher à l’externe?",
-     "Does the company know which executives it could approach externally?", [0, 1, 2]],
+    ["L’entreprise entretient-elle un vivier de talents externes pour ses postes clés?",
+     "Does the company maintain an external talent pool for its key roles?", [0, 1, 2]],
   ];
   const ER = [
     { max: 3, fr: ["Signal faible.", "Peu de vulnérabilités ressortent de vos réponses."],
