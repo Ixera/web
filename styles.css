@@ -4715,3 +4715,7 @@ footer .footer-nav a{
 @media(min-width:1200px) and (max-width:1339px){
   .site-header .nav-links{ gap:20px; white-space:nowrap; }
 }
+/* Cellulaire et tablette : la météo et la pastille sont dans le texte, au-dessus du surtitre */
+@media(max-width:980px){
+  .hero-copy > .hero-meteo{ position:static; margin:0 0 16px; }
+}

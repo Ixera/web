@@ -1419,12 +1419,21 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       box.className = "hero-meteo";
       box.innerHTML = '<span class="hm-now"></span>' +
         '<button type="button" class="hm-ask" aria-haspopup="dialog" data-fr="Et dans votre ville?" data-en="What about your city?">Et dans votre ville?</button>';
-      hero.insertBefore(box, hero.firstChild);
-      // Aligné sur le texte du haut de page
+      // Ordinateur : en haut à gauche du haut de page, aligné sur le texte.
+      // Cellulaire et tablette : dans le texte, juste au-dessus du surtitre, pour ne jamais le chevaucher.
       const copy = hero.querySelector(".hero-copy");
-      const align = () => { if (copy) box.style.left = copy.offsetLeft + "px"; };
-      align();
-      window.addEventListener("resize", align);
+      const mq = window.matchMedia("(max-width: 980px)");
+      const place = () => {
+        if (mq.matches && copy) {
+          if (box.parentNode !== copy) copy.insertBefore(box, copy.firstChild);
+          box.style.left = "";
+        } else {
+          if (box.parentNode !== hero) hero.insertBefore(box, hero.firstChild);
+          if (copy) box.style.left = copy.offsetLeft + "px";
+        }
+      };
+      place();
+      window.addEventListener("resize", place);
       // Fenêtre « Du Québec au reste du monde », mêmes codes visuels que les autres fenêtres du site
       const ov = document.createElement("div");
       ov.className = "distinction-overlay city-overlay";
