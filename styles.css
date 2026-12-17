@@ -4384,6 +4384,14 @@ footer .footer-nav a{
   color:var(--red);
   border-bottom-color:var(--red);
 }
+a.aud-tab{ display:inline-block; text-decoration:none; }
+/* Trois profils dans l’en-tête : sur téléphone, le troisième passe dans le menu */
+@media(min-width:601px){ .nav-links .nav-mobile-only{ display:none !important; } }
+@media(max-width:600px){ .aud-tab-eco, .aud-tab-invest{ display:none !important; } }
+@media(min-width:1200px) and (max-width:1339px){
+  .aud-switch{ gap:16px; margin-left:14px; padding-right:16px; }
+  .site-header .aud-tab, .site-header .aud-tab.is-active{ font-size:14px; }
+}
 @media(hover:hover) and (pointer:fine){
   .site-header .aud-tab:hover,
   .site-header .aud-tab.is-active:hover{

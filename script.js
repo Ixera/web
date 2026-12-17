@@ -744,6 +744,12 @@ roleTabs.forEach((tab) => {
   });
 });
 
+// Depuis la page Écosystème : index.html?role=invest ouvre directement le profil Investisseurs
+if (new URLSearchParams(window.location.search).get("role") === "invest" && roleTabs.length) {
+  applyRole("invest");
+  setActiveTab("invest");
+}
+
 // Au chargement, le hero affiche toujours le profil Conseil d'administration.
 // Le choix cliqué reste mémorisé uniquement pour préremplir le formulaire de contact.
 
