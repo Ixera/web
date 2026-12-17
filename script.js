@@ -408,8 +408,8 @@ if (IXERA_FETES) {
   const voeux = {
     titleFr: "Les grandes|équipes\nfont les grandes|années.",
     titleEn: "Great|teams\nmake great|years.",
-    leadFr: "Merci pour 2026.|Joyeuses Fêtes et au plaisir\n|de bâtir la suite ensemble.",
-    leadEn: "Thank you for 2026.|Happy holidays, and here’s to\n|building what’s next together."
+    leadFr: "Merci pour 2026. Joyeuses Fêtes.\n|Au plaisir de bâtir la suite|ensemble en 2027.",
+    leadEn: "Thank you for 2026. Happy holidays.\n|Here’s to building what’s next|together in 2027."
   };
   heroVariants.pdg.messages.unshift(voeux);
   heroVariants.invest.messages.unshift(voeux);
