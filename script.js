@@ -83,12 +83,15 @@ function setLang(lang) {
   if (btn) {
     btn.textContent = lang === "fr" ? "EN" : "FR";
   }
-  document.title =
-    lang === "fr"
+  // Une page qui a son propre titre (ex. Écosystème) le garde
+  const ownTitle = document.body && document.body.dataset.titleFr;
+  document.title = ownTitle
+    ? (lang === "fr" ? document.body.dataset.titleFr : document.body.dataset.titleEn)
+    : lang === "fr"
       ? "Ixera | Recrutement de cadres et continuité managériale, Montréal"
       : "Ixera | Executive search and leadership continuity, Montréal";
   const metaDescription = document.querySelector('meta[name="description"]');
-  if (metaDescription) {
+  if (metaDescription && !ownTitle) {
     metaDescription.setAttribute(
       "content",
       lang === "fr"
@@ -1410,20 +1413,47 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   function badge(now) {
     const hero = document.querySelector(".hero");
     if (!hero || !now || now.temp == null || isNaN(+now.temp)) return;
-    let el = document.querySelector(".hero-meteo");
-    if (!el) {
-      el = document.createElement("p");
-      el.className = "hero-meteo";
-      hero.insertBefore(el, hero.firstChild);
+    let box = document.querySelector(".hero-meteo");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "hero-meteo";
+      box.innerHTML = '<span class="hm-now"></span>' +
+        '<button type="button" class="hm-ask" aria-haspopup="dialog" data-fr="Et dans votre ville?" data-en="What about your city?">Et dans votre ville?</button>';
+      hero.insertBefore(box, hero.firstChild);
       // Aligné sur le texte du haut de page
       const copy = hero.querySelector(".hero-copy");
-      const align = () => { if (copy) el.style.left = copy.offsetLeft + "px"; };
+      const align = () => { if (copy) box.style.left = copy.offsetLeft + "px"; };
       align();
       window.addEventListener("resize", align);
+      // Fenêtre « Du Québec au reste du monde », mêmes codes visuels que les autres fenêtres du site
+      const ov = document.createElement("div");
+      ov.className = "distinction-overlay city-overlay";
+      ov.hidden = true;
+      ov.innerHTML =
+        '<div class="distinction-modal city-modal" role="dialog" aria-modal="true" aria-labelledby="cityTitle">' +
+        '<button type="button" class="distinction-close" aria-label="Fermer">&times;</button>' +
+        '<h2 id="cityTitle" data-dot data-fr="Du Québec au reste du monde." data-en="From Québec to the world.">Du Québec au reste du monde.</h2>' +
+        '<p data-fr="Vous aimeriez développer Ixera dans votre région? Parlons-en." data-en="Interested in bringing Ixera to your region? Let’s talk.">Vous aimeriez développer Ixera dans votre région? Parlons-en.</p>' +
+        '<a class="btn btn-primary city-cta" href="https://rdv-jfl.ixera.ca/" target="_blank" rel="noopener" data-fr="Échanger avec notre fondateur" data-en="Connect with our founder">Échanger avec notre fondateur</a>' +
+        "</div>";
+      document.body.appendChild(ov);
+      const ask = box.querySelector(".hm-ask");
+      const close = () => { ov.hidden = true; document.body.style.overflow = ""; ask.focus(); };
+      ask.addEventListener("click", () => {
+        ov.hidden = false;
+        document.body.style.overflow = "hidden";
+        ov.querySelector(".distinction-close").focus();
+      });
+      ov.querySelector(".distinction-close").addEventListener("click", close);
+      ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ov.hidden) close(); });
+      const lang = document.documentElement.lang === "en" ? "en" : "fr";
+      [ask].concat([...ov.querySelectorAll("[data-fr]")]).forEach((el) => renderText(el, el.dataset[lang]));
     }
     let tp = Math.round(+now.temp);
     if (Object.is(tp, -0)) tp = 0;
     const t = (tp < 0 ? "−" + Math.abs(tp) : String(tp)) + " °C";
+    const el = box.querySelector(".hm-now");
     el.dataset.fr = "Montréal · " + t + (now.fr ? " · " + now.fr : "");
     el.dataset.en = "Montréal · " + t + (now.en ? " · " + now.en : "");
     el.textContent = document.documentElement.lang === "en" ? el.dataset.en : el.dataset.fr;
