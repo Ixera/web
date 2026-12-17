@@ -4696,7 +4696,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 /* Autodiagnostic dans la carte noire : une question à la fois */
 .eco-visual{ padding:0; }
-.eco-quiz{ padding:30px; min-height:430px; display:flex; flex-direction:column; }
+.eco-quiz{ padding:30px; min-height:450px; display:flex; flex-direction:column; }
 .eco-q-step{ margin:0 0 10px; font-size:13px; font-weight:700; color:rgba(255,255,255,.72); }
 .eco-q-invite{ margin:-8px 0 18px; font-size:15px; line-height:1.4; color:rgba(255,255,255,.86); }
 .eco-r-note{ margin:16px 0 0; font-size:13px; line-height:1.4; color:rgba(255,255,255,.6); }
@@ -4725,7 +4725,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .eco-quiz .eco-btn{ align-self:flex-start; }
 @media(max-width:980px){ .eco-visual{ max-width:none; } }
 @media(max-width:600px){
-  .eco-quiz{ padding:26px 22px; min-height:480px; }
+  .eco-quiz{ padding:26px 22px; min-height:520px; }
   .eco-q-answers{ gap:8px; }
   .eco-q-a{ font-size:14px; padding:13px 6px; }
   .eco-quiz .eco-btn{ width:100%; }
