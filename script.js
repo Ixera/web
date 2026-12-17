@@ -1553,3 +1553,116 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     if (fx) start(fx);
   }, () => {});
 })();
+
+
+// ===== Autodiagnostic du risque managérial (fenêtre « Évaluer vos postes clés ») =====
+(function () {
+  const box = document.getElementById("diag");
+  const start = document.querySelector(".diag-start");
+  if (!box || !start) return;
+  const modal = box.closest(".chip-modal");
+  const en = () => document.documentElement.lang === "en";
+  const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
+  const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+
+  // Points de risque : Oui / En partie / Non (la question 2 est inversée : « oui » = risque)
+  const Q = [
+    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 90 jours?",
+     "If a key executive left tomorrow, could someone step in within 90 days?", [0, 1, 2]],
+    ["Une part importante de vos revenus ou de vos relations clients repose-t-elle sur une seule personne?",
+     "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
+    ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
+     "Does your leadership team have the capabilities your three-year strategy requires?", [0, 1, 2]],
+    ["Votre conseil revoit-il la relève des postes clés au moins une fois par année?",
+     "Does your board review succession for key roles at least once a year?", [0, 1, 2]],
+    ["Savez-vous quels dirigeants vous approcheriez à l’externe si un poste clé se libérait?",
+     "Do you know which outside executives you would approach if a key role opened up?", [0, 1, 2]],
+  ];
+  const A = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]];
+  const R = [
+    { max: 3, fr: ["Risque faible.", "Votre continuité managériale est bien tenue. Gardez-la à jour au rythme de votre stratégie."],
+      en: ["Low risk.", "Your leadership continuity is well managed. Keep it current as your strategy evolves."] },
+    { max: 6, fr: ["Risque modéré.", "Certains postes clés reposent sur trop peu de personnes. C’est le bon moment d’agir, avant qu’un départ décide pour vous."],
+      en: ["Moderate risk.", "Some key roles rest on too few people. Now is the time to act, before a departure decides for you."] },
+    { max: 10, fr: ["Risque élevé.", "Votre stratégie dépend de personnes difficiles à remplacer. Parlons-en."],
+      en: ["High risk.", "Your strategy depends on people who would be hard to replace. Let’s talk."] },
+  ];
+  const picks = new Array(Q.length).fill(null);
+
+  const title = T(make("h3", "diag-title"), "Votre entreprise dépend-elle trop de quelques personnes?", "Does your company depend too much on a few people?");
+  title.setAttribute("data-dot", "");
+  renderText(title, en() ? title.dataset.en : title.dataset.fr);
+  box.appendChild(title);
+  const list = make("ol", "diag-list");
+  Q.forEach((q, i) => {
+    const li = make("li", "diag-q");
+    const p = T(make("p", "diag-q-text"), q[0], q[1]);
+    p.id = "diag-q" + i;
+    const row = make("div", "diag-answers");
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-labelledby", p.id);
+    A.forEach((a, k) => {
+      const b = T(make("button", "diag-a"), a[0], a[1]);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.addEventListener("click", () => {
+        picks[i] = k;
+        row.querySelectorAll(".diag-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
+        update();
+      });
+      row.appendChild(b);
+    });
+    li.appendChild(p); li.appendChild(row); list.appendChild(li);
+  });
+  box.appendChild(list);
+  const hint = T(make("p", "diag-hint"), "Répondez aux cinq questions pour voir votre résultat.", "Answer all five questions to see your result.");
+  box.appendChild(hint);
+  const out = make("div", "diag-result");
+  out.hidden = true;
+  out.setAttribute("aria-live", "polite");
+  const outTitle = make("p", "diag-level");
+  const outText = make("p", "diag-text");
+  const cta = T(make("a", "diag-cta"), "Échanger avec notre fondateur", "Talk with our founder");
+  cta.href = "#joindre";
+  const again = T(make("button", "diag-again"), "Recommencer", "Start over");
+  again.type = "button";
+  out.appendChild(outTitle); out.appendChild(outText); out.appendChild(cta); out.appendChild(again);
+  box.appendChild(out);
+
+  function update() {
+    if (picks.some((v) => v === null)) return;
+    const score = picks.reduce((s, k, i) => s + Q[i][2][k], 0);
+    const r = R.find((x) => score <= x.max);
+    out.dataset.level = String(R.indexOf(r));
+    T(outTitle, r.fr[0], r.en[0]);
+    T(outText, r.fr[1], r.en[1]);
+    hint.hidden = true;
+    out.hidden = false;
+    out.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  again.addEventListener("click", () => {
+    picks.fill(null);
+    box.querySelectorAll(".diag-a").forEach((x) => x.setAttribute("aria-checked", "false"));
+    out.hidden = true; hint.hidden = false;
+    const first = box.querySelector(".diag-a"); if (first) first.focus();
+  });
+  cta.addEventListener("click", (e) => {
+    e.preventDefault();
+    const overlay = box.closest(".chip-overlay");
+    if (overlay) overlay.hidden = true;
+    document.body.style.overflow = "";
+    const c = document.querySelector(".header-contact.contact-open") || document.querySelector(".contact-open");
+    if (c) c.click();
+  });
+  start.addEventListener("click", () => {
+    modal.classList.add("is-diag");
+    box.hidden = false;
+    const first = box.querySelector(".diag-a"); if (first) first.focus();
+  });
+  // À la fermeture de la fenêtre, on revient aux cinq questions essentielles
+  const overlay = box.closest(".chip-overlay");
+  if (overlay) new MutationObserver(() => {
+    if (overlay.hidden) { modal.classList.remove("is-diag"); box.hidden = true; }
+  }).observe(overlay, { attributes: true, attributeFilter: ["hidden"] });
+})();

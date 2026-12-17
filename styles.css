@@ -4505,3 +4505,45 @@ footer .footer-nav a{
   color:rgba(17,17,15,.55);
   z-index:2;
 }
+
+/* ===== Autodiagnostic (fenêtre « Évaluer vos postes clés ») ===== */
+.diag-launch{ margin-top:24px; }
+.diag-start,.diag-cta{
+  font-size:15px; font-weight:700; color:var(--red); text-decoration:none;
+  appearance:none; border:0; background:none; padding:0; cursor:pointer; font-family:inherit;
+}
+.diag-start::after,.diag-cta::after{ content:" →"; }
+.diag-start:hover,.diag-cta:hover{ text-decoration:underline; }
+.chip-modal.is-diag > h2,
+.chip-modal.is-diag > .chip-steps,
+.chip-modal.is-diag > .diag-launch{ display:none; }
+.diag-title{
+  margin:0 0 18px; padding-right:44px;
+  font-size:clamp(24px,2.6vw,32px); line-height:1.08; letter-spacing:-.035em;
+}
+.diag-list{ list-style:none; margin:0; padding:0; counter-reset:dq; }
+.diag-q{ counter-increment:dq; padding:14px 0; border-top:1px solid var(--line); }
+.diag-q-text{ margin:0 0 10px; font-size:16px; line-height:1.4; }
+.diag-q-text::before{ content:counter(dq) ". "; font-weight:700; color:var(--red); }
+.diag-answers{ display:flex; flex-wrap:wrap; gap:8px; }
+.diag-a{
+  appearance:none; font:inherit; font-size:14px; font-weight:600;
+  padding:7px 16px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(17,17,15,.18); background:#fff; color:var(--ink);
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+.diag-a:hover{ border-color:var(--ink); }
+.diag-a[aria-checked="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.diag-a:focus-visible,.diag-again:focus-visible,.diag-start:focus-visible,.diag-cta:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+.diag-hint{ margin:14px 0 0; font-size:14px; color:var(--muted); }
+.diag-result{
+  margin-top:18px; padding:20px 22px; border-radius:18px;
+  background:#fff; border:1px solid var(--line); border-left:4px solid var(--red);
+}
+.diag-result[hidden]{ display:none; }
+.diag-level{ margin:0 0 6px; font-size:20px; font-weight:800; letter-spacing:-.01em; }
+.diag-text{ margin:0 0 14px; font-size:16px; line-height:1.45; }
+.diag-again{
+  appearance:none; border:0; background:none; padding:0; margin-left:18px;
+  font:inherit; font-size:14px; color:var(--muted); cursor:pointer; text-decoration:underline;
+}
