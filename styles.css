@@ -4679,6 +4679,12 @@ footer .footer-nav a{
 @media(max-width:640px){
   .eco-hero{ padding:48px 20px 52px; gap:26px; }
 }
+/* Ordinateur : texte centré à la hauteur de la carte, comme la page principale */
+@media(min-width:981px){ .eco-hero{ align-items:center; } }
+/* Grand écran : mêmes marges que l’en-tête et la page principale */
+@media(min-width:1600px){
+  .eco-hero{ padding-left:var(--gutter); padding-right:var(--gutter); }
+}
 /* Autodiagnostic dans la carte noire : une question à la fois */
 .eco-visual{ padding:0; }
 .eco-quiz{ padding:30px; min-height:430px; display:flex; flex-direction:column; }
