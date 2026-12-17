@@ -711,7 +711,7 @@ function applyRole(role) {
 }
 
 // Haut de page, comme À propos : pendant que la page défile et que le message est visible, les messages défilent très vite;
-// quand la page s’arrête, on revient au premier message et l’alternance normale reprend.
+// quand la page s’arrête, on reste sur le message en cours et l’alternance normale reprend.
 (function () {
   const { title, lead } = heroEls();
   if (!title || !lead) return;
@@ -733,9 +733,9 @@ function applyRole(role) {
     clearInterval(flashing); flashing = 0;
     document.documentElement.classList.remove("hero-flashing");
     const v = heroVariants[heroRole];
-    heroIndex = 0;
-    writeHeroMessage(v.messages[0]);
-    renderHeroDots(0);
+    heroIndex = Math.min(k, v.messages.length - 1); // on s’arrête sur le message en cours
+    writeHeroMessage(v.messages[heroIndex]);
+    renderHeroDots(heroIndex);
     scheduleHeroRotation();
   };
   window.addEventListener("scroll", () => {
@@ -1156,7 +1156,7 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
 
 // À propos : six messages. « ixera est née d’une conviction. » reste plus longtemps, les autres passent plus vite.
 // Les traits sous le titre permettent de choisir un message. Pendant que la page défile, les messages défilent très vite;
-// quand elle s’arrête, on revient à « ixera est née… » et la rotation normale reprend.
+// quand elle s’arrête, on reste sur le message en cours et la rotation normale reprend.
 // La hauteur est réservée pour le plus haut des sept : le texte en dessous ne bouge pas.
 (function () {
   const el = document.getElementById("aboutTitle");
@@ -1235,7 +1235,7 @@ document.querySelectorAll("[data-contact-role]").forEach((btn) => {
 
   if (reduce) return;
   const visible = () => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
-  const stopFlash = () => { clearInterval(flashing); flashing = 0; show(0); schedule(); };
+  const stopFlash = () => { clearInterval(flashing); flashing = 0; show(i); schedule(); }; // on s’arrête sur le message en cours
   window.addEventListener("scroll", () => {
     if (visible()) {
       if (!flashing) {
@@ -1500,14 +1500,16 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     function kick() { if (!running && active && !document.hidden) { running = true; requestAnimationFrame(frame); } }
     document.addEventListener("visibilitychange", kick);
     // La neige suit le message des Fêtes : elle apparaît avec lui et s’efface quand le carrousel passe au suivant
+    const phone = window.matchMedia("(max-width: 600px)"); // sur téléphone, pas de neige (comme pas de sapin)
     const sync = () => {
       if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la neige reste comme elle est
-      active = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      active = !phone.matches && (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
       c.classList.toggle("is-on", active);
       kick();
     };
     sync();
     new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
+    if (phone.addEventListener) phone.addEventListener("change", sync);
     function frame(t) {
       if (document.hidden || (!active && getComputedStyle(c).opacity === "0")) { running = false; return; }
       const el = t - t0;
