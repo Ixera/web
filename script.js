@@ -1500,16 +1500,14 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     function kick() { if (!running && active && !document.hidden) { running = true; requestAnimationFrame(frame); } }
     document.addEventListener("visibilitychange", kick);
     // La neige suit le message des Fêtes : elle apparaît avec lui et s’efface quand le carrousel passe au suivant
-    const phone = window.matchMedia("(max-width: 600px)"); // sur téléphone, pas de neige (comme pas de sapin)
     const sync = () => {
       if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la neige reste comme elle est
-      active = !phone.matches && (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      active = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
       c.classList.toggle("is-on", active);
       kick();
     };
     sync();
     new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
-    if (phone.addEventListener) phone.addEventListener("change", sync);
     function frame(t) {
       if (document.hidden || (!active && getComputedStyle(c).opacity === "0")) { running = false; return; }
       const el = t - t0;
