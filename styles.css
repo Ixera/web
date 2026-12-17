@@ -4679,6 +4679,40 @@ footer .footer-nav a{
 @media(max-width:640px){
   .eco-hero{ padding:48px 20px 52px; gap:26px; }
 }
+/* Autodiagnostic dans la carte noire : une question à la fois */
+.eco-visual{ padding:0; }
+.eco-quiz{ padding:30px; min-height:430px; display:flex; flex-direction:column; }
+.eco-q-step{ margin:0 0 10px; font-size:13px; font-weight:700; color:rgba(255,255,255,.72); }
+.eco-q-bar{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:0 0 26px; }
+.eco-q-bar span{ height:4px; border-radius:99px; background:rgba(255,255,255,.18); transition:background .25s ease; }
+.eco-q-bar span.is-done{ background:var(--red); }
+.eco-q-text{ margin:0 0 26px; font-size:clamp(19px,1.6vw,23px); line-height:1.32; font-weight:600; letter-spacing:-.01em; color:#fff; flex:1; }
+.eco-q-answers{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.eco-q-a{
+  appearance:none; font:inherit; font-size:15px; font-weight:800; cursor:pointer;
+  padding:13px 10px; border-radius:999px; color:#fff; background:transparent; border:1.5px solid rgba(255,255,255,.5);
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+@media(hover:hover){ .eco-q-a:hover{ background:#fff; color:var(--ink); border-color:#fff; } }
+.eco-q-a[aria-checked="true"]{ background:var(--red); border-color:var(--red); color:#fff; }
+.eco-q-a:focus-visible,.eco-q-back:focus-visible,.eco-q-again:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.eco-q-back,.eco-q-again{
+  appearance:none; border:0; background:none; padding:0; margin:18px 0 0; align-self:flex-start;
+  font:inherit; font-size:14px; color:rgba(255,255,255,.72); cursor:pointer; text-decoration:underline;
+}
+.eco-q-back[hidden]{ display:none; }
+.eco-r-level{ margin:4px 0 14px; font-size:clamp(28px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; color:#fff; }
+.eco-r-meter{ height:6px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; margin:0 0 18px; }
+.eco-r-meter span{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#f3b0b3,var(--red)); }
+.eco-r-text{ margin:0 0 24px; font-size:17px; line-height:1.45; color:rgba(255,255,255,.86); flex:1; }
+.eco-quiz .eco-btn{ align-self:flex-start; }
+@media(max-width:980px){ .eco-visual{ max-width:none; } }
+@media(max-width:600px){
+  .eco-quiz{ padding:26px 22px; min-height:370px; }
+  .eco-q-answers{ gap:8px; }
+  .eco-q-a{ font-size:14px; padding:13px 6px; }
+  .eco-quiz .eco-btn{ width:100%; }
+}
 /* Menu avec « Écosystème » : sur les écrans moyens, on resserre l’espace pour que tout tienne sur une ligne */
 @media(min-width:981px) and (max-width:1199px){
   .site-header .nav-links{ gap:12px; }

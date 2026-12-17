@@ -1488,6 +1488,30 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 })();
 
 
+// ===== Questions de l’autodiagnostic (page principale et page Écosystème) =====
+// Points de risque : Oui / En partie / Non (la question 2 est inversée : « oui » = risque)
+const DIAG_Q = [
+  ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 90 jours?",
+   "If a key executive left tomorrow, could someone step in within 90 days?", [0, 1, 2]],
+  ["Une part importante de vos revenus ou de vos relations clients repose-t-elle sur une seule personne?",
+   "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
+  ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
+   "Does your leadership team have the capabilities your three-year strategy requires?", [0, 1, 2]],
+  ["Votre conseil revoit-il la relève des postes clés chaque trimestre?",
+   "Does your board review succession for key roles every quarter?", [0, 1, 2]],
+  ["Savez-vous quels dirigeants vous approcheriez à l’externe si un poste clé se libérait?",
+   "Do you know which outside executives you would approach if a key role opened up?", [0, 1, 2]],
+];
+const DIAG_A = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]];
+const DIAG_R = [
+  { max: 3, fr: ["Risque faible.", "Votre continuité managériale est bien tenue. Gardez-la à jour au rythme de votre stratégie."],
+    en: ["Low risk.", "Your leadership continuity is well managed. Keep it current as your strategy evolves."] },
+  { max: 6, fr: ["Risque modéré.", "Certains postes clés reposent sur trop peu de personnes. C’est le bon moment d’agir, avant qu’un départ décide pour vous."],
+    en: ["Moderate risk.", "Some key roles rest on too few people. Now is the time to act, before a departure decides for you."] },
+  { max: 10, fr: ["Risque élevé.", "Votre stratégie dépend de personnes difficiles à remplacer. Parlons-en."],
+    en: ["High risk.", "Your strategy depends on people who would be hard to replace. Let’s talk."] },
+];
+
 // ===== Autodiagnostic du risque managérial (fenêtre « Évaluer vos postes clés ») =====
 (function () {
   const box = document.getElementById("diag");
@@ -1498,28 +1522,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
 
-  // Points de risque : Oui / En partie / Non (la question 2 est inversée : « oui » = risque)
-  const Q = [
-    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 90 jours?",
-     "If a key executive left tomorrow, could someone step in within 90 days?", [0, 1, 2]],
-    ["Une part importante de vos revenus ou de vos relations clients repose-t-elle sur une seule personne?",
-     "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
-    ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
-     "Does your leadership team have the capabilities your three-year strategy requires?", [0, 1, 2]],
-    ["Votre conseil revoit-il la relève des postes clés chaque trimestre?",
-     "Does your board review succession for key roles every quarter?", [0, 1, 2]],
-    ["Savez-vous quels dirigeants vous approcheriez à l’externe si un poste clé se libérait?",
-     "Do you know which outside executives you would approach if a key role opened up?", [0, 1, 2]],
-  ];
-  const A = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]];
-  const R = [
-    { max: 3, fr: ["Risque faible.", "Votre continuité managériale est bien tenue. Gardez-la à jour au rythme de votre stratégie."],
-      en: ["Low risk.", "Your leadership continuity is well managed. Keep it current as your strategy evolves."] },
-    { max: 6, fr: ["Risque modéré.", "Certains postes clés reposent sur trop peu de personnes. C’est le bon moment d’agir, avant qu’un départ décide pour vous."],
-      en: ["Moderate risk.", "Some key roles rest on too few people. Now is the time to act, before a departure decides for you."] },
-    { max: 10, fr: ["Risque élevé.", "Votre stratégie dépend de personnes difficiles à remplacer. Parlons-en."],
-      en: ["High risk.", "Your strategy depends on people who would be hard to replace. Let’s talk."] },
-  ];
+  const Q = DIAG_Q, A = DIAG_A, R = DIAG_R;
   const picks = new Array(Q.length).fill(null);
 
   const title = T(make("h3", "diag-title"), "Votre entreprise dépend-elle trop de quelques personnes?", "Does your company depend too much on a few people?");
@@ -1604,4 +1607,69 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   if (overlay) new MutationObserver(() => {
     if (overlay.hidden) { modal.classList.remove("is-diag"); box.hidden = true; }
   }).observe(overlay, { attributes: true, attributeFilter: ["hidden"] });
+})();
+
+// ===== Autodiagnostic dans la carte de la page Écosystème : une question à la fois, résultat dans la carte =====
+(function () {
+  const card = document.getElementById("ecoQuiz");
+  if (!card || typeof DIAG_Q === "undefined") return;
+  const en = () => document.documentElement.lang === "en";
+  const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
+  const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  const picks = new Array(DIAG_Q.length).fill(null);
+  let cur = 0;
+  const body = make("div", "eco-q-body");
+  body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
+  card.appendChild(body);
+
+  function showQuestion(focus) {
+    body.innerHTML = "";
+    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + DIAG_Q.length, "Question " + (cur + 1) + " of " + DIAG_Q.length);
+    const bar = make("div", "eco-q-bar");
+    DIAG_Q.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; bar.appendChild(s); });
+    const q = T(make("p", "eco-q-text"), DIAG_Q[cur][0], DIAG_Q[cur][1]);
+    q.id = "eco-q-text";
+    const row = make("div", "eco-q-answers");
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-labelledby", q.id);
+    DIAG_A.forEach((a, k) => {
+      const b = T(make("button", "eco-q-a"), a[0], a[1]);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(picks[cur] === k));
+      b.addEventListener("click", () => {
+        picks[cur] = k;
+        row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
+        bar.children[cur].className = "is-done";
+        setTimeout(() => { if (cur < DIAG_Q.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
+      });
+      row.appendChild(b);
+    });
+    const back = T(make("button", "eco-q-back"), "Question précédente", "Previous question");
+    back.type = "button";
+    back.hidden = cur === 0;
+    back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
+    [step, bar, q, row, back].forEach((e) => body.appendChild(e));
+    if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  function showResult() {
+    const score = picks.reduce((s, k, i) => s + DIAG_Q[i][2][k], 0);
+    const r = DIAG_R.find((x) => score <= x.max);
+    body.innerHTML = "";
+    const step = T(make("p", "eco-q-step"), "Votre résultat", "Your result");
+    const lvl = T(make("p", "eco-r-level"), r.fr[0], r.en[0]);
+    const meter = make("div", "eco-r-meter");
+    const fill = make("span"); fill.style.width = Math.max(8, Math.round(score / 10 * 100)) + "%"; meter.appendChild(fill);
+    const txt = T(make("p", "eco-r-text"), r.fr[1], r.en[1]);
+    const cta = T(make("a", "eco-btn eco-btn-light"), "Échanger avec notre fondateur", "Talk with our founder");
+    cta.href = "index.html#joindre";
+    const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
+    again.type = "button";
+    again.addEventListener("click", () => { picks.fill(null); cur = 0; showQuestion(true); });
+    [step, lvl, meter, txt, cta, again].forEach((e) => body.appendChild(e));
+    body.setAttribute("aria-live", "polite");
+    cta.focus({ preventScroll: true });
+  }
+  showQuestion(false);
 })();
