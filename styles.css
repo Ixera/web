@@ -4743,3 +4743,17 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 @media(min-width:1200px) and (max-width:1339px){
   .site-header .nav-links{ gap:20px; white-space:nowrap; }
 }
+
+/* ===== Page Écosystème : mêmes tailles et mêmes graisses que la page principale (image de marque) ===== */
+.eco-title{ max-width:880px; font-size:clamp(38.5px,3.85vw,66px); font-weight:800; letter-spacing:-.062em; line-height:1.02; }
+.eco-lead{ max-width:800px; color:#292620; font-size:clamp(23px,1.95vw,31px); line-height:1.22; letter-spacing:-.025em; }
+.eco-h2{ font-size:clamp(30px,3vw,46px); font-weight:800; line-height:1.06; letter-spacing:-.052em; }
+.eco-steps h3{ font-weight:850; }
+.eco-steps p, .eco-who-more{ color:#343029; font-size:clamp(18px,1.35vw,21px); line-height:1.5; letter-spacing:-.015em; }
+.eco-btn{ font-size:14px; padding:11px 26px; }
+@media(max-width:640px){
+  .eco-title{ font-size:41px; }
+  .eco-lead{ font-size:21px; }
+  .eco-h2{ font-size:29px; }
+}
+

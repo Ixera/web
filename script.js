@@ -711,6 +711,49 @@ function applyRole(role) {
   scheduleHeroRotation();
 }
 
+// Haut de page, comme À propos : pendant que la page défile et que le message est visible, les messages défilent très vite;
+// quand la page s’arrête, on revient au premier message et l’alternance normale reprend.
+(function () {
+  const { title, lead } = heroEls();
+  if (!title || !lead) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const FLASH_MS = 130;
+  let flashing = 0, stopTimer = 0, k = 0;
+  const en = () => document.documentElement.lang === "en";
+  const visible = () => { const r = title.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  const flashTo = (n) => {
+    const v = heroVariants[heroRole];
+    const m = v.messages[n];
+    title.dataset.fr = m.titleFr; title.dataset.en = m.titleEn;
+    lead.dataset.fr = m.leadFr; lead.dataset.en = m.leadEn;
+    renderText(title, en() ? m.titleEn : m.titleFr);
+    renderText(lead, en() ? m.leadEn : m.leadFr);
+    renderHeroDots(n);
+  };
+  const stopFlash = () => {
+    clearInterval(flashing); flashing = 0;
+    const v = heroVariants[heroRole];
+    heroIndex = 0;
+    writeHeroMessage(v.messages[0]);
+    renderHeroDots(0);
+    scheduleHeroRotation();
+  };
+  window.addEventListener("scroll", () => {
+    const v = heroVariants[heroRole];
+    if (!v || v.messages.length < 2) return;
+    if (visible()) {
+      if (!flashing) {
+        stopHeroRotation();
+        k = 1;
+        flashTo(k);
+        flashing = setInterval(() => { k = k >= v.messages.length - 1 ? 1 : k + 1; flashTo(k); }, FLASH_MS);
+      }
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(stopFlash, 220);
+    } else if (flashing) { clearTimeout(stopTimer); stopFlash(); }
+  }, { passive: true });
+})();
+
 // Au chargement: message 1 du profil Direction & Gouvernance, puis alternance
 window.addEventListener("load", () => {
   renderHeroDots();
