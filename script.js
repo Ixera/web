@@ -635,10 +635,15 @@ function showHeroMessage(index, manual) {
   heroTimer = setTimeout(swap, HERO_FADE_MS);
 }
 
+// Comme dans À propos : le premier message (le principal) reste plus longtemps; si le lecteur
+// prend la main, l’alternance fait une pause de 15 secondes, puis repart toute seule.
 function scheduleHeroRotation() {
   const v = heroVariants[heroRole];
-  if (heroManual || !v || v.messages.length < 2) return;
-  heroTimer = setTimeout(() => showHeroMessage(heroIndex + 1, false), HERO_ROTATE_MS);
+  if (!v || v.messages.length < 2) return;
+  if (heroTimer) clearTimeout(heroTimer);
+  const wait = heroManual ? 15000 : (heroIndex === 0 ? 9000 : HERO_ROTATE_MS);
+  heroManual = false;
+  heroTimer = setTimeout(() => showHeroMessage(heroIndex + 1, false), wait);
 }
 
 // Glissement : le message change tout de suite (l'animation de glissement remplace le fondu).
@@ -652,6 +657,7 @@ function jumpHeroMessage(index) {
   heroIndex = ((index % n) + n) % n;
   renderHeroDots(heroIndex);
   writeHeroMessage(v.messages[heroIndex]);
+  scheduleHeroRotation();
 }
 
 // Contrôle du lecteur : flèches du clavier sur les traits, glissement du doigt sur le message
@@ -1362,6 +1368,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   if (typeof IXERA_FETES === "undefined" || !IXERA_FETES) return;
   const img = document.querySelector('.about-person img[src="assets/jfl-portrait.jpg"]');
   if (img) img.src = "assets/jfl-portrait-noel.jpg";
+  const img2 = document.querySelector('.about-person img[src="assets/dauphin-portrait.jpg"]');
+  if (img2) img2.src = "assets/dauphin-portrait-noel.jpg";
 
   // Neige en continu sur toute la page, même en défilant; rien si l’on préfère moins d’animation.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
