@@ -4762,3 +4762,5 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .site-header:has(.aud-switch){ grid-template-columns:auto 1fr auto; column-gap:28px; }
   .site-header:has(.aud-switch) .nav-links{ justify-self:center; }
 }
+/* Sous-titre de la page Écosystème : coupures choisies à la main (ordinateur : retours de ligne; téléphone : « | ») */
+@media(min-width:600px){ .eco-lead{ white-space:pre-line; } .eco-lead .mbr{ display:none; } }
