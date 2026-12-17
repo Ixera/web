@@ -731,6 +731,7 @@ function applyRole(role) {
   };
   const stopFlash = () => {
     clearInterval(flashing); flashing = 0;
+    document.documentElement.classList.remove("hero-flashing");
     const v = heroVariants[heroRole];
     heroIndex = 0;
     writeHeroMessage(v.messages[0]);
@@ -743,6 +744,7 @@ function applyRole(role) {
     if (visible()) {
       if (!flashing) {
         stopHeroRotation();
+        document.documentElement.classList.add("hero-flashing");
         k = 1;
         flashTo(k);
         flashing = setInterval(() => { k = k >= v.messages.length - 1 ? 1 : k + 1; flashTo(k); }, FLASH_MS);
@@ -1432,6 +1434,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   tree.setAttribute("aria-hidden", "true");
   card.appendChild(tree);
   const sync = () => {
+    if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la droite reste figée
     const on = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
     card.classList.toggle("is-tree", on);
     card.setAttribute("aria-hidden", on ? "true" : "false");
@@ -1497,6 +1500,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     document.addEventListener("visibilitychange", kick);
     // La neige suit le message des Fêtes : elle apparaît avec lui et s’efface quand le carrousel passe au suivant
     const sync = () => {
+      if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la neige reste comme elle est
       active = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
       c.classList.toggle("is-on", active);
       kick();
