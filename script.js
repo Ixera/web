@@ -1392,114 +1392,13 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
 })();
 
-// ===== Météo de Montréal en direct (Environnement Canada) : neige, pluie ou rien =====
-// Pendant les Fêtes : tempête de neige en continu. Ensuite : la météo réelle de Montréal.
+// ===== Neige des Fêtes : tempête sur toute la page, jusqu’au 4 janvier 2027 inclus =====
+// Test : ?fetes=1 force aussi la neige.
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SOURCE = "https://api.weather.gc.ca/collections/citypageweather-realtime/items/qc-147?f=json";
-
-  function credit() {
-    const foot = document.querySelector("footer .footer-col-left");
-    if (!foot || document.querySelector(".footer-meteo")) return;
-    const sm = document.createElement("small");
-    sm.className = "footer-meteo";
-    sm.dataset.fr = "Météo de Montréal : Environnement et Changement climatique Canada";
-    sm.dataset.en = "Montréal weather: Environment and Climate Change Canada";
-    sm.textContent = document.documentElement.lang === "en" ? sm.dataset.en : sm.dataset.fr;
-    foot.appendChild(sm);
-  }
-
-  // « Montréal · −1 °C · Neige » dans le haut de page : la météo affichée est celle de Montréal, en ce moment
-  function badge(now) {
-    const hero = document.querySelector(".hero");
-    if (!hero || !now || now.temp == null || isNaN(+now.temp)) return;
-    let box = document.querySelector(".hero-meteo");
-    if (!box) {
-      box = document.createElement("div");
-      box.className = "hero-meteo";
-      box.innerHTML = '<span class="hm-now"></span>' +
-        '<button type="button" class="hm-ask" aria-haspopup="dialog" data-fr="Et dans votre ville?" data-en="What about your city?">Et dans votre ville?</button>';
-      // Ordinateur : en haut à gauche du haut de page, aligné sur le texte.
-      // Cellulaire et tablette : dans le texte, juste au-dessus du surtitre, pour ne jamais le chevaucher.
-      const copy = hero.querySelector(".hero-copy");
-      const mq = window.matchMedia("(max-width: 980px)");
-      const place = () => {
-        if (mq.matches && copy) {
-          if (box.parentNode !== copy) copy.insertBefore(box, copy.firstChild);
-          box.style.left = "";
-        } else {
-          if (box.parentNode !== hero) hero.insertBefore(box, hero.firstChild);
-          if (copy) box.style.left = copy.offsetLeft + "px";
-        }
-      };
-      place();
-      window.addEventListener("resize", place);
-      // Fenêtre « Du Québec au reste du monde », mêmes codes visuels que les autres fenêtres du site
-      const ov = document.createElement("div");
-      ov.className = "distinction-overlay city-overlay";
-      ov.hidden = true;
-      ov.innerHTML =
-        '<div class="distinction-modal city-modal" role="dialog" aria-modal="true" aria-labelledby="cityTitle">' +
-        '<button type="button" class="distinction-close" aria-label="Fermer">&times;</button>' +
-        '<h2 id="cityTitle" data-dot data-fr="Du Québec au reste du monde." data-en="From Québec to the world.">Du Québec au reste du monde.</h2>' +
-        '<p data-fr="Vous aimeriez développer Ixera dans votre région? Parlons-en." data-en="Interested in bringing Ixera to your region? Let’s talk.">Vous aimeriez développer Ixera dans votre région? Parlons-en.</p>' +
-        '<a class="btn btn-primary city-cta" href="https://rdv-jfl.ixera.ca/" target="_blank" rel="noopener" data-fr="Échanger avec notre fondateur" data-en="Connect with our founder">Échanger avec notre fondateur</a>' +
-        "</div>";
-      document.body.appendChild(ov);
-      const ask = box.querySelector(".hm-ask");
-      const close = () => { ov.hidden = true; document.body.style.overflow = ""; ask.focus(); };
-      ask.addEventListener("click", () => {
-        ov.hidden = false;
-        document.body.style.overflow = "hidden";
-        ov.querySelector(".distinction-close").focus();
-      });
-      ov.querySelector(".distinction-close").addEventListener("click", close);
-      ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ov.hidden) close(); });
-      const lang = document.documentElement.lang === "en" ? "en" : "fr";
-      [ask].concat([...ov.querySelectorAll("[data-fr]")]).forEach((el) => renderText(el, el.dataset[lang]));
-    }
-    let tp = Math.round(+now.temp);
-    if (Object.is(tp, -0)) tp = 0;
-    const t = (tp < 0 ? "−" + Math.abs(tp) : String(tp)) + " °C";
-    const el = box.querySelector(".hm-now");
-    el.dataset.fr = "Montréal · " + t + (now.fr ? " · " + now.fr : "");
-    el.dataset.en = "Montréal · " + t + (now.en ? " · " + now.en : "");
-    el.textContent = document.documentElement.lang === "en" ? el.dataset.en : el.dataset.fr;
-  }
-
-  // Lit la condition (anglais) et la traduit en effet : { kind: "snow" | "rain" | "mix", level: 1 à 3 }
-  function effectFrom(cond) {
-    const t = (cond || "").toLowerCase();
-    const level = /heavy|blizzard|blowing/.test(t) ? 3 : /light|flurr|drizzle|chance/.test(t) ? 1 : 2;
-    const snow = /snow|flurr|ice crystal|blizzard|ice pellet/.test(t);
-    const rain = /rain|drizzle|shower|thunder|freezing/.test(t);
-    if (snow && rain) return { kind: "mix", level: level };
-    if (snow) return { kind: "snow", level: level };
-    if (rain) return { kind: "rain", level: level };
-    return null;
-  }
-
-  function getWeather() {
-    try {
-      const c = JSON.parse(sessionStorage.getItem("ixera-meteo") || "null");
-      if (c && Date.now() - c.t < 30 * 60 * 1000) { if (c.now) badge(c.now); return Promise.resolve(c.cond); }
-    } catch (e) {}
-    return fetch(SOURCE)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        const cc = j && j.properties && j.properties.currentConditions;
-        const cond = cc && cc.condition ? cc.condition.en || "" : "";
-        const now = {
-          en: cond,
-          fr: cc && cc.condition ? cc.condition.fr || "" : "",
-          temp: cc && cc.temperature && cc.temperature.value ? cc.temperature.value.en : null
-        };
-        try { sessionStorage.setItem("ixera-meteo", JSON.stringify({ t: Date.now(), cond: cond, now: now })); } catch (e) {}
-        badge(now);
-        return cond;
-      });
-  }
+  if (typeof IXERA_FETES === "undefined" || !IXERA_FETES) return;
+  const forced = new URLSearchParams(window.location.search).get("fetes") === "1";
+  if (!forced && new Date() >= new Date(2027, 0, 5)) return;
 
   function start(fx) {
     const c = document.createElement("canvas");
@@ -1574,23 +1473,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     kick();
   }
 
-  // Pour tester : ?meteo=snow1, snow3, rain2, mix2, clear
-  const q = new URLSearchParams(window.location.search).get("meteo");
-  if (q) {
-    const m = q.match(/^(snow|rain|mix)([123])$/);
-    if (m) start({ kind: m[1], level: +m[2] });
-    return;
-  }
-  if (typeof IXERA_FETES !== "undefined" && IXERA_FETES) {
-    start({ kind: "snow", level: 3 });
-    getWeather().then(credit, () => {});
-    return;
-  }
-  getWeather().then((cond) => {
-    credit();
-    const fx = effectFrom(cond);
-    if (fx) start(fx);
-  }, () => {});
+  start({ kind: "snow", level: 3 });
 })();
 
 
