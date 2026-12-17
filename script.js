@@ -1666,8 +1666,8 @@ const DIAG_R = [
   if (!card || typeof DIAG_A === "undefined") return;
   // Version pour les partenaires : on pense à une entreprise cliente. Points de risque Oui / En partie / Non (la question 2 est inversée)
   const EQ = [
-    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il assurer la continuité?",
-     "If a key executive left tomorrow, could someone ensure continuity?", [0, 1, 2]],
+    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il assurer la continuité de ses fonctions?",
+     "If a key executive left tomorrow, could someone ensure continuity in their role?", [0, 1, 2]],
     ["Une part importante des revenus ou des relations clients repose-t-elle sur une seule personne?",
      "Does a large share of revenue or client relationships rest on a single person?", [2, 1, 0]],
     ["L’équipe de direction possède-t-elle les capacités qu’exige la stratégie d’entreprise des prochaines années?",
