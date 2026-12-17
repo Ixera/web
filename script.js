@@ -412,7 +412,6 @@ if (IXERA_FETES) {
     leadEn: "Thank you for 2026. Happy holidays.\n|Here’s to building what’s next|together in 2027."
   };
   heroVariants.pdg.messages.unshift(voeux);
-  heroVariants.invest.messages.unshift(voeux);
   // Le premier message affiché au chargement est celui des Fêtes
   const t0 = document.getElementById("heroTitle"), l0 = document.getElementById("heroLead");
   if (t0) { t0.setAttribute("data-fr", voeux.titleFr); t0.setAttribute("data-en", voeux.titleEn); }
