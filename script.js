@@ -334,6 +334,12 @@ var heroVariants = {
         leadEn: "Don’t wait for a vacancy|to rethink\nthe composition|of your leadership team."
       },
       {
+        titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
+        titleEn: "Leadership|risk\nis a governance|issue.",
+        leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
+        leadEn: "We help CEOs plan|leadership decisions\nand boards|oversee leadership risk."
+      },
+      {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
         titleEn: "Your strategy|and your team\nmust evolve|together.",
         leadFr: "Nous recrutons les dirigeants|dont vous avez besoin\n|pour exécuter votre stratégie.",
@@ -344,12 +350,6 @@ var heroVariants = {
         titleEn: "A team|is stronger\nwhen strengths|combine.",
         leadFr: "Nous évaluons les capacités|de l’équipe entière,\nau-delà|des qualités individuelles.",
         leadEn: "We assess the capabilities|of your entire leadership team,\n|beyond individual strengths."
-      },
-      {
-        titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
-        titleEn: "Leadership|risk\nis a governance|issue.",
-        leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
-        leadEn: "We help CEOs plan|leadership decisions\nand boards|oversee leadership risk."
       },
       {
         titleFr: "Ne subissez pas|le changement.\nAnticipez-le|et agissez tôt.",
@@ -643,7 +643,7 @@ function scheduleHeroRotation() {
   const v = heroVariants[heroRole];
   if (!v || v.messages.length < 2) return;
   if (heroTimer) clearTimeout(heroTimer);
-  const wait = heroManual ? 15000 : (heroIndex === 0 ? 9000 : HERO_ROTATE_MS);
+  const wait = heroManual ? 15000 : (heroIndex === 0 ? 6500 : HERO_ROTATE_MS);
   heroManual = false;
   heroTimer = setTimeout(() => showHeroMessage(heroIndex + 1, false), wait);
 }
