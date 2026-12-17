@@ -4471,3 +4471,37 @@ footer .footer-nav a{
   pointer-events:none;
   z-index:60;
 }
+
+/* Sapin des Fêtes : prend la place de la carte noire pendant le message des Fêtes */
+.hero-card .xmas-tree{
+  position:absolute;
+  left:50%;
+  top:50%;
+  height:96%;
+  width:auto;
+  max-width:96%;
+  transform:translate(-50%,-50%) scale(.96);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease, transform .6s ease;
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.14));
+}
+.hero-card{ transition:background .6s ease, box-shadow .6s ease; }
+.hero-card > *:not(.xmas-tree){ transition:opacity .5s ease; }
+.hero-card.is-tree{ background:transparent; box-shadow:none; overflow:visible; }
+.hero-card.is-tree > *:not(.xmas-tree){ opacity:0; pointer-events:none; }
+.hero-card.is-tree .xmas-tree{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+/* Mention de la source météo (licence d'Environnement Canada) */
+.footer-meteo{ display:block; margin-top:4px; opacity:.7; }
+/* Météo de Montréal en direct, discrète, en haut à gauche du haut de page */
+.hero-meteo{
+  position:absolute;
+  top:clamp(18px,2.4vw,34px);
+  left:clamp(24px,5vw,94px);
+  margin:0;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:rgba(17,17,15,.55);
+  z-index:2;
+}

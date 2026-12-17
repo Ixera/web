@@ -1363,85 +1363,193 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 
 
 
-// ===== Temps des Fêtes : portrait de Noël et neige légère dans le haut de page =====
+// ===== Temps des Fêtes : portraits de Noël et sapin à la place de la carte noire =====
 (function () {
   if (typeof IXERA_FETES === "undefined" || !IXERA_FETES) return;
   const img = document.querySelector('.about-person img[src="assets/jfl-portrait.jpg"]');
   if (img) img.src = "assets/jfl-portrait-noel.jpg";
   const img2 = document.querySelector('.about-person img[src="assets/dauphin-portrait.jpg"]');
   if (img2) img2.src = "assets/dauphin-portrait-noel.jpg";
+  // Sapin : remplace la carte noire tant que le message des Fêtes est affiché
+  const card = document.querySelector(".hero-card");
+  const title = document.getElementById("heroTitle");
+  if (!card || !title) return;
+  const tree = document.createElement("img");
+  tree.className = "xmas-tree";
+  tree.src = "assets/sapin.svg";
+  tree.alt = "";
+  tree.setAttribute("aria-hidden", "true");
+  card.appendChild(tree);
+  const sync = () => {
+    const on = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+    card.classList.toggle("is-tree", on);
+    card.setAttribute("aria-hidden", on ? "true" : "false");
+  };
+  sync();
+  new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
+})();
 
-  // Neige en continu sur toute la page, même en défilant; rien si l’on préfère moins d’animation.
+// ===== Météo de Montréal en direct (Environnement Canada) : neige, pluie ou rien =====
+// Pendant les Fêtes : tempête de neige en continu. Ensuite : la météo réelle de Montréal.
+(function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = document.createElement("canvas");
-  c.className = "hero-snow";
-  c.setAttribute("aria-hidden", "true");
-  document.body.appendChild(c);
-  const ctx = c.getContext("2d");
-  let w = 0, h = 0, dpr = 1;
-  function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    c.width = w * dpr; c.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const SOURCE = "https://api.weather.gc.ca/collections/citypageweather-realtime/items/qc-147?f=json";
+
+  function credit() {
+    const foot = document.querySelector("footer .footer-col-left");
+    if (!foot || document.querySelector(".footer-meteo")) return;
+    const sm = document.createElement("small");
+    sm.className = "footer-meteo";
+    sm.dataset.fr = "Météo de Montréal : Environnement et Changement climatique Canada";
+    sm.dataset.en = "Montréal weather: Environment and Climate Change Canada";
+    sm.textContent = document.documentElement.lang === "en" ? sm.dataset.en : sm.dataset.fr;
+    foot.appendChild(sm);
   }
-  size();
-  window.addEventListener("resize", size);
-  // Tempête : beaucoup de flocons, du vent en rafales, une vingtaine de secondes.
-  const count = Math.round(Math.min(420, Math.max(160, (w * h) / 2600)));
-  // Flocons dessinés une fois (avec une ombre douce pour qu'ils ressortent sur le fond pâle), puis recopiés.
-  const sprites = [2, 3, 4.5, 6].map((r) => {
-    const sc = document.createElement("canvas"), pad = 6, sz = Math.ceil((r + pad) * 2 * dpr);
-    sc.width = sc.height = sz;
-    const g = sc.getContext("2d");
-    g.scale(dpr, dpr);
-    g.shadowColor = "rgba(40,35,30,.3)";
-    g.shadowBlur = 6;
-    g.fillStyle = "#fff";
-    g.beginPath(); g.arc(r + pad, r + pad, r, 0, Math.PI * 2); g.fill();
-    return { c: sc, half: r + pad };
-  });
-  const flakes = [];
-  function flake(top) {
-    const k = Math.floor(Math.random() * 4);
-    return {
-      k: k,
-      x: Math.random() * (w + 200) - 100,
-      y: top ? -20 - Math.random() * h : Math.random() * h,
-      vy: 1.2 + k * 0.55 + Math.random() * 1.2,
-      vx: 0.6 + Math.random() * 1.2,
-      ph: Math.random() * Math.PI * 2,
-      a: 0.75 + Math.random() * 0.25
-    };
-  }
-  for (let i = 0; i < count; i++) flakes.push(flake(false));
-  const start = performance.now();
-  // En pause seulement quand l’onglet est caché
-  let running = false;
-  function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); } }
-  document.addEventListener("visibilitychange", kick);
-  function frame(t) {
-    if (document.hidden) { running = false; return; }
-    const el = t - start;
-    // Vent en rafales
-    const gust = 1.2 + Math.sin(el / 1700) * 1.1 + Math.sin(el / 640) * 0.5;
-    ctx.clearRect(0, 0, w, h);
-    let alive = 0;
-    for (const f of flakes) {
-      if (f.dead) continue;
-      f.ph += 0.03;
-      f.y += f.vy;
-      f.x += f.vx * gust + Math.sin(f.ph) * 0.6;
-      if (f.y > h + 20 || f.x > w + 40) {
-        Object.assign(f, flake(true)); f.y = -20; f.x = Math.random() * (w + 200) - 200;
-      }
-      alive++;
-      const sp = sprites[f.k];
-      ctx.globalAlpha = f.a;
-      ctx.drawImage(sp.c, f.x - sp.half, f.y - sp.half, sp.half * 2, sp.half * 2);
+
+  // « Montréal · −1 °C · Neige » dans le haut de page : la météo affichée est celle de Montréal, en ce moment
+  function badge(now) {
+    const hero = document.querySelector(".hero");
+    if (!hero || !now || now.temp == null || isNaN(+now.temp)) return;
+    let el = document.querySelector(".hero-meteo");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "hero-meteo";
+      hero.insertBefore(el, hero.firstChild);
+      // Aligné sur le texte du haut de page
+      const copy = hero.querySelector(".hero-copy");
+      const align = () => { if (copy) el.style.left = copy.offsetLeft + "px"; };
+      align();
+      window.addEventListener("resize", align);
     }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
+    let tp = Math.round(+now.temp);
+    if (Object.is(tp, -0)) tp = 0;
+    const t = (tp < 0 ? "−" + Math.abs(tp) : String(tp)) + " °C";
+    el.dataset.fr = "Montréal · " + t + (now.fr ? " · " + now.fr : "");
+    el.dataset.en = "Montréal · " + t + (now.en ? " · " + now.en : "");
+    el.textContent = document.documentElement.lang === "en" ? el.dataset.en : el.dataset.fr;
   }
-  kick();
+
+  // Lit la condition (anglais) et la traduit en effet : { kind: "snow" | "rain" | "mix", level: 1 à 3 }
+  function effectFrom(cond) {
+    const t = (cond || "").toLowerCase();
+    const level = /heavy|blizzard|blowing/.test(t) ? 3 : /light|flurr|drizzle|chance/.test(t) ? 1 : 2;
+    const snow = /snow|flurr|ice crystal|blizzard|ice pellet/.test(t);
+    const rain = /rain|drizzle|shower|thunder|freezing/.test(t);
+    if (snow && rain) return { kind: "mix", level: level };
+    if (snow) return { kind: "snow", level: level };
+    if (rain) return { kind: "rain", level: level };
+    return null;
+  }
+
+  function getWeather() {
+    try {
+      const c = JSON.parse(sessionStorage.getItem("ixera-meteo") || "null");
+      if (c && Date.now() - c.t < 30 * 60 * 1000) { if (c.now) badge(c.now); return Promise.resolve(c.cond); }
+    } catch (e) {}
+    return fetch(SOURCE)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const cc = j && j.properties && j.properties.currentConditions;
+        const cond = cc && cc.condition ? cc.condition.en || "" : "";
+        const now = {
+          en: cond,
+          fr: cc && cc.condition ? cc.condition.fr || "" : "",
+          temp: cc && cc.temperature && cc.temperature.value ? cc.temperature.value.en : null
+        };
+        try { sessionStorage.setItem("ixera-meteo", JSON.stringify({ t: Date.now(), cond: cond, now: now })); } catch (e) {}
+        badge(now);
+        return cond;
+      });
+  }
+
+  function start(fx) {
+    const c = document.createElement("canvas");
+    c.className = "hero-snow";
+    c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    const ctx = c.getContext("2d");
+    let w = 0, h = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener("resize", size);
+    const per = { 1: 0.3, 2: 0.6, 3: 1 }[fx.level] || 0.6;
+    const total = Math.round(Math.min(420, Math.max(160, (w * h) / 2600)) * per);
+    // Flocons dessinés une fois (ombre douce pour ressortir sur le fond pâle), puis recopiés
+    const sprites = [2, 3, 4.5, 6].map((r) => {
+      const sc = document.createElement("canvas"), pad = 6, sz = Math.ceil((r + pad) * 2 * dpr);
+      sc.width = sc.height = sz;
+      const g = sc.getContext("2d");
+      g.scale(dpr, dpr);
+      g.shadowColor = "rgba(40,35,30,.3)";
+      g.shadowBlur = 6;
+      g.fillStyle = "#fff";
+      g.beginPath(); g.arc(r + pad, r + pad, r, 0, Math.PI * 2); g.fill();
+      return { c: sc, half: r + pad };
+    });
+    const items = [];
+    function make(top) {
+      const rain = fx.kind === "rain" || (fx.kind === "mix" && Math.random() < 0.5);
+      const k = Math.floor(Math.random() * 4);
+      return rain
+        ? { rain: true, x: Math.random() * (w + 200) - 100, y: top ? -30 - Math.random() * h : Math.random() * h,
+            vy: 9 + Math.random() * 6, vx: 1.2 + Math.random() * 0.8, len: 12 + Math.random() * 12, a: 0.25 + Math.random() * 0.25 }
+        : { k: k, x: Math.random() * (w + 200) - 100, y: top ? -20 - Math.random() * h : Math.random() * h,
+            vy: 1.2 + k * 0.55 + Math.random() * 1.2, vx: 0.6 + Math.random() * 1.2, ph: Math.random() * Math.PI * 2, a: 0.75 + Math.random() * 0.25 };
+    }
+    for (let i = 0; i < total; i++) items.push(make(false));
+    const t0 = performance.now();
+    let running = false;
+    function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); } }
+    document.addEventListener("visibilitychange", kick);
+    function frame(t) {
+      if (document.hidden) { running = false; return; }
+      const el = t - t0;
+      const gust = 1.2 + Math.sin(el / 1700) * 1.1 + Math.sin(el / 640) * 0.5;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineCap = "round";
+      for (const f of items) {
+        if (f.rain) {
+          f.y += f.vy; f.x += f.vx;
+          if (f.y > h + 30) { Object.assign(f, make(true)); f.y = -30; }
+          ctx.globalAlpha = f.a;
+          ctx.strokeStyle = "#6b7685";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * f.len / f.vy, f.y - f.len); ctx.stroke();
+        } else {
+          f.ph += 0.03; f.y += f.vy;
+          f.x += f.vx * gust + Math.sin(f.ph) * 0.6;
+          if (f.y > h + 20 || f.x > w + 40) { Object.assign(f, make(true)); f.y = -20; f.x = Math.random() * (w + 200) - 200; }
+          const sp = sprites[f.k];
+          ctx.globalAlpha = f.a;
+          ctx.drawImage(sp.c, f.x - sp.half, f.y - sp.half, sp.half * 2, sp.half * 2);
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    kick();
+  }
+
+  // Pour tester : ?meteo=snow1, snow3, rain2, mix2, clear
+  const q = new URLSearchParams(window.location.search).get("meteo");
+  if (q) {
+    const m = q.match(/^(snow|rain|mix)([123])$/);
+    if (m) start({ kind: m[1], level: +m[2] });
+    return;
+  }
+  if (typeof IXERA_FETES !== "undefined" && IXERA_FETES) {
+    start({ kind: "snow", level: 3 });
+    getWeather().then(credit, () => {});
+    return;
+  }
+  getWeather().then((cond) => {
+    credit();
+    const fx = effectFrom(cond);
+    if (fx) start(fx);
+  }, () => {});
 })();

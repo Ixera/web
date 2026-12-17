@@ -1,0 +1,68 @@
+<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+  <style>.xt-lights circle{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}@media (prefers-reduced-motion: reduce){.xt-lights circle{animation:none}}</style>
+  <defs>
+    <linearGradient id="xt-g" x1="0" x2="1"><stop offset="0" stop-color="#2d7046"/><stop offset=".55" stop-color="#1b4f2f"/><stop offset="1" stop-color="#0f3320"/></linearGradient>
+    <radialGradient id="xt-b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff9a9d"/><stop offset=".4" stop-color="#ed1c24"/><stop offset="1" stop-color="#8f0d13"/></radialGradient>
+    <radialGradient id="xt-l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffdf80" stop-opacity=".95"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="xt-o" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
+  </defs>
+  <ellipse cx="200" cy="496" rx="140" ry="13" fill="#fff"/>
+  <rect x="188" y="450" width="24" height="46" rx="3" fill="#4e3322"/>
+  <path d="M200 330 L390 455 Q362.9 466.0 335.7 455 Q308.6 466.0 281.4 455 Q254.3 466.0 227.1 455 Q200.0 466.0 172.9 455 Q145.7 466.0 118.6 455 Q91.4 466.0 64.3 455 Q37.1 466.0 10.0 455 Z" fill="url(#xt-g)"/>
+  <path d="M200 255 L360 370 Q337.1 381.0 314.3 370 Q291.4 381.0 268.6 370 Q245.7 381.0 222.9 370 Q200.0 381.0 177.1 370 Q154.3 381.0 131.4 370 Q108.6 381.0 85.7 370 Q62.9 381.0 40.0 370 Z" fill="url(#xt-g)"/>
+  <path d="M200 185 L328 290 Q309.7 301.0 291.4 290 Q273.1 301.0 254.9 290 Q236.6 301.0 218.3 290 Q200.0 301.0 181.7 290 Q163.4 301.0 145.1 290 Q126.9 301.0 108.6 290 Q90.3 301.0 72.0 290 Z" fill="url(#xt-g)"/>
+  <path d="M200 120 L295 215 Q281.4 226.0 267.9 215 Q254.3 226.0 240.7 215 Q227.1 226.0 213.6 215 Q200.0 226.0 186.4 215 Q172.9 226.0 159.3 215 Q145.7 226.0 132.1 215 Q118.6 226.0 105.0 215 Z" fill="url(#xt-g)"/>
+  <path d="M200 60 L260 150 Q251.4 161.0 242.9 150 Q234.3 161.0 225.7 150 Q217.1 161.0 208.6 150 Q200.0 161.0 191.4 150 Q182.9 161.0 174.3 150 Q165.7 161.0 157.1 150 Q148.6 161.0 140.0 150 Z" fill="url(#xt-g)"/>
+  <g class="xt-lights">
+    <circle cx="296" cy="403" r="8" fill="url(#xt-l)" style="animation-delay:-0.03s"/>
+    <circle cx="142" cy="408" r="8" fill="url(#xt-l)" style="animation-delay:-0.01s"/>
+    <circle cx="209" cy="109" r="8" fill="url(#xt-l)" style="animation-delay:-0.70s"/>
+    <circle cx="196" cy="398" r="8" fill="url(#xt-l)" style="animation-delay:-1.24s"/>
+    <circle cx="195" cy="433" r="8" fill="url(#xt-l)" style="animation-delay:-1.02s"/>
+    <circle cx="204" cy="250" r="8" fill="url(#xt-l)" style="animation-delay:-0.22s"/>
+    <circle cx="215" cy="268" r="8" fill="url(#xt-l)" style="animation-delay:-1.54s"/>
+    <circle cx="273" cy="267" r="8" fill="url(#xt-l)" style="animation-delay:-1.60s"/>
+    <circle cx="291" cy="440" r="8" fill="url(#xt-l)" style="animation-delay:-1.51s"/>
+    <circle cx="153" cy="328" r="8" fill="url(#xt-l)" style="animation-delay:-1.23s"/>
+    <circle cx="198" cy="298" r="8" fill="url(#xt-l)" style="animation-delay:-1.32s"/>
+    <circle cx="252" cy="333" r="8" fill="url(#xt-l)" style="animation-delay:-1.66s"/>
+    <circle cx="243" cy="444" r="8" fill="url(#xt-l)" style="animation-delay:-0.15s"/>
+    <circle cx="166" cy="382" r="8" fill="url(#xt-l)" style="animation-delay:-1.05s"/>
+    <circle cx="214" cy="339" r="8" fill="url(#xt-l)" style="animation-delay:-0.33s"/>
+    <circle cx="216" cy="431" r="8" fill="url(#xt-l)" style="animation-delay:-0.25s"/>
+    <circle cx="279" cy="326" r="8" fill="url(#xt-l)" style="animation-delay:-1.83s"/>
+    <circle cx="266" cy="350" r="8" fill="url(#xt-l)" style="animation-delay:-0.78s"/>
+    <circle cx="262" cy="397" r="8" fill="url(#xt-l)" style="animation-delay:-0.81s"/>
+    <circle cx="311" cy="444" r="8" fill="url(#xt-l)" style="animation-delay:-0.67s"/>
+    <circle cx="270" cy="418" r="8" fill="url(#xt-l)" style="animation-delay:-1.41s"/>
+    <circle cx="230" cy="137" r="8" fill="url(#xt-l)" style="animation-delay:-0.28s"/>
+    <circle cx="134" cy="323" r="8" fill="url(#xt-l)" style="animation-delay:-1.54s"/>
+    <circle cx="145" cy="388" r="8" fill="url(#xt-l)" style="animation-delay:-0.17s"/>
+    <circle cx="70" cy="438" r="8" fill="url(#xt-l)" style="animation-delay:-2.29s"/>
+    <circle cx="263" cy="438" r="8" fill="url(#xt-l)" style="animation-delay:-0.38s"/>
+    <circle cx="214" cy="225" r="8" fill="url(#xt-l)" style="animation-delay:-1.84s"/>
+    <circle cx="311" cy="352" r="8" fill="url(#xt-l)" style="animation-delay:-1.31s"/>
+    <circle cx="188" cy="223" r="8" fill="url(#xt-l)" style="animation-delay:-1.02s"/>
+    <circle cx="209" cy="162" r="8" fill="url(#xt-l)" style="animation-delay:-0.73s"/>
+    <circle cx="215" cy="191" r="8" fill="url(#xt-l)" style="animation-delay:-0.86s"/>
+    <circle cx="191" cy="197" r="8" fill="url(#xt-l)" style="animation-delay:-1.82s"/>
+    <circle cx="99" cy="417" r="8" fill="url(#xt-l)" style="animation-delay:-1.26s"/>
+    <circle cx="344" cy="445" r="8" fill="url(#xt-l)" style="animation-delay:-1.29s"/>
+  </g>
+  <circle cx="167" cy="170" r="7" fill="url(#xt-b)"/>
+  <circle cx="133" cy="437" r="7" fill="url(#xt-b)"/>
+  <circle cx="241" cy="354" r="9" fill="url(#xt-b)"/>
+  <circle cx="223" cy="402" r="8" fill="url(#xt-b)"/>
+  <circle cx="172" cy="312" r="10" fill="url(#xt-b)"/>
+  <circle cx="243" cy="261" r="8" fill="url(#xt-b)"/>
+  <circle cx="154" cy="359" r="9" fill="url(#xt-b)"/>
+  <circle cx="243" cy="184" r="9" fill="url(#xt-b)"/>
+  <circle cx="187" cy="134" r="7" fill="url(#xt-b)"/>
+  <circle cx="327" cy="426" r="9" fill="url(#xt-b)"/>
+  <circle cx="171" cy="422" r="7" fill="url(#xt-b)"/>
+  <circle cx="114" cy="398" r="8" fill="url(#xt-b)"/>
+  <circle cx="164" cy="258" r="8" fill="url(#xt-b)"/>
+  <circle cx="243" cy="302" r="10" fill="url(#xt-b)"/>
+  <circle cx="200" cy="50" r="34" fill="url(#xt-l)"/>
+  <path d="M200 24 L207.6 43.5 L228.5 44.6 L212.3 57.8 L217.6 78 L200 66.7 L182.4 78 L187.7 57.8 L171.5 44.6 L192.4 43.5 Z" fill="url(#xt-o)"/>
+</svg>
