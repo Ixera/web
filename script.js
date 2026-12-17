@@ -1432,14 +1432,16 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   tree.alt = "";
   tree.setAttribute("aria-hidden", "true");
   card.appendChild(tree);
+  const phone = window.matchMedia("(max-width: 600px)"); // sur téléphone, pas de sapin : la carte noire reste
   const sync = () => {
     if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la droite reste figée
-    const on = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+    const on = !phone.matches && (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
     card.classList.toggle("is-tree", on);
     card.setAttribute("aria-hidden", on ? "true" : "false");
   };
   sync();
   new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
+  if (phone.addEventListener) phone.addEventListener("change", sync);
 })();
 
 // ===== Neige des Fêtes : seulement pendant le message des Fêtes du carrousel, jusqu’au 4 janvier 2027 inclus =====
