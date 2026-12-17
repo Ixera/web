@@ -4745,15 +4745,20 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 
 /* ===== Page Écosystème : mêmes tailles et mêmes graisses que la page principale (image de marque) ===== */
-.eco-title{ max-width:880px; font-size:clamp(38.5px,3.85vw,66px); font-weight:800; letter-spacing:-.062em; line-height:1.02; }
-.eco-lead{ max-width:800px; color:#292620; font-size:clamp(23px,1.95vw,31px); line-height:1.22; letter-spacing:-.025em; }
+.eco-title{ max-width:880px; font-size:clamp(37px,3.68vw,63px); font-weight:800; letter-spacing:-.062em; line-height:1.02; }
+.eco-lead{ max-width:760px; color:#292620; font-size:clamp(23px,1.76vw,30px); line-height:1.4; letter-spacing:-.012em; }
 .eco-h2{ font-size:clamp(30px,3vw,46px); font-weight:800; line-height:1.06; letter-spacing:-.052em; }
 .eco-steps h3{ font-weight:850; }
 .eco-steps p, .eco-who-more{ color:#343029; font-size:clamp(18px,1.35vw,21px); line-height:1.5; letter-spacing:-.015em; }
 .eco-btn{ font-size:14px; padding:11px 26px; }
 @media(max-width:640px){
   .eco-title{ font-size:41px; }
-  .eco-lead{ font-size:21px; }
+  .eco-lead{ font-size:21px; line-height:1.22; letter-spacing:-.025em; }
   .eco-h2{ font-size:29px; }
 }
 
+/* En-tête avec les trois profils : le menu se centre dans l'espace libre, entre les profils et « Nous joindre » */
+@media(min-width:981px){
+  .site-header:has(.aud-switch){ grid-template-columns:auto 1fr auto; column-gap:28px; }
+  .site-header:has(.aud-switch) .nav-links{ justify-self:center; }
+}
