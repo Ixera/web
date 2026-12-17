@@ -1491,8 +1491,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 // ===== Questions de l’autodiagnostic (page principale et page Écosystème) =====
 // Points de risque : Oui / En partie / Non (la question 2 est inversée : « oui » = risque)
 const DIAG_Q = [
-  ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 90 jours?",
-   "If a key executive left tomorrow, could someone step in within 90 days?", [0, 1, 2]],
+  ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 30 jours?",
+   "If a key executive left tomorrow, could someone step in within 30 days?", [0, 1, 2]],
   ["Une part importante de vos revenus ou de vos relations clients repose-t-elle sur une seule personne?",
    "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
   ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
