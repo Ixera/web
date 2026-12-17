@@ -1506,8 +1506,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
      "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
     ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
      "Does your leadership team have the capabilities your three-year strategy requires?", [0, 1, 2]],
-    ["Votre conseil revoit-il la relève des postes clés au moins une fois par année?",
-     "Does your board review succession for key roles at least once a year?", [0, 1, 2]],
+    ["Votre conseil revoit-il la relève des postes clés chaque trimestre?",
+     "Does your board review succession for key roles every quarter?", [0, 1, 2]],
     ["Savez-vous quels dirigeants vous approcheriez à l’externe si un poste clé se libérait?",
      "Do you know which outside executives you would approach if a key role opened up?", [0, 1, 2]],
   ];
