@@ -4764,3 +4764,8 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 /* Sous-titre de la page Écosystème : coupures choisies à la main (ordinateur : retours de ligne; téléphone : « | ») */
 @media(min-width:600px){ .eco-lead{ white-space:pre-line; } .eco-lead .mbr{ display:none; } }
+/* Pour qui : 8 cases (4 x 2); la dernière ouvre la liste, en plus pâle */
+@media(min-width:981px){ .eco-who{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.eco-who li.eco-who-all{ color:var(--muted); font-weight:600; }
+.eco-who li.eco-who-all::before{ background:var(--soft); }
+
