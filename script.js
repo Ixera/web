@@ -325,6 +325,12 @@ var heroVariants = {
   pdg: {
     messages: [
       {
+        titleFr: "Du recrutement|réactif\nau management|stratégique.",
+        titleEn: "From reactive|recruitment\nto strategic|management.",
+        leadFr: "N’attendez pas qu’un poste|se libère\npour repenser|votre équipe de direction.",
+        leadEn: "Don’t wait for a vacancy|to rethink\nthe composition|of your leadership team."
+      },
+      {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
         titleEn: "Your strategy|and your team\nmust evolve|together.",
         leadFr: "Nous recrutons les dirigeants|dont vous avez besoin\n|pour exécuter votre stratégie.",
@@ -347,12 +353,6 @@ var heroVariants = {
         titleEn: "Don’t just|react to change.\nAnticipate it|and act early.",
         leadFr: "Gérez l’évolution de votre équipe|de direction\navec la même|rigueur que votre stratégie.",
         leadEn: "Manage the evolution of your|leadership team\nwith the same|rigor as your business strategy."
-      },
-      {
-        titleFr: "Du recrutement|réactif\nau management|stratégique.",
-        titleEn: "From reactive|recruitment\nto strategic|management.",
-        leadFr: "N’attendez pas qu’un poste|se libère\npour repenser|votre équipe de direction.",
-        leadEn: "Don’t wait for a vacancy|to rethink\nthe composition|of your leadership team."
       }
     ]
   },
