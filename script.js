@@ -1660,6 +1660,12 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     box.hidden = false;
     const first = box.querySelector(".diag-a"); if (first) first.focus();
   });
+  // Depuis une autre page (Écosystème) : index.html#autodiagnostic ouvre directement l’autodiagnostic
+  if (location.hash === "#autodiagnostic") {
+    const chip = document.querySelector('[data-chip="postes"]');
+    if (chip) { chip.click(); start.click(); }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   // À la fermeture de la fenêtre, on revient aux cinq questions essentielles
   const overlay = box.closest(".chip-overlay");
   if (overlay) new MutationObserver(() => {
