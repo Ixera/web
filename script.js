@@ -1392,13 +1392,16 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
 })();
 
-// ===== Neige des Fêtes : tempête sur toute la page, jusqu’au 4 janvier 2027 inclus =====
+// ===== Neige des Fêtes : seulement pendant le message des Fêtes du carrousel, jusqu’au 4 janvier 2027 inclus =====
 // Test : ?fetes=1 force aussi la neige.
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (typeof IXERA_FETES === "undefined" || !IXERA_FETES) return;
   const forced = new URLSearchParams(window.location.search).get("fetes") === "1";
   if (!forced && new Date() >= new Date(2027, 0, 5)) return;
+  const title = document.getElementById("heroTitle");
+  if (!title) return;
+  let active = false;
 
   function start(fx) {
     const c = document.createElement("canvas");
@@ -1442,10 +1445,18 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     for (let i = 0; i < total; i++) items.push(make(false));
     const t0 = performance.now();
     let running = false;
-    function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); } }
+    function kick() { if (!running && active && !document.hidden) { running = true; requestAnimationFrame(frame); } }
     document.addEventListener("visibilitychange", kick);
+    // La neige suit le message des Fêtes : elle apparaît avec lui et s’efface quand le carrousel passe au suivant
+    const sync = () => {
+      active = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      c.classList.toggle("is-on", active);
+      kick();
+    };
+    sync();
+    new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
     function frame(t) {
-      if (document.hidden) { running = false; return; }
+      if (document.hidden || (!active && getComputedStyle(c).opacity === "0")) { running = false; return; }
       const el = t - t0;
       const gust = 1.2 + Math.sin(el / 1700) * 1.1 + Math.sin(el / 640) * 0.5;
       ctx.clearRect(0, 0, w, h);
@@ -1473,7 +1484,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     kick();
   }
 
-  start({ kind: "snow", level: 3 });
+  start({ kind: "snow", level: 2 });
 })();
 
 

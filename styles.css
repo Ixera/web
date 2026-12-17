@@ -4470,7 +4470,10 @@ footer .footer-nav a{
   height:100vh;
   pointer-events:none;
   z-index:60;
+  opacity:0;
+  transition:opacity 1.2s ease;
 }
+.hero-snow.is-on{ opacity:1; }
 
 /* Sapin des Fêtes : prend la place de la carte noire pendant le message des Fêtes */
 .hero-card .xmas-tree{
