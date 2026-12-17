@@ -4632,6 +4632,7 @@ footer .footer-nav a{
 }
 .eco-who li::before{ content:""; display:block; width:22px; height:3px; background:var(--red); margin-bottom:16px; border-radius:2px; }
 .eco-who li:hover{ background:var(--paper-2); }
+.eco-who-more{ margin:22px 0 0; font-size:clamp(17px,1.4vw,20px); line-height:1.45; color:var(--muted); }
 
 /* Du Québec au reste du monde */
 .eco-world-wrap{ padding:clamp(56px,6vw,96px) clamp(24px,5vw,94px); border-bottom:1px solid var(--line); }
