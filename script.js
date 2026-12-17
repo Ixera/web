@@ -1612,11 +1612,32 @@ const DIAG_R = [
 // ===== Autodiagnostic dans la carte de la page Écosystème : une question à la fois, résultat dans la carte =====
 (function () {
   const card = document.getElementById("ecoQuiz");
-  if (!card || typeof DIAG_Q === "undefined") return;
+  if (!card || typeof DIAG_A === "undefined") return;
+  // Version pour les partenaires : on pense à une entreprise cliente. Points de risque Oui / En partie / Non (la question 2 est inversée)
+  const EQ = [
+    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il assurer la continuité?",
+     "If a key executive left tomorrow, could someone ensure continuity?", [0, 1, 2]],
+    ["Une part importante des revenus ou des relations clients repose-t-elle sur une seule personne?",
+     "Does a large share of revenue or client relationships rest on a single person?", [2, 1, 0]],
+    ["L’équipe de direction possède-t-elle les capacités qu’exige la stratégie d’entreprise des prochaines années?",
+     "Does the leadership team have the capabilities the company’s strategy requires in the coming years?", [0, 1, 2]],
+    ["Le risque lié aux postes clés fait-il l’objet d’une revue régulière?",
+     "Is key-role risk reviewed on a regular basis?", [0, 1, 2]],
+    ["L’entreprise connaît-elle les dirigeants qu’elle pourrait approcher à l’externe?",
+     "Does the company know which executives it could approach externally?", [0, 1, 2]],
+  ];
+  const ER = [
+    { max: 3, fr: ["Signal faible.", "Peu de vulnérabilités ressortent de vos réponses."],
+      en: ["Low signal.", "Few vulnerabilities stand out in your answers."] },
+    { max: 6, fr: ["Signal à surveiller.", "Certaines vulnérabilités méritent une discussion avec votre client."],
+      en: ["Signal to watch.", "Some vulnerabilities deserve a discussion with your client."] },
+    { max: 10, fr: ["Signal fort.", "Le risque managérial mérite une évaluation approfondie."],
+      en: ["Strong signal.", "Leadership risk warrants an in-depth assessment."] },
+  ];
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
-  const picks = new Array(DIAG_Q.length).fill(null);
+  const picks = new Array(EQ.length).fill(null);
   let cur = 0;
   const body = make("div", "eco-q-body");
   body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
@@ -1624,10 +1645,11 @@ const DIAG_R = [
 
   function showQuestion(focus) {
     body.innerHTML = "";
-    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + DIAG_Q.length, "Question " + (cur + 1) + " of " + DIAG_Q.length);
+    const invite = T(make("p", "eco-q-invite"), "Pensez à une entreprise que vous accompagnez.", "Think of a company you work with.");
+    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + EQ.length, "Question " + (cur + 1) + " of " + EQ.length);
     const bar = make("div", "eco-q-bar");
-    DIAG_Q.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; bar.appendChild(s); });
-    const q = T(make("p", "eco-q-text"), DIAG_Q[cur][0], DIAG_Q[cur][1]);
+    EQ.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; bar.appendChild(s); });
+    const q = T(make("p", "eco-q-text"), EQ[cur][0], EQ[cur][1]);
     q.id = "eco-q-text";
     const row = make("div", "eco-q-answers");
     row.setAttribute("role", "radiogroup");
@@ -1641,7 +1663,7 @@ const DIAG_R = [
         picks[cur] = k;
         row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
         bar.children[cur].className = "is-done";
-        setTimeout(() => { if (cur < DIAG_Q.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
+        setTimeout(() => { if (cur < EQ.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
       });
       row.appendChild(b);
     });
@@ -1649,13 +1671,13 @@ const DIAG_R = [
     back.type = "button";
     back.hidden = cur === 0;
     back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
-    [step, bar, q, row, back].forEach((e) => body.appendChild(e));
+    [invite, step, bar, q, row, back].forEach((e) => body.appendChild(e));
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
 
   function showResult() {
-    const score = picks.reduce((s, k, i) => s + DIAG_Q[i][2][k], 0);
-    const r = DIAG_R.find((x) => score <= x.max);
+    const score = picks.reduce((s, k, i) => s + EQ[i][2][k], 0);
+    const r = ER.find((x) => score <= x.max);
     body.innerHTML = "";
     const step = T(make("p", "eco-q-step"), "Votre résultat", "Your result");
     const lvl = T(make("p", "eco-r-level"), r.fr[0], r.en[0]);
@@ -1667,7 +1689,8 @@ const DIAG_R = [
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { picks.fill(null); cur = 0; showQuestion(true); });
-    [step, lvl, meter, txt, cta, again].forEach((e) => body.appendChild(e));
+    const note = T(make("p", "eco-r-note"), "Cinq questions donnent un premier signal, pas un diagnostic.", "Five questions give a first signal, not a diagnosis.");
+    [step, lvl, meter, txt, cta, note, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
     cta.focus({ preventScroll: true });
   }
