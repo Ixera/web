@@ -4957,3 +4957,19 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #dirigeants .leaders-caption{ margin-top:6px; font-size:14px; }
 }
 
+
+/* ===== Cellulaire : À propos tient dans un écran (texte au gabarit des Services, portraits réduits) ===== */
+@media(max-width:600px){
+  #apropos .about-content{ row-gap:10px; }
+  #apropos .about-copy .about-dots{ margin-bottom:8px; }
+  #apropos .about-copy > p:not(.about-signature){ font-size:15px; line-height:1.42; margin:0 0 6px; }
+  #apropos .about-copy > p.about-signature{ font-size:15px; margin:10px 0 0; }
+  #apropos .mv-buttons{ margin-top:8px; }
+  #apropos .about-team{ margin-top:0; }
+  #apropos .about-person{ width:140px; }
+  #apropos .about-person img{ width:72px; height:72px; }
+  #apropos .about-person figcaption{ margin-top:6px; }
+  #apropos .about-person-name{ font-size:13.5px; min-height:0; }
+  #apropos .about-person-role{ font-size:12.5px; margin-top:2px; }
+  #apropos .about-in{ margin-top:2px; transform:scale(.8); }
+}
