@@ -4989,3 +4989,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .eco-who li{ padding:10px 12px; font-size:14px; line-height:1.25; }
   .eco-who li.eco-who-all{ grid-column:auto; }
 }
+@media(max-width:600px){
+  /* Blogue : titres d'articles sans gras */
+  #points-de-vue .blog-tile h3{ font-weight:500; letter-spacing:-.01em; }
+}

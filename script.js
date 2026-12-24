@@ -1298,7 +1298,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   });
 });
 
-// Dirigeants : le schéma se forme au défilement (cellulaire : d'un coup, aux trois quarts visible; ordinateur : il suit l'écran).
+// Dirigeants : le schéma se forme au défilement (cellulaire : d'un coup, aux trois quarts visible, et il se défait en remontant vers le haut de l'écran; ordinateur : il suit l'écran).
 // En remontant, il se défait.
 (function () {
   const fig = document.querySelector(".leaders-figure");
@@ -1330,7 +1330,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     const vh = window.innerHeight;
     if (window.innerWidth <= 600) {
       const seen = (vh - r.top) / r.height; // part du schéma visible depuis le bas
-      goal = seen >= 0.75 ? 1 : 0;
+      // Il se forme aux trois quarts visible au bas de l'écran et se défait quand il remonte vers le haut de l'écran
+      goal = seen >= 0.75 && r.top > vh * 0.3 ? 1 : 0;
       if (cur !== goal && !raf) raf = requestAnimationFrame(step);
       return;
     }
