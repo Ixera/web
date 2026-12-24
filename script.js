@@ -1298,8 +1298,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   });
 });
 
-// Dirigeants : le schéma se forme au fil du défilement. Il commence quand il entre par le bas de l'écran
-// et il est complet quand son centre atteint le milieu de l'écran. En remontant, il se défait.
+// Dirigeants : le schéma se forme au défilement (cellulaire : d'un coup, aux trois quarts visible; ordinateur : il suit l'écran).
+// En remontant, il se défait.
 (function () {
   const fig = document.querySelector(".leaders-figure");
   if (!fig || !fig.querySelector(".venn--two")) return;
@@ -1307,18 +1307,34 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   fig.classList.add("is-scroll");
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const ease = (x) => 1 - Math.pow(1 - x, 2);
+  const apply = (p) => {
+    fig.style.setProperty("--vp-move", ease(clamp(p / 0.8)).toFixed(3));
+    fig.style.setProperty("--vp-core", clamp((p - 0.72) / 0.2).toFixed(3));
+    fig.style.setProperty("--vp-cap", clamp((p - 0.85) / 0.15).toFixed(3));
+  };
+  // Cellulaire : le schéma se forme d'un coup quand les trois quarts sont visibles au bas de l'écran,
+  // et se défait quand on remonte sous ce seuil. Ordinateur : il suit le défilement.
+  let cur = 0, goal = 0, raf = 0, last = 0;
+  const step = (t) => {
+    const dt = last ? t - last : 16; last = t;
+    const d = dt / 900; // environ 0,9 s pour se former
+    cur = goal > cur ? Math.min(goal, cur + d) : Math.max(goal, cur - d);
+    apply(cur);
+    raf = cur !== goal ? requestAnimationFrame(step) : 0;
+    if (!raf) last = 0;
+  };
   let ticking = false;
   const update = () => {
     ticking = false;
     const r = fig.getBoundingClientRect();
     const vh = window.innerHeight;
-    // Cellulaire : le schéma est au bas de l'écran, il doit être complet dès qu'il est presque entièrement visible
-    const p = window.innerWidth <= 600
-      ? clamp((vh + 120 - r.top) / (120 + r.height * 0.75))
-      : clamp((vh - r.top) / (vh / 2 + r.height / 2));
-    fig.style.setProperty("--vp-move", ease(clamp(p / 0.8)).toFixed(3));
-    fig.style.setProperty("--vp-core", clamp((p - 0.72) / 0.2).toFixed(3));
-    fig.style.setProperty("--vp-cap", clamp((p - 0.85) / 0.15).toFixed(3));
+    if (window.innerWidth <= 600) {
+      const seen = (vh - r.top) / r.height; // part du schéma visible depuis le bas
+      goal = seen >= 0.75 ? 1 : 0;
+      if (cur !== goal && !raf) raf = requestAnimationFrame(step);
+      return;
+    }
+    apply(clamp((vh - r.top) / (vh / 2 + r.height / 2)));
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   update();
