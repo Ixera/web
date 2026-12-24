@@ -1312,7 +1312,10 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     ticking = false;
     const r = fig.getBoundingClientRect();
     const vh = window.innerHeight;
-    const p = clamp((vh - r.top) / (vh / 2 + r.height / 2));
+    // Cellulaire : le schéma est au bas de l'écran, il doit être complet dès qu'il est presque entièrement visible
+    const p = window.innerWidth <= 600
+      ? clamp((vh + 120 - r.top) / (120 + r.height * 0.75))
+      : clamp((vh - r.top) / (vh / 2 + r.height / 2));
     fig.style.setProperty("--vp-move", ease(clamp(p / 0.8)).toFixed(3));
     fig.style.setProperty("--vp-core", clamp((p - 0.72) / 0.2).toFixed(3));
     fig.style.setProperty("--vp-cap", clamp((p - 0.85) / 0.15).toFixed(3));

@@ -4952,8 +4952,8 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   }
   #dirigeants .leaders-btn::after{ content:"\2192"; position:static; transform:none; background:none; width:auto; height:auto; }
   #dirigeants .leaders-figure{ margin-top:4px; }
-  #dirigeants .leaders-figure{ max-width:190px; margin:0 auto; }
-  #dirigeants .leaders-figure .venn{ width:100%; height:auto; }
+  #dirigeants .leaders-figure{ max-width:none; margin:0; text-align:center; }
+  #dirigeants .leaders-figure .venn{ display:block; width:190px; max-width:100%; height:auto; margin:0 auto; }
   #dirigeants .leaders-caption{ margin-top:6px; font-size:14px; }
 }
 
