@@ -4811,3 +4811,53 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 /* ===== Modèle : sans numéros, le titre ouvre la carte ===== */
 .approach-toggle > span:first-child{ display:none; }
 .approach-step h3{ margin-top:0; }
+
+/* ===== Cellulaire : le modèle en ligne de parcours =====
+   Une ligne rouge fine relie quatre points. Pas de boîtes, pas de flèches.
+   Le point d'Actions est plein; la ligne finit en courbe vers « Rétroaction continue ». */
+@media(max-width:600px){
+  #approche .approach-system{ display:block; row-gap:0; padding:0; margin-top:22px; }
+  #approche .approach-system::before, #approche .approach-system::after{ content:none; }
+  #approche .approach-system > .approach-step,
+  #approche .approach-system > .approach-step:hover{
+    min-height:0; padding:0 0 30px 38px;
+    background:none; border:0; border-radius:0; box-shadow:none; color:inherit;
+  }
+  #approche .approach-step::before, #approche .approach-step::after{ all:unset; }
+  /* Point */
+  #approche .approach-step::before{
+    content:""; position:absolute; left:0; top:6px;
+    width:11px; height:11px; border:1.5px solid var(--red); border-radius:50%;
+    background:var(--paper); z-index:1;
+    transition:background .25s ease;
+  }
+  #approche .approach-step:has(.approach-toggle[aria-expanded="true"])::before{ background:var(--red); }
+  #approche .approach-step.red-step::before{
+    background:var(--red); box-shadow:0 0 0 5px rgba(237,28,36,.14);
+  }
+  /* Ligne */
+  #approche .approach-step::after{
+    content:""; position:absolute; left:6.25px; top:24px; bottom:-2px;
+    width:1.5px; background:var(--red);
+  }
+  #approche .approach-step:last-child{ padding-bottom:18px; }
+  #approche .approach-step:last-child::after{ bottom:0; top:26px; }
+  /* Textes : la dernière étape reprend les couleurs normales */
+  #approche .approach-step h3{ color:var(--ink); }
+  #approche .red-step span, #approche .red-step p{ color:var(--muted); }
+  #approche .red-step span.approach-sub{ color:var(--muted); opacity:.85; }
+  #approche .red-step .approach-plus{ color:var(--ink); }
+  #approche .red-step .approach-detail{ border-top-color:var(--line); }
+  #approche .red-step .approach-detail h4{ color:var(--ink); }
+  #approche .red-step .approach-detail p{ color:var(--muted); }
+  #approche .approach-step .approach-toggle + p{ margin-top:10px; }
+  #approche .approach-detail{ margin-top:16px; padding-top:14px; }
+  /* Boucle */
+  #approche .approach-loop{ position:relative; margin:0; padding:10px 0 0 38px; text-align:left; height:auto; }
+  #approche .approach-loop::before{
+    content:""; position:absolute; left:6.25px; top:0;
+    width:22px; height:19px;
+    border-left:1.5px solid var(--red); border-bottom:1.5px solid var(--red);
+    border-bottom-left-radius:12px;
+  }
+}
