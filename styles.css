@@ -4879,3 +4879,13 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #approche .approach-loop{ padding-left:32px; }
   #approche .approach-loop::before{ width:18px; }
 }
+
+/* ===== Cellulaire : Résultats au même rythme que les autres sections, liste plus serrée ===== */
+@media(max-width:600px){
+  #resultats.section{ padding-top:56px; padding-bottom:56px; }
+  #resultats .results-layout{ row-gap:28px; }
+  #resultats .eyebrow{ margin-bottom:0; }
+  #resultats .results-intro{ margin-bottom:14px; }
+  #resultats .results-grid .result-item{ padding:16px 0 18px; }
+  #resultats .result-accent{ margin-bottom:10px; }
+}
