@@ -4861,3 +4861,21 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
     border-bottom-left-radius:12px;
   }
 }
+
+/* ===== Cellulaire : modèle plus compact, au gabarit des cartes Services ===== */
+@media(max-width:600px){
+  #approche .approach-system{ margin-top:14px; }
+  #approche .approach-system > .approach-step,
+  #approche .approach-system > .approach-step:hover{ padding:0 0 18px 32px; }
+  #approche .approach-step:last-child{ padding-bottom:12px; }
+  #approche .approach-step h3{ font-size:20px; line-height:1.1; letter-spacing:-.03em; }
+  #approche .approach-step span.approach-sub{ margin-top:3px; font-size:10.5px; }
+  #approche .approach-step .approach-toggle + p{ margin-top:6px; font-size:15px; line-height:1.4; }
+  #approche .approach-step::before{ top:5px; }
+  #approche .approach-step::after{ top:22px; bottom:-1px; }
+  #approche .approach-step:last-child::after{ top:24px; }
+  #approche .approach-plus{ transform:scale(.8); transform-origin:top right; }
+  #approche .approach-detail p, #approche .approach-detail h4{ font-size:14px; }
+  #approche .approach-loop{ padding-left:32px; }
+  #approche .approach-loop::before{ width:18px; }
+}
