@@ -4807,3 +4807,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #service .eyebrow, #dirigeants .eyebrow, #apropos .eyebrow{ margin-bottom:0; }
   #dirigeants .leaders-title{ margin-bottom:14px; }
 }
+
+/* ===== Modèle : sans numéros, le titre ouvre la carte ===== */
+.approach-toggle > span:first-child{ display:none; }
+.approach-step h3{ margin-top:0; }
