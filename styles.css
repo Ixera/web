@@ -5094,3 +5094,11 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .contact-modal .contact-privacy{ margin-top:8px; font-size:12px; line-height:1.4; }
   .contact-modal .contact-phone{ margin-top:8px; font-size:14px; }
 }
+
+/* Test Écosystème : réponse « Je ne sais pas » et réflexion finale */
+.eco-q-answers .eco-q-a{ white-space:nowrap; }
+.eco-r-reflect{ margin:6px 0 4px; font-size:clamp(20px,1.7vw,24px); line-height:1.3; font-weight:800; letter-spacing:-.02em; color:#fff; }
+@media(max-width:600px){ .eco-q-answers .eco-q-a{ font-size:13.5px; padding:11px 4px; } }
+.eco-r-invite{ margin:14px 0 14px; font-size:15px; line-height:1.4; color:rgba(255,255,255,.78); }
+.eco-quiz .eco-btn.eco-btn-light{ align-self:flex-start; width:auto; }
+@media(max-width:600px){ .eco-quiz .eco-q-answers{ grid-template-columns:1fr 1fr 1.45fr; } }

@@ -1692,28 +1692,21 @@ const DIAG_R = [
 // ===== Autodiagnostic dans la carte de la page Écosystème : une question à la fois, résultat dans la carte =====
 (function () {
   const card = document.getElementById("ecoQuiz");
-  if (!card || typeof DIAG_A === "undefined") return;
-  // Version pour les partenaires : on pense à une entreprise cliente. Points de risque Oui / En partie / Non (la question 2 est inversée)
+  if (!card) return;
+  // Version pour les partenaires : reconnaître des signes, sans évaluer l’entreprise. Pas de score, pas de niveau de risque.
   const EQ = [
-    ["Si un dirigeant clé partait demain, quelqu’un pourrait-il assurer la continuité de ses fonctions?",
-     "If a key executive left tomorrow, could someone ensure continuity in their role?", [0, 1, 2]],
-    ["Une part importante des revenus ou des relations clients repose-t-elle sur une seule personne?",
-     "Does a large share of revenue or client relationships rest on a single person?", [2, 1, 0]],
-    ["L’équipe de direction possède-t-elle les compétences et l’expérience qu’exige la stratégie d’entreprise des prochaines années?",
-     "Does the leadership team have the skills and experience the company’s strategy requires in the coming years?", [0, 1, 2]],
-    ["Le risque de bris de continuité aux postes clés est-il revu régulièrement?",
-     "Is the risk of a continuity break in key roles reviewed regularly?", [0, 1, 2]],
-    ["L’entreprise entretient-elle un vivier de talents externes pour ses postes clés?",
-     "Does the company maintain an external talent pool for its key roles?", [0, 1, 2]],
+    ["L’entreprise doit-elle pourvoir un poste de direction ou renforcer son équipe?",
+     "Does the company need to fill a leadership role or strengthen its team?"],
+    ["L’entreprise prévoit-elle une acquisition, une expansion ou une transformation importante?",
+     "Is the company planning an acquisition, an expansion or a major transformation?"],
+    ["Le départ imprévu d’un dirigeant clé pourrait-il compromettre la continuité de l’entreprise?",
+     "Could the unexpected departure of a key executive jeopardize the company’s continuity?"],
+    ["La relève du PDG ou d’un membre de l’équipe de direction est-elle un sujet de préoccupation?",
+     "Is succession for the CEO or a member of the leadership team a concern?"],
+    ["Votre client a-t-il déjà vécu un recrutement de dirigeant qui n’a pas donné les résultats attendus?",
+     "Has your client ever had an executive hire that didn’t deliver the expected results?"],
   ];
-  const ER = [
-    { max: 3, fr: ["Signal faible.", "Peu de vulnérabilités ressortent de vos réponses."],
-      en: ["Low signal.", "Few vulnerabilities stand out in your answers."] },
-    { max: 6, fr: ["Signal à surveiller.", "Certaines vulnérabilités méritent une discussion avec votre client."],
-      en: ["Signal to watch.", "Some vulnerabilities deserve a discussion with your client."] },
-    { max: 10, fr: ["Signal fort.", "Le risque managérial mérite une évaluation approfondie."],
-      en: ["Strong signal.", "Leadership risk warrants an in-depth assessment."] },
-  ];
+  const EA = [["Oui", "Yes"], ["Non", "No"], ["Je ne sais pas", "I don’t know"]]; // 0 = oui, 1 = non, 2 = je ne sais pas
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
@@ -1735,7 +1728,7 @@ const DIAG_R = [
     const row = make("div", "eco-q-answers");
     row.setAttribute("role", "radiogroup");
     row.setAttribute("aria-labelledby", q.id);
-    DIAG_A.forEach((a, k) => {
+    EA.forEach((a, k) => {
       const b = T(make("button", "eco-q-a"), a[0], a[1]);
       b.type = "button";
       b.setAttribute("role", "radio");
@@ -1757,30 +1750,31 @@ const DIAG_R = [
   }
 
   function showResult() {
-    const score = picks.reduce((s, k, i) => s + EQ[i][2][k], 0);
-    const r = ER.find((x) => score <= x.max);
     body.innerHTML = "";
-    const step = T(make("p", "eco-q-step"), "Votre résultat", "Your result");
-    const lvl = T(make("p", "eco-r-level"), r.fr[0], r.en[0]);
-    // Jauge à trois zones (faible, à surveiller, fort) avec un repère à la position du score
-    const gauge = make("div", "eco-r-gauge");
-    ["Faible|Low", "À surveiller|Watch", "Fort|Strong"].forEach((l, n) => {
-      const z = make("div", "eco-r-zone" + (ER.indexOf(r) === n ? " is-on" : ""));
-      const lab = l.split("|");
-      T(z, lab[0], lab[1]);
-      gauge.appendChild(z);
+    // Conclusion selon les réponses. Un « Je ne sais pas » ne compte ni comme un oui ni comme un non.
+    const yes = picks.includes(0), unsure = picks.includes(2);
+    const msg = yes
+      ? ["Voilà une occasion d’aborder la composition et l’évolution de l’équipe de direction avec votre client.",
+         "Here’s an opportunity to discuss the makeup and evolution of the leadership team with your client."]
+      : unsure
+      ? ["Certaines questions restent ouvertes. Pourquoi ne pas les aborder avec votre client?",
+         "Some questions remain open. Why not raise them with your client?"]
+      : ["Les ambitions de votre client évoluent. Son équipe de direction devra peut-être évoluer elle aussi.",
+         "Your client’s ambitions are evolving. Their leadership team may need to evolve too."];
+    const q = T(make("p", "eco-r-reflect"), msg[0], msg[1]);
+    const invite = T(make("p", "eco-r-invite"), "Une expertise complémentaire à la vôtre.", "Expertise that complements yours.");
+    const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
+    cta.href = "index.html#joindre";
+    cta.addEventListener("click", (e) => {
+      const real = document.querySelector(".eco-meet .contact-open");
+      if (real) { e.preventDefault(); real.click(); }
     });
-    const mark = make("span", "eco-r-mark");
-    mark.style.left = Math.min(97, Math.max(3, Math.round(score / 10 * 100))) + "%";
-    gauge.appendChild(mark);
-    const txt = T(make("p", "eco-r-text"), r.fr[1], r.en[1]);
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { picks.fill(null); cur = 0; showQuestion(true); });
-    const note = T(make("p", "eco-r-note"), "Cinq questions donnent un premier signal, pas un diagnostic.", "Five questions give a first signal, not a diagnosis.");
-    [step, lvl, gauge, txt, note, again].forEach((e) => body.appendChild(e));
+    [q, invite, cta, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
-    again.focus({ preventScroll: true });
+    cta.focus({ preventScroll: true });
   }
   showQuestion(false);
 })();
