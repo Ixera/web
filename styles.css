@@ -4889,3 +4889,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #resultats .results-grid .result-item{ padding:16px 0 18px; }
   #resultats .result-accent{ margin-bottom:10px; }
 }
+@media(max-width:600px){
+  /* Une seule ligne en bas de Résultats : celle qui sépare les sections */
+  #resultats .results-grid .result-item:last-child{ border-bottom:0; padding-bottom:0; }
+}
