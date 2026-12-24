@@ -4769,3 +4769,18 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .eco-who li.eco-who-all{ color:var(--muted); font-weight:600; }
 .eco-who li.eco-who-all::before{ background:var(--soft); }
 
+
+/* ===== Services sur téléphone : section compacte, qui tient dans un écran ===== */
+@media(max-width:600px){
+  #service.section{ padding-top:30px; padding-bottom:30px; }
+  #service .service-layout{ gap:10px; }
+  #service .services-title{ font-size:27px; line-height:1.06; }
+  #service .services-intro{ margin-top:10px; font-size:16px; line-height:1.45; }
+  #service .services-two{ margin-top:18px; gap:10px; }
+  #service .service-card{ padding:15px 18px 14px; border-radius:16px; cursor:pointer; }
+  #service .service-kicker{ margin:0 0 5px; font-size:13px; line-height:1.35; }
+  #service .service-name{ margin:0 0 5px; font-size:19px; line-height:1.15; }
+  #service .service-desc{ font-size:15px; line-height:1.42; }
+  #service .service-actions{ margin-top:8px; padding-top:0; border-top:0; }
+  #service .service-more{ font-size:14px; }
+}

@@ -1749,3 +1749,10 @@ const DIAG_R = [
   }
   showQuestion(false);
 })();
+
+// Services : toute la carte est cliquable (pratique sur téléphone)
+document.querySelectorAll("#service .service-card").forEach((card) => {
+  const btn = card.querySelector(".service-more");
+  if (!btn) return;
+  card.addEventListener("click", (e) => { if (!e.target.closest(".service-more")) btn.click(); });
+});
