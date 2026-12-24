@@ -4772,11 +4772,11 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 
 /* ===== Services sur téléphone : section compacte, qui tient dans un écran ===== */
 @media(max-width:600px){
-  #service.section{ padding-top:30px; padding-bottom:30px; }
+  #service.section{ padding-top:56px; padding-bottom:56px; }
   #service .service-layout{ gap:10px; }
   #service .services-title{ font-size:min(27px, 6.5vw); line-height:1.06; }
   #service .services-title .mbr{ display:none; } /* titre sur deux lignes */
-  #service .section-copy .services-intro{ margin-top:8px; font-size:16px; line-height:1.45; }
+  #service .section-copy .services-intro{ margin-top:14px; font-size:16px; line-height:1.45; }
   #service .services-two{ margin-top:18px; gap:10px; }
   #service .service-card{ padding:15px 18px 14px; border-radius:16px; cursor:pointer; }
   #service .service-kicker{ margin:0 0 5px; font-size:13px; line-height:1.35; }
@@ -4800,3 +4800,10 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .services-two .service-card:nth-child(2) .service-more{ color:#fff; }
 .services-two .service-card:nth-child(2) .service-more::after{ color:var(--red); }
 @media(hover:hover){ .services-two .service-card:nth-child(2):has(.service-more):hover{ border-color:#211d1b; } }
+
+/* ===== Cellulaire : même rythme pour les titres de section (Services, Candidats, À propos) ===== */
+@media(max-width:600px){
+  #service .service-layout, #dirigeants .results-layout, #apropos .about-layout{ row-gap:28px; }
+  #service .eyebrow, #dirigeants .eyebrow, #apropos .eyebrow{ margin-bottom:0; }
+  #dirigeants .leaders-title{ margin-bottom:14px; }
+}
