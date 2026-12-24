@@ -4937,3 +4937,23 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 @media(max-width:600px){
   .blog-page .blog-hero h1{ font-size:29px; line-height:1.06; }
 }
+
+/* ===== Cellulaire : Candidats tient dans un écran (texte au gabarit des Services, Venn réduit) ===== */
+@media(max-width:600px){
+  #dirigeants .leaders-content{ row-gap:12px; }
+  #dirigeants .leaders-copy > p:not(.leaders-title){ font-size:15px; line-height:1.45; }
+  #dirigeants .leaders-copy > p:not(.leaders-title){ margin-bottom:0; }
+  #dirigeants .leaders-copy > p + p{ margin-top:10px; }
+  /* Le bouton devient un lien rouge avec flèche, comme « Ce qui nous guide » et « Notre différence » */
+  #dirigeants .leaders-btn{
+    margin-top:14px; display:inline-flex; align-items:center; gap:.55em; width:auto;
+    padding:0; border:0; border-radius:0; background:none; box-shadow:none;
+    font-size:15px; font-weight:700; line-height:1.3; color:var(--red);
+  }
+  #dirigeants .leaders-btn::after{ content:"\2192"; position:static; transform:none; background:none; width:auto; height:auto; }
+  #dirigeants .leaders-figure{ margin-top:4px; }
+  #dirigeants .leaders-figure{ max-width:190px; margin:0 auto; }
+  #dirigeants .leaders-figure .venn{ width:100%; height:auto; }
+  #dirigeants .leaders-caption{ margin-top:6px; font-size:14px; }
+}
+
