@@ -1754,15 +1754,27 @@ const DIAG_R = [
     // Conclusion selon les réponses. Un « Je ne sais pas » ne compte ni comme un oui ni comme un non.
     const yes = picks.includes(0), unsure = picks.includes(2);
     const msg = yes
-      ? ["Voilà une occasion d’aborder la composition et l’évolution de l’équipe de direction avec votre client.",
-         "Here’s an opportunity to discuss the makeup and evolution of the leadership team with your client."]
+      ? ["Votre client pourrait avoir besoin d’un regard neuf sur son équipe de direction. Et si vous lui ouvriez cette porte?",
+         "Your client might need a fresh look at their leadership team. What if you opened that door for them?"]
       : unsure
-      ? ["Certaines questions restent ouvertes. Pourquoi ne pas les aborder avec votre client?",
-         "Some questions remain open. Why not raise them with your client?"]
-      : ["Les ambitions de votre client évoluent. Son équipe de direction devra peut-être évoluer elle aussi.",
-         "Your client’s ambitions are evolving. Their leadership team may need to evolve too."];
+      ? ["Et si vous abordiez avec votre client un risque dont il ne vous a pas encore parlé?",
+         "What if you raised a risk with your client that they haven’t mentioned to you yet?"]
+      : ["Les bonnes équipes de direction se bâtissent aussi quand tout va bien.",
+         "Great leadership teams are also built when things are going well."];
+    // Les signes repérés par le conseiller : le nombre de Oui, et les cinq points colorés selon ses réponses
+    // Sans aucun Oui mais avec des Je ne sais pas, on compte plutôt les questions restées ouvertes
+    const n = picks.filter((k) => k === 0).length;
+    const u = picks.filter((k) => k === 2).length;
+    const head = make("p", "eco-r-count");
+    const num = make("span", "eco-r-num"); num.textContent = String(!yes && unsure ? u : n);
+    head.appendChild(num);
+    if (!yes && unsure) head.appendChild(T(make("span"), u > 1 ? " questions ouvertes" : " question ouverte", u > 1 ? " open questions" : " open question"));
+    else head.appendChild(T(make("span"), n > 1 ? " signes sur " + EQ.length : " signe sur " + EQ.length, (n === 1 ? " sign out of " : " signs out of ") + EQ.length));
+    const dots = make("div", "eco-r-dots");
+    dots.setAttribute("aria-hidden", "true");
+    picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-yes" : k === 2 ? "is-unsure" : "is-no")));
     const q = T(make("p", "eco-r-reflect"), msg[0], msg[1]);
-    const invite = T(make("p", "eco-r-invite"), "Une expertise complémentaire à la vôtre.", "Expertise that complements yours.");
+    const invite = T(make("p", "eco-r-invite"), "Ensemble, voyons plus loin pour vos clients.", "Together, let’s see further for your clients.");
     const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
     cta.href = "index.html#joindre";
     cta.addEventListener("click", (e) => {
@@ -1771,8 +1783,9 @@ const DIAG_R = [
     });
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
-    again.addEventListener("click", () => { picks.fill(null); cur = 0; showQuestion(true); });
-    [q, invite, cta, again].forEach((e) => body.appendChild(e));
+    again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
+    card.classList.add("is-result"); // la réflexion est terminée : le titre du test disparaît
+    [head, dots, q, invite, cta, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
     cta.focus({ preventScroll: true });
   }

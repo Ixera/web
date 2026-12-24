@@ -5102,3 +5102,13 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .eco-r-invite{ margin:14px 0 14px; font-size:15px; line-height:1.4; color:rgba(255,255,255,.78); }
 .eco-quiz .eco-btn.eco-btn-light{ align-self:flex-start; width:auto; }
 @media(max-width:600px){ .eco-quiz .eco-q-answers{ grid-template-columns:1fr 1fr 1.45fr; } }
+.eco-quiz.is-result .eco-card-title{ display:none; }
+/* Test Écosystème : les signes repérés */
+.eco-r-count{ margin:4px 0 12px; font-size:clamp(30px,2.6vw,38px); line-height:1; font-weight:900; letter-spacing:-.04em; color:#fff; }
+.eco-r-num{ color:var(--red); font-size:1.35em; margin-right:.04em; }
+.eco-r-dots{ display:flex; gap:10px; margin:0 0 18px; }
+.eco-r-dots span{ width:14px; height:14px; border-radius:50%; }
+.eco-r-dots .is-yes{ background:var(--red); box-shadow:0 0 0 3px rgba(237,28,36,.25); }
+.eco-r-dots .is-no{ background:rgba(255,255,255,.25); }
+.eco-r-dots .is-unsure{ border:2px solid rgba(255,255,255,.7); }
+.eco-r-reflect{ font-size:clamp(18px,1.5vw,21px); }
