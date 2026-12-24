@@ -4932,3 +4932,8 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #points-de-vue .blog-tile-more{ grid-column:2; grid-row:1 / span 3; align-self:center; font-size:0; }
   #points-de-vue .blog-tile-more::after{ font-size:18px; }
 }
+
+/* ===== Blogue : titre en deux tons, à la taille des titres de la page principale sur cellulaire ===== */
+@media(max-width:600px){
+  .blog-page .blog-hero h1{ font-size:29px; line-height:1.06; }
+}
