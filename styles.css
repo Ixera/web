@@ -5078,3 +5078,19 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   }
   .aud-menu-item.is-on{ background:#fbe9e9; color:var(--red); }
 }
+
+/* ===== Fenêtre de contact sur cellulaire : tient dans l’écran ===== */
+@media(max-width:600px){
+  .distinction-modal.contact-modal{ padding:18px 16px 16px; max-height:calc(100dvh - 24px); overflow-y:auto; }
+  .contact-modal .mv-modal-label{ margin-bottom:6px; }
+  .contact-modal .contact-modal-sub{ margin:0 44px 12px 0; font-size:15px; line-height:1.35; }
+  .contact-modal .contact-form{ gap:10px; }
+  .contact-modal .contact-field{ gap:4px; }
+  .contact-modal .contact-field span{ font-size:12px; }
+  .contact-modal .contact-field input,
+  .contact-modal .contact-field select{ height:42px; padding:8px 13px; }
+  .contact-modal .contact-field textarea{ height:84px; min-height:84px; padding:9px 13px; }
+  .contact-modal .contact-submit{ margin-top:4px; }
+  .contact-modal .contact-privacy{ margin-top:8px; font-size:12px; line-height:1.4; }
+  .contact-modal .contact-phone{ margin-top:8px; font-size:14px; }
+}
