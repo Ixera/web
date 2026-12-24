@@ -4785,3 +4785,18 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #service .service-actions{ margin-top:8px; padding-top:0; border-top:0; }
   #service .service-more{ font-size:14px; }
 }
+
+/* ===== Services : la carte « Continuité managériale » en noir, comme la carte du haut de page ===== */
+.services-two .service-card:nth-child(2){
+  background:radial-gradient(circle at 92% 100%,rgba(237,28,36,.62),rgba(237,28,36,.08) 34%,rgba(0,0,0,0) 58%),linear-gradient(145deg,#151515,#211d1b 66%,#111);
+  border-color:#211d1b;
+  color:#fff;
+  box-shadow:var(--shadow);
+}
+.services-two .service-card:nth-child(2) .service-kicker{ color:rgba(255,255,255,.72); }
+.services-two .service-card:nth-child(2) .service-name{ color:#fff; }
+.services-two .service-card:nth-child(2) .service-desc{ color:rgba(255,255,255,.84); }
+.services-two .service-card:nth-child(2) .service-actions{ border-top-color:rgba(255,255,255,.16); }
+.services-two .service-card:nth-child(2) .service-more{ color:#fff; }
+.services-two .service-card:nth-child(2) .service-more::after{ color:var(--red); }
+@media(hover:hover){ .services-two .service-card:nth-child(2):has(.service-more):hover{ border-color:#211d1b; } }
