@@ -4973,3 +4973,19 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #apropos .about-person-role{ font-size:12.5px; margin-top:2px; }
   #apropos .about-in{ margin-top:2px; transform:scale(.8); }
 }
+
+/* ===== Écosystème : étapes sans numéros (comme le modèle de la page principale) ===== */
+.eco-steps .eco-num{ display:none; }
+
+/* ===== Cellulaire : chaque section de la page Écosystème tient dans un écran ===== */
+@media(max-width:600px){
+  .eco-steps-section .eyebrow, .eco-who-section .eyebrow{ margin-bottom:28px; }
+  .eco-steps-section .eco-h2, .eco-who-section .eco-h2{ margin-bottom:16px; }
+  .eco-steps{ gap:0; }
+  .eco-steps li{ padding:12px 0 0; }
+  .eco-steps li h3{ font-size:19px; line-height:1.2; margin:0 0 4px; }
+  .eco-steps li p{ font-size:15px; line-height:1.45; margin:0 0 12px; }
+  .eco-who{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .eco-who li{ padding:10px 12px; font-size:14px; line-height:1.25; }
+  .eco-who li.eco-who-all{ grid-column:auto; }
+}

@@ -1519,14 +1519,21 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     function kick() { if (!running && active && !document.hidden) { running = true; requestAnimationFrame(frame); } }
     document.addEventListener("visibilitychange", kick);
     // La neige suit le message des Fêtes : elle apparaît avec lui et s’efface quand le carrousel passe au suivant
+    // Elle reste dans le haut de page : dès que le haut de page sort de l'écran, elle s'efface.
+    const hero = title.closest(".hero") || title;
+    let heroSeen = true;
     const sync = () => {
-      if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la neige reste comme elle est
-      active = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      const voeux = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      if (heroSeen && document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide dans le haut de page : la neige reste comme elle est
+      active = voeux && heroSeen;
       c.classList.toggle("is-on", active);
       kick();
     };
     sync();
     new MutationObserver(sync).observe(title, { attributes: true, attributeFilter: ["data-fr"] });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((en) => { heroSeen = en[0].intersectionRatio > 0.15; sync(); }, { threshold: [0, 0.15, 0.3] }).observe(hero);
+    }
     function frame(t) {
       if (document.hidden || (!active && getComputedStyle(c).opacity === "0")) { running = false; return; }
       const el = t - t0;
