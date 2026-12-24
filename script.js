@@ -1726,9 +1726,10 @@ const DIAG_R = [
   function showQuestion(focus) {
     body.innerHTML = "";
     const invite = T(make("p", "eco-q-invite"), "Pensez à une entreprise que vous accompagnez.", "Think of a company you work with.");
-    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + EQ.length, "Question " + (cur + 1) + " of " + EQ.length);
-    const bar = make("div", "eco-q-bar");
-    EQ.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; bar.appendChild(s); });
+    const bar = make("div", "eco-q-bar eco-q-dots");
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + EQ.length : "Question " + (cur + 1) + " sur " + EQ.length);
+    EQ.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; if (n === cur) s.classList.add("is-current"); bar.appendChild(s); });
     const q = T(make("p", "eco-q-text"), EQ[cur][0], EQ[cur][1]);
     q.id = "eco-q-text";
     const row = make("div", "eco-q-answers");
@@ -1751,7 +1752,7 @@ const DIAG_R = [
     back.type = "button";
     back.hidden = cur === 0;
     back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
-    [invite, step, bar, q, row, back].forEach((e) => body.appendChild(e));
+    [invite, bar, q, row, back].forEach((e) => body.appendChild(e));
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
 
@@ -1761,18 +1762,25 @@ const DIAG_R = [
     body.innerHTML = "";
     const step = T(make("p", "eco-q-step"), "Votre résultat", "Your result");
     const lvl = T(make("p", "eco-r-level"), r.fr[0], r.en[0]);
-    const meter = make("div", "eco-r-meter");
-    const fill = make("span"); fill.style.width = Math.max(8, Math.round(score / 10 * 100)) + "%"; meter.appendChild(fill);
+    // Jauge à trois zones (faible, à surveiller, fort) avec un repère à la position du score
+    const gauge = make("div", "eco-r-gauge");
+    ["Faible|Low", "À surveiller|Watch", "Fort|Strong"].forEach((l, n) => {
+      const z = make("div", "eco-r-zone" + (ER.indexOf(r) === n ? " is-on" : ""));
+      const lab = l.split("|");
+      T(z, lab[0], lab[1]);
+      gauge.appendChild(z);
+    });
+    const mark = make("span", "eco-r-mark");
+    mark.style.left = Math.min(97, Math.max(3, Math.round(score / 10 * 100))) + "%";
+    gauge.appendChild(mark);
     const txt = T(make("p", "eco-r-text"), r.fr[1], r.en[1]);
-    const cta = T(make("a", "eco-btn eco-btn-light"), "Échanger avec notre fondateur", "Talk with our founder");
-    cta.href = "index.html#joindre";
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { picks.fill(null); cur = 0; showQuestion(true); });
     const note = T(make("p", "eco-r-note"), "Cinq questions donnent un premier signal, pas un diagnostic.", "Five questions give a first signal, not a diagnosis.");
-    [step, lvl, meter, txt, cta, note, again].forEach((e) => body.appendChild(e));
+    [step, lvl, gauge, txt, note, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
-    cta.focus({ preventScroll: true });
+    again.focus({ preventScroll: true });
   }
   showQuestion(false);
 })();

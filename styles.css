@@ -4993,3 +4993,59 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   /* Blogue : titres d'articles sans gras */
   #points-de-vue .blog-tile h3{ font-weight:500; letter-spacing:-.01em; }
 }
+
+/* ===== Écosystème : nouvelle structure (bénéfice, pour qui, faisons connaissance) ===== */
+.eco-value-section{ background:var(--paper-2); }
+.eco-value-copy{ max-width:680px; }
+.eco-value-copy p{ margin:0 0 14px; color:#343029; font-size:clamp(18px,1.35vw,21px); line-height:1.5; letter-spacing:-.015em; }
+.eco-value-copy p:last-child{ margin-bottom:0; }
+
+/* Pour qui : pastilles compactes */
+.eco-who.eco-who-pills{ display:flex; flex-wrap:wrap; gap:8px; border:0; }
+.eco-who.eco-who-pills li{
+  padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:#fffdfa;
+  font-size:15px; font-weight:700; line-height:1.25; color:var(--ink);
+}
+.eco-who.eco-who-pills li::before{ content:none; }
+.eco-who.eco-who-pills li:hover{ background:#fffdfa; }
+.eco-who.eco-who-pills li.eco-who-all{ background:none; border-style:dashed; color:var(--muted); font-weight:600; }
+
+/* Faisons connaissance : le seul appel de la page */
+.eco-meet{ text-align:left; }
+.eco-meet .eco-h2{ margin:0 0 18px; }
+.eco-meet-text{ max-width:640px; margin:0 0 14px; color:#343029; font-size:clamp(18px,1.35vw,21px); line-height:1.5; letter-spacing:-.015em; }
+.eco-meet-ask{ margin:0 0 22px; font-size:clamp(18px,1.35vw,21px); font-weight:700; color:var(--ink); }
+
+/* Test : plus compact et plus visuel */
+.eco-quiz{ min-height:0; padding:26px 28px 24px; }
+.eco-quiz .eco-card-title{ font-size:22px; margin:0 0 14px; }
+.eco-q-invite{ margin:-4px 0 14px; font-size:14px; }
+.eco-q-bar.eco-q-dots{ display:flex; gap:8px; margin:0 0 16px; }
+.eco-q-dots span{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); transition:background .25s ease, box-shadow .25s ease; }
+.eco-q-dots span.is-done{ background:var(--red); }
+.eco-q-dots span.is-current{ background:#fff; box-shadow:0 0 0 3px rgba(237,28,36,.45); }
+.eco-q-text{ font-size:clamp(17px,1.35vw,20px); margin:0 0 18px; flex:none; min-height:3.96em; }
+.eco-q-back,.eco-q-again{ margin-top:14px; font-size:13px; }
+.eco-r-level{ margin:2px 0 18px; font-size:clamp(26px,2.2vw,32px); }
+.eco-r-gauge{ position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin:0 0 16px; }
+.eco-r-zone{ padding-top:14px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.5); position:relative; }
+.eco-r-zone::before{ content:""; position:absolute; left:0; right:0; top:0; height:6px; border-radius:99px; }
+.eco-r-zone:nth-child(1)::before{ background:rgba(255,255,255,.35); }
+.eco-r-zone:nth-child(2)::before{ background:#f3a2a6; }
+.eco-r-zone:nth-child(3)::before{ background:var(--red); }
+.eco-r-zone.is-on{ color:#fff; }
+.eco-r-mark{ position:absolute; top:-5px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#fff; border:3px solid var(--ink); box-shadow:0 0 0 2px #fff; }
+.eco-r-text{ margin:0 0 6px; font-size:16px; flex:none; }
+.eco-r-note{ margin-top:8px; font-size:12.5px; }
+
+@media(max-width:600px){
+  .eco-quiz{ min-height:0; padding:22px 20px 20px; }
+  .eco-q-a{ padding:11px 6px; }
+  .eco-value-section .eyebrow, .eco-meet .eyebrow{ margin-bottom:28px; }
+  .eco-value-section .eco-h2{ margin-bottom:16px; }
+  .eco-value-copy p, .eco-meet-text{ font-size:15px; line-height:1.45; }
+  .eco-meet-ask{ font-size:16px; margin-bottom:18px; }
+  .eco-who.eco-who-pills{ gap:6px; }
+  .eco-who.eco-who-pills li{ padding:8px 12px; font-size:13.5px; }
+  .eco-meet .eco-btn{ width:auto; }
+}
