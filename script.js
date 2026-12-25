@@ -388,8 +388,8 @@ var IXERA_FETES = (function () {
 if (IXERA_FETES) {
   document.documentElement.classList.add("fetes");
   const voeux = {
-    titleFr: "Les grandes|équipes\nfont les grandes|années.",
-    titleEn: "Great|teams\nmake great|years.",
+    titleFr: "Les bonnes|équipes\nfont les bonnes|années.",
+    titleEn: "Great|teams\nmake for great|years.",
     leadFr: "Merci pour 2026. Joyeuses Fêtes.\n|Au plaisir de bâtir la suite|ensemble en 2027.",
     leadEn: "Thank you for 2026. Happy holidays.\n|Here’s to building what’s next|together in 2027."
   };
@@ -1360,7 +1360,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   const phone = window.matchMedia("(max-width: 600px)"); // sur téléphone, pas de sapin : la carte noire reste
   const sync = () => {
     if (document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide : la droite reste figée
-    const on = !phone.matches && (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+    const on = !phone.matches && (title.dataset.fr || "").indexOf("Les bonnes|équipes") === 0;
     card.classList.toggle("is-tree", on);
     card.setAttribute("aria-hidden", on ? "true" : "false");
   };
@@ -1429,7 +1429,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     const hero = title.closest(".hero") || title;
     let heroSeen = true;
     const sync = () => {
-      const voeux = (title.dataset.fr || "").indexOf("Les grandes|équipes") === 0;
+      const voeux = (title.dataset.fr || "").indexOf("Les bonnes|équipes") === 0;
       if (heroSeen && document.documentElement.classList.contains("hero-flashing")) return; // défilement rapide dans le haut de page : la neige reste comme elle est
       active = voeux && heroSeen;
       c.classList.toggle("is-on", active);
