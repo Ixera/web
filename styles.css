@@ -5129,3 +5129,18 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .eco-hero{ row-gap:22px; }
   .eco-quiz .eco-q-text{ min-height:0; margin-bottom:20px; } /* les réponses suivent directement la question */
 }
+
+/* ===== Écosystème : ce qui distingue Ixera ===== */
+.eco-diff-section .eco-h2{ margin:0 0 22px; }
+.eco-diff{ list-style:none; margin:0 0 22px; padding:0; border-top:1px solid var(--line); max-width:760px; }
+.eco-diff li{ padding:14px 0; border-bottom:1px solid var(--line); font-size:clamp(18px,1.35vw,21px); line-height:1.4; letter-spacing:-.015em; color:#343029; }
+.eco-diff strong{ font-weight:800; color:var(--ink); }
+.eco-diff-more{ display:inline-flex; align-items:center; gap:.55em; appearance:none; border:0; background:none; padding:0; font:inherit; font-size:16px; font-weight:800; color:var(--red); cursor:pointer; }
+.eco-diff-more::after{ content:"\2192"; }
+.eco-diff-more:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
+@media(max-width:600px){
+  .eco-diff-section .eco-h2{ margin-bottom:16px; }
+  .eco-diff li{ padding:12px 0; font-size:15px; line-height:1.45; }
+  .eco-diff-more{ font-size:15px; }
+}
+.eco-diff strong{ display:block; margin-bottom:2px; }

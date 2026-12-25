@@ -14,7 +14,7 @@
   <meta property="og:locale" content="fr_CA" />
   <link rel="icon" href="assets/ixera-logo.png" />
   <link rel="apple-touch-icon" href="assets/ixera-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=20261225n" />
+  <link rel="stylesheet" href="styles.css?v=20261225p" />
 </head>
 <body class="eco-page" data-title-fr="Écosystème | Ixera" data-title-en="Ecosystem | Ixera">
 <header class="site-header">
@@ -69,6 +69,18 @@
     </div>
   </section>
 
+
+  <!-- 1b. Ce qui distingue Ixera -->
+  <section class="section eco-diff-section">
+    <h2 class="eco-h2" data-dot data-fr="Ce qui distingue Ixera." data-en="What sets Ixera apart.">Ce qui distingue Ixera.</h2>
+    <ul class="eco-diff">
+      <li><strong data-fr="Le management avant le recrutement." data-en="Management before recruitment.">Le management avant le recrutement.</strong> <span data-fr="Nous bâtissons l’équipe de direction en fonction de ce que l’entreprise veut accomplir." data-en="We build the leadership team around what the company wants to achieve.">Nous bâtissons l’équipe de direction en fonction de ce que l’entreprise veut accomplir.</span></li>
+      <li><strong data-fr="L’équipe au-delà des individus." data-en="The team beyond the individuals.">L’équipe au-delà des individus.</strong> <span data-fr="Nous évaluons les capacités des dirigeants et leur complémentarité au sein de l’équipe." data-en="We assess executives’ capabilities and how they complement each other within the team.">Nous évaluons les capacités des dirigeants et leur complémentarité au sein de l’équipe.</span></li>
+      <li><strong data-fr="La continuité plutôt que la réaction." data-en="Continuity rather than reaction.">La continuité plutôt que la réaction.</strong> <span data-fr="Nous anticipons l’évolution de l’équipe pour préserver sa capacité d’exécution dans le temps." data-en="We anticipate how the team evolves to preserve its ability to execute over time.">Nous anticipons l’évolution de l’équipe pour préserver sa capacité d’exécution dans le temps.</span></li>
+    </ul>
+    <button type="button" class="eco-diff-more" id="distinctionOpen" aria-haspopup="dialog"><span data-fr="Notre différence" data-en="Our difference">Notre différence</span></button>
+  </section>
+
   <!-- 2. Le bénéfice : des expertises complémentaires -->
   <section class="section eco-value-section">
     <p class="eyebrow" data-fr="Notre écosystème" data-en="Our ecosystem">Notre écosystème</p>
@@ -118,6 +130,50 @@
   </section>
 
 </main>
+
+<div class="distinction-overlay" id="distinctionOverlay" hidden>
+  <div class="distinction-modal difference-modal" role="dialog" aria-modal="true" aria-labelledby="distinctionTitle distinctionHeading">
+    <button type="button" class="distinction-close" id="distinctionClose" aria-label="Fermer">&times;</button>
+
+    <p class="difference-label" id="distinctionTitle" data-fr="Notre différence" data-en="Our difference">Notre différence</p>
+    <h2 id="distinctionHeading" data-dot data-fr="Deux approches du recrutement de dirigeants." data-en="Two approaches to executive search.">Deux approches du recrutement de dirigeants.</h2>
+
+    <div class="cmp" role="table" aria-label="Comparaison des approches">
+      <div class="cmp-head" role="row">
+        <div class="cmp-empty" aria-hidden="true"></div>
+        <div class="cmp-col cmp-us" role="columnheader"><span class="cmp-name" data-fr="Ixera" data-en="Ixera">Ixera</span><span class="cmp-kind" data-fr="Approche centrée sur le management" data-en="Management-centered approach">Approche centrée sur le management</span></div>
+        <div class="cmp-col" role="columnheader"><span class="cmp-name" data-fr="Traditionnel" data-en="Traditional">Traditionnel</span><span class="cmp-kind" data-fr="Approche centrée sur le poste" data-en="Role-centered approach">Approche centrée sur le poste</span></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <h3 class="cmp-dim" role="rowheader" data-fr="Point de départ" data-en="Starting point">Point de départ</h3>
+        <div class="cmp-cell cmp-us"><strong data-fr="L’entreprise" data-en="The company">L’entreprise</strong><p data-fr="Stratégie, équipe de direction et capacités nécessaires à l’exécution." data-en="Strategy, leadership team and the capabilities needed to execute.">Stratégie, équipe de direction et capacités nécessaires à l’exécution.</p></div>
+        <div class="cmp-cell"><strong data-fr="Le poste" data-en="The role">Le poste</strong><p data-fr="Contexte du poste et profil recherché." data-en="Role context and target profile.">Contexte du poste et profil recherché.</p></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <h3 class="cmp-dim" role="rowheader" data-fr="Intelligence de marché" data-en="Market intelligence">Intelligence de marché</h3>
+        <div class="cmp-cell cmp-us"><strong data-fr="Connaissance continue" data-en="Ongoing knowledge">Connaissance continue</strong><p data-fr="Cartographie du marché et relations entretenues avec les dirigeants." data-en="Market mapping and relationships maintained with executives.">Cartographie du marché et relations entretenues avec les dirigeants.</p></div>
+        <div class="cmp-cell"><strong data-fr="Recherche ciblée" data-en="Targeted search">Recherche ciblée</strong><p data-fr="Cartographie en fonction du mandat." data-en="Market mapping for each mandate.">Cartographie en fonction du mandat.</p></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <h3 class="cmp-dim" role="rowheader" data-fr="Évaluation" data-en="Assessment">Évaluation</h3>
+        <div class="cmp-cell cmp-us"><strong data-fr="Le dirigeant dans son contexte" data-en="The executive in context">Le dirigeant dans son contexte</strong><p data-fr="Capacités, aspirations et complémentarité avec l’équipe." data-en="Capabilities, aspirations and fit with the team.">Capacités, aspirations et complémentarité avec l’équipe.</p></div>
+        <div class="cmp-cell"><strong data-fr="Le candidat face au poste" data-en="The candidate against the role">Le candidat face au poste</strong><p data-fr="Adéquation avec le profil recherché." data-en="Fit with the target profile.">Adéquation avec le profil recherché.</p></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <h3 class="cmp-dim" role="rowheader" data-fr="Posture" data-en="Stance">Posture</h3>
+        <div class="cmp-cell cmp-us"><strong data-fr="Conseil en management" data-en="Management advisory">Conseil en management</strong><p data-fr="Éclairer le choix du dirigeant au regard de la stratégie." data-en="Informing the choice of executive in light of the strategy.">Éclairer le choix du dirigeant au regard de la stratégie.</p></div>
+        <div class="cmp-cell"><strong data-fr="Conseil en recrutement" data-en="Recruitment advisory">Conseil en recrutement</strong><p data-fr="Identifier et recommander des candidats." data-en="Identifying and recommending candidates.">Identifier et recommander des candidats.</p></div>
+      </div>
+      <div class="cmp-row" role="row">
+        <h3 class="cmp-dim" role="rowheader" data-fr="Finalité" data-en="Purpose">Finalité</h3>
+        <div class="cmp-cell cmp-us"><strong data-fr="Bâtir l’équipe de direction" data-en="Building the leadership team">Bâtir l’équipe de direction</strong><p data-fr="Besoins actuels et futurs de l’entreprise." data-en="The company’s current and future needs.">Besoins actuels et futurs de l’entreprise.</p></div>
+        <div class="cmp-cell"><strong data-fr="Pourvoir le poste" data-en="Filling the role">Pourvoir le poste</strong><p data-fr="Exigences du poste." data-en="Role requirements.">Exigences du poste.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 
 <div class="distinction-overlay" id="contactOverlay" hidden>
   <div class="distinction-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactFormTitle">
@@ -192,7 +248,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261225n"></script>
+<script src="script.js?v=20261225p"></script>
 <!-- Cloudflare Web Analytics (désactivé sur les appareils de JF : visiter ?notrack=1 une fois, ?notrack=0 pour réactiver) --><script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("ixera-notrack","1");if(q==="0")localStorage.removeItem("ixera-notrack");if(localStorage.getItem("ixera-notrack")==="1")return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "3ea64900c50340df9cc043673b2edbe4"}');document.body.appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
