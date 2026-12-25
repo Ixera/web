@@ -5320,3 +5320,21 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #chip-postes .eco-quiz-modal{ padding:22px 20px 20px; border-radius:24px; }
   .eco-quiz-modal .distinction-close{ top:14px; right:14px; }
 }
+/* ===== Approche : accroche avant le modèle ===== */
+#approche .approach-title{
+  margin:14px 0 clamp(34px,3.6vw,54px);
+  color:var(--ink);
+  font-size:clamp(25.5px,2.72vw,46px);
+  line-height:1.08;
+  letter-spacing:-.052em;
+  font-weight:850;
+}
+@media(max-width:600px){
+  #approche .approach-title{ font-size:26px; margin:12px 0 10px; }
+  /* Trois lignes sur cell : la partie légère et la partie grasse se suivent sur la même ligne */
+}
+@media(min-width:381px) and (max-width:600px){
+  #approche .approach-title .title-light{ display:inline; }
+  #approche .approach-title .title-light::after{ content:" "; }
+}
+@media(min-width:600px){ #approche .approach-title .mbr{ display:none; } }
