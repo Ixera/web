@@ -321,7 +321,7 @@ function swipeMessages(zone, els, go, hooks) {
 // Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Cinq messages par profil : stratégie, complémentarité, gouvernance / création de valeur, temps, risque,
+  // Messages par profil (Entreprises : trois, Investisseurs : quatre), plus le message des Fêtes en saison.
   // puis anticipation et passage du recrutement réactif au management stratégique.
   // Titres et phrases sur deux lignes sur ordinateur, coupées au sens (\n).
   // « | » : coupure sur téléphone seulement (titre sur quatre lignes, phrase sur trois).
@@ -344,18 +344,6 @@ var heroVariants = {
         titleEn: "Your strategy|and your team\nmust evolve|together.",
         leadFr: "Nous recrutons les dirigeants|dont vous avez besoin\n|pour exécuter votre stratégie.",
         leadEn: "We recruit the executives|you need\nto deliver|your strategy."
-      },
-      {
-        titleFr: "Une équipe|est plus forte\nquand chacun|complète l’autre.",
-        titleEn: "A team|is stronger\nwhen strengths|combine.",
-        leadFr: "Nous évaluons les capacités|de l’équipe entière,\nau-delà|des qualités individuelles.",
-        leadEn: "We assess the capabilities|of your entire leadership team,\n|beyond individual strengths."
-      },
-      {
-        titleFr: "Ne subissez pas|le changement.\nAnticipez-le|et agissez tôt.",
-        titleEn: "Don’t just|react to change.\nAnticipate it|and act early.",
-        leadFr: "Gérez l’évolution de votre équipe|de direction\navec la même|rigueur que votre stratégie.",
-        leadEn: "Manage the evolution of your|leadership team\nwith the same|rigor as your business strategy."
       }
     ]
   },
@@ -378,12 +366,6 @@ var heroVariants = {
         titleEn: "Leadership|risk\nis managed|over time.",
         leadFr: "Nous identifions les vulnérabilités|managériales\nà l’échelle de votre|portefeuille d’investissement.",
         leadEn: "We identify|leadership vulnerabilities\nacross|your investment portfolio."
-      },
-      {
-        titleFr: "Ne subissez pas|le changement.\nAnticipez-le|et agissez tôt.",
-        titleEn: "Don’t just|react to change.\nAnticipate it|and act early.",
-        leadFr: "Planifiez l’évolution des|équipes de direction\nau rythme de|votre plan de création de valeur.",
-        leadEn: "Plan the evolution|of leadership teams\nin step with|your value creation plan."
       },
       {
         titleFr: "Du recrutement|réactif\nau management|stratégique.",
