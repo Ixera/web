@@ -5180,7 +5180,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .diag-card .eco-q-answers{ grid-template-columns:repeat(3,1fr); }
 /* Autodiagnostic sur téléphone : une fenêtre aux trois quarts de l’écran, réponses sous le pouce */
 @media (max-width:600px){
-  .diag-card{ height:78vh; height:78svh; overflow-y:auto; display:flex; flex-direction:column; } /* même hauteur pour les questions et le résultat */
+  .diag-card{ display:flex; flex-direction:column; }
   .diag-card .eco-q-body{ flex:1; }
   .diag-card:not(.is-result) .eco-q-answers{ margin-top:auto; }
   .diag-card .eco-q-text{ font-size:23px; line-height:1.25; }
@@ -5196,4 +5196,19 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   border-top:1.6px solid #9a948c;
   transform:rotate(45deg);
   flex:none;
+}
+
+/* Autodiagnostic sur téléphone : surtitre et sous-titre plus lisibles */
+@media (max-width:600px){
+  .diag-card .eco-card-kicker{ font-size:13px; letter-spacing:.2em; }
+  .diag-card.eco-quiz:not(.is-result) .eco-card-title{ font-size:16px; line-height:1.35; }
+}
+@media (max-width:600px){
+  .diag-card{ height:446px; max-height:calc(100svh - 28px); overflow-y:auto; } /* même hauteur pour les questions et le résultat */
+  .diag-card .eco-r-count{ margin:2px 0 8px; }
+  .diag-card .eco-r-dots{ margin:0 0 12px; }
+  .diag-card .eco-r-reflect{ margin:0 0 2px; font-size:18px; }
+  .diag-card .diag-obs{ margin:6px 0 12px; }
+  .diag-card .diag-ob summary{ padding:9px 28px 9px 0; }
+  .diag-card .eco-q-again{ margin-top:10px; }
 }
