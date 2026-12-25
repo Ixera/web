@@ -5273,3 +5273,5 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 
 /* Résultat du risque managérial : chiffre et qualificatif en blanc, sur la même ligne */
 .diag-level{ font-size:.62em; font-weight:900; letter-spacing:-.02em; color:#fff; white-space:nowrap; }
+/* Nos parcours : logos en noir et blanc */
+.logo-chip img{ filter:grayscale(1); }
