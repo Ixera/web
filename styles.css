@@ -5328,6 +5328,6 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #approche .approach-system.compact-grid{ margin-top:30px; }
 }
 /* ===== Dirigeants : le schéma en noir, comme la boîte du haut de page ===== */
-.leaders-figure .venn-ring circle{ fill:#1c1917; fill-opacity:1; stroke:#1c1917; stroke-opacity:1; }
-.leaders-figure .venn-ring.v-right circle{ fill:#231d1b; stroke:#231d1b; }
+.leaders-figure .venn-ring circle{ fill:url(#vennGlowL); fill-opacity:1; stroke:none; }
+.leaders-figure .venn-ring.v-right circle{ fill:url(#vennGlowR); }
 .leaders-figure .venn-name{ fill:#fff; }
