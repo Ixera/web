@@ -5186,3 +5186,14 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .diag-card .eco-q-text{ font-size:23px; line-height:1.25; }
   .diag-card .eco-q-a{ padding:15px 6px; font-size:15px; }
 }
+
+/* Bulles de l’accueil : un chevron gris discret indique qu’il y a quelque chose à ouvrir */
+.value-chip::after{
+  content:"";
+  width:6px; height:6px;
+  margin-left:4px;
+  border-right:1.6px solid #9a948c;
+  border-top:1.6px solid #9a948c;
+  transform:rotate(45deg);
+  flex:none;
+}
