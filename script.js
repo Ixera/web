@@ -1622,10 +1622,18 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(picks[cur] === k));
       b.addEventListener("click", () => {
+        // Un double toucher sur cell ne doit pas sauter la question suivante : un seul choix par affichage
+        if (row.dataset.locked) return;
+        row.dataset.locked = "1";
         picks[cur] = k;
         row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
         bar.children[cur].className = "is-done";
-        setTimeout(() => { if (cur < N - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
+        setTimeout(() => {
+          const missing = picks.indexOf(null);
+          if (cur < N - 1) { cur++; showQuestion(true); }
+          else if (missing === -1) showResult();
+          else { cur = missing; showQuestion(true); }
+        }, 280);
       });
       row.appendChild(b);
     });
@@ -1797,10 +1805,17 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(picks[cur] === k));
       b.addEventListener("click", () => {
+        if (row.dataset.locked) return; // double toucher : un seul choix par affichage
+        row.dataset.locked = "1";
         picks[cur] = k;
         row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
         bar.children[cur].className = "is-done";
-        setTimeout(() => { if (cur < EQ.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
+        setTimeout(() => {
+          const missing = picks.indexOf(null);
+          if (cur < EQ.length - 1) { cur++; showQuestion(true); }
+          else if (missing === -1) showResult();
+          else { cur = missing; showQuestion(true); }
+        }, 280);
       });
       row.appendChild(b);
     });
