@@ -5256,13 +5256,13 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 /* Une question à la fois : la fenêtre garde la même hauteur pour les cinq questions; le résultat prend sa propre hauteur */
 @media (max-width:600px){
-  .diag-card{ height:362px; }
+  .diag-card{ height:392px; }
   .diag-card[data-profile="invest"]{ height:458px; }
   .diag-card.is-result, .diag-card[data-profile="invest"].is-result{ height:auto; }
   .diag-card .eco-q-dots{ margin-bottom:16px; }
 }
 @media (max-width:380px){
-  .diag-card{ height:392px; }
+  .diag-card{ height:422px; }
   .diag-card[data-profile="invest"]{ height:489px; }
   .diag-card.is-result, .diag-card[data-profile="invest"].is-result{ height:auto; }
 }
