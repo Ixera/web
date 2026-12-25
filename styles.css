@@ -5275,3 +5275,9 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .diag-level{ font-size:.62em; font-weight:900; letter-spacing:-.02em; color:#fff; white-space:nowrap; }
 /* Nos parcours : logos en noir et blanc */
 .logo-chip img{ filter:grayscale(1); }
+/* Dirigeants sur téléphone : figure un peu plus grande pour que les noms dans les cercles se lisent */
+@media (max-width:600px){
+  #dirigeants .leaders-figure .venn{ width:270px; }
+  .venn--two .venn-name{ font-size:22px; }
+  html[lang="en"] .venn--two .venn-name{ font-size:20px; }
+}
