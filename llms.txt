@@ -1,12 +1,30 @@
 # Ixera
 
-> Ixera (Conseils Ixera inc.) est une firme-conseil en management de Montréal, spécialisée en recherche de dirigeants et en continuité managériale. Elle aide les PDG, les conseils d'administration, les propriétaires et les investisseurs à relier leur stratégie, leur équipe de direction et le marché des dirigeants.
+> Ixera (Conseils Ixera inc.) est une firme de conseil en management établie à Montréal. Elle aide les PDG, les conseils d'administration, les propriétaires et les investisseurs à bâtir et à faire évoluer leur équipe de direction au rythme de leur stratégie. Sa pratique signature est la continuité managériale : anticiper les besoins de l'équipe de direction, réduire la dépendance aux personnes clés et maîtriser le risque managérial. La recherche de dirigeants fait partie de cette démarche.
 >
-> Ixera (Conseils Ixera inc.) is a Montréal management advisory firm specializing in executive search and leadership continuity. It helps CEOs, boards, owners and investors connect their strategy, their leadership team and the executive talent market.
+> Ixera (Conseils Ixera inc.) is a management advisory firm based in Montréal. It helps CEOs, boards, owners and investors build and evolve their leadership team in step with their strategy. Its signature practice is leadership continuity: anticipating leadership needs, reducing dependence on key people and managing leadership risk. Executive search is one part of that approach.
+
+## Ce qui distingue Ixera
+- Le management avant le recrutement : l'équipe de direction est bâtie en fonction de ce que l'entreprise veut accomplir.
+- L'équipe au-delà des individus : Ixera évalue les capacités des dirigeants et leur complémentarité au sein de l'équipe.
+- La continuité plutôt que la réaction : Ixera anticipe l'évolution de l'équipe pour préserver sa capacité d'exécution dans le temps.
 
 ## Services
-- Recherche de dirigeants et de repreneurs : identifier, attirer et évaluer les bonnes personnes selon le contexte stratégique de l'entreprise.
-- Continuité managériale : évaluer l'adéquation entre la stratégie, l'équipe de direction et le marché des dirigeants, pour réduire le risque lié aux postes clés.
+- Continuité managériale : évaluer l'adéquation entre la stratégie, l'équipe de direction et le marché des dirigeants; repérer les vulnérabilités et la dépendance aux postes clés; connaître les options internes et externes avant l'urgence.
+- Recherche de dirigeants : identifier, attirer et évaluer les dirigeants dont l'entreprise a besoin, selon son contexte stratégique. Méthode en cinq étapes : diagnostic stratégique, intelligence de marché, évaluation structurée, liste courte et décision, intégration et suivi.
+
+## Le modèle de continuité managériale
+Quatre dimensions reliées par une rétroaction continue :
+1. Stratégie (gouvernance) : comprendre les capacités qu'exige la stratégie.
+2. Management (exécution) : évaluer les capacités et les vulnérabilités de l'équipe.
+3. Marché (intelligence) : comparer les options internes et externes.
+4. Actions (décisions) : développer, repositionner, recruter ou remplacer.
+
+## Pour les investisseurs
+Ixera aide les fonds et les propriétaires à évaluer et à faire évoluer les équipes de direction de leurs entreprises en portefeuille, en lien avec le plan de création de valeur.
+
+## Pour les partenaires
+Ixera collabore avec les professionnels qui conseillent les dirigeants (conseillers en stratégie, en fusions et acquisitions, fonds, banquiers, comptables, avocats d'affaires, administrateurs), chacun dans son rôle : https://www.ixera.ca/ecosysteme.html
 
 ## Clientèle
 PDG et hauts dirigeants, conseils d'administration, propriétaires d'entreprise, investisseurs et fonds.
@@ -28,6 +46,7 @@ Montréal, Québec et ailleurs au Canada.
 - Accueil : https://www.ixera.ca/
 - Blogue (français) : https://www.ixera.ca/blogue/
 - Blog (English) : https://www.ixera.ca/blogue/en/
+- Écosystème (partenaires) : https://www.ixera.ca/ecosysteme.html
 - BlackBerry : quand le succès devient un piège : https://www.ixera.ca/blogue/blackberry-quand-le-succes-devient-un-piege.html
 - Bien s'entourer, et après? : https://www.ixera.ca/blogue/bien-sentourer.html
 - You've built the right leadership team. Now what? (English version) : https://www.ixera.ca/blogue/en/youve-built-the-right-leadership-team-now-what.html
