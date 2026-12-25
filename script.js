@@ -1516,6 +1516,10 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
         ["Des vulnérabilités importantes pourraient compromettre la continuité de vos activités, votre croissance et la valeur de votre entreprise.",
          "Significant vulnerabilities could put your business continuity, growth and company value at risk."],
       ],
+      // Intitulés des pistes en accordéon sur cell
+      labels: [["Les compétences de l’équipe", "Your team’s skills"], ["Le départ d’un dirigeant clé", "Losing a key executive"],
+               ["Les options internes et externes", "Internal and external options"], ["Le temps d’anticipation", "Lead time"],
+               ["La surveillance du risque", "Monitoring the risk"]],
       pistes: [
         ["Les compétences qui expliquent votre succès actuel sont-elles celles qui vous permettront d’atteindre vos prochains objectifs?",
          "Are the skills behind your current success the ones you will need to achieve your next business objectives?"],
@@ -1557,6 +1561,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
         ["Des vulnérabilités managériales importantes pourraient compromettre l’exécution de vos plans de création de valeur et le rendement attendu de vos investissements.",
          "Significant leadership vulnerabilities could jeopardize the execution of your value creation plans and put your expected returns at risk."],
       ],
+      labels: [["La capacité de l’équipe", "The team’s capability"], ["La dépendance aux dirigeants clés", "Reliance on key executives"],
+               ["Les options d’intervention", "Options to act"], ["L’impact sur le rendement", "Impact on returns"],
+               ["La vigilance sur le portefeuille", "Portfolio oversight"]],
       pistes: [
         ["L’équipe qui a fait le succès de l’entreprise jusqu’ici possède-t-elle l’expérience nécessaire pour réaliser votre thèse d’investissement?",
          "Does the team behind the company’s success to date have the experience needed to deliver on your investment thesis?"],
@@ -1669,9 +1676,22 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     picks.forEach((k, i) => { if (k === 1 || k === 2) ids.push(i); });
     if (ids.length) {
       parts.push(T(make("p", "diag-pistes-title"), "Pistes de réflexion", "Points to consider"));
-      const ul = make("ul", "diag-pistes");
-      ids.forEach((i) => ul.appendChild(T(make("li"), P.pistes[i][0], P.pistes[i][1])));
-      parts.push(ul);
+      if (window.matchMedia("(max-width:600px)").matches && P.labels) {
+        // Cell : une section par piste, qu’on ouvre une à une
+        const list = make("div", "diag-obs");
+        ids.forEach((i) => {
+          const d = make("details", "diag-ob");
+          if (ids.length === 1) d.open = true;
+          d.appendChild(T(make("summary"), P.labels[i][0], P.labels[i][1]));
+          d.appendChild(T(make("p"), P.pistes[i][0], P.pistes[i][1]));
+          list.appendChild(d);
+        });
+        parts.push(list);
+      } else {
+        const ul = make("ul", "diag-pistes");
+        ids.forEach((i) => ul.appendChild(T(make("li"), P.pistes[i][0], P.pistes[i][1])));
+        parts.push(ul);
+      }
     }
     parts.push(T(make("p", "diag-note"), P.note[0], P.note[1]));
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
