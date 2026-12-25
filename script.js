@@ -1697,8 +1697,8 @@ const DIAG_R = [
   const EQ = [
     ["Votre client éprouve-t-il des difficultés à pourvoir un poste de direction clé?",
      "Is your client struggling to fill a key leadership role?"],
-    ["Le départ imprévu d’un dirigeant pourrait-il compromettre la continuité de l’entreprise?",
-     "Could the unexpected departure of an executive jeopardize the company’s continuity?"],
+    ["Le départ imprévu d’un dirigeant pourrait-il compromettre la continuité des affaires?",
+     "Could the unexpected departure of an executive jeopardize business continuity?"],
     ["Votre client prévoit-il une acquisition, une vente, une expansion ou une transformation sans avoir évalué les capacités de son équipe de direction?",
      "Is your client planning an acquisition, a sale, an expansion or a transformation without having assessed its leadership team’s capabilities?"],
     ["La relève du PDG ou d’un dirigeant clé demeure-t-elle incertaine?",
@@ -1763,8 +1763,8 @@ const DIAG_R = [
          "A leadership team’s ability to deliver on the company’s ambitions is sometimes hard to assess from the outside."]
       : n >= 4
       ? ["Le risque managérial mérite une attention particulière", "Leadership risk deserves particular attention",
-         "La croissance, la performance et la continuité de l’entreprise pourraient être compromises. Une réflexion sur l’évolution de l’équipe de direction serait pertinente.",
-         "The company’s growth, performance and continuity could be at stake. Reflecting on how the leadership team should evolve would be worthwhile."]
+         "La croissance, la performance et la continuité des affaires pourraient être compromises. Une réflexion sur l’évolution de l’équipe de direction serait pertinente.",
+         "Growth, performance and business continuity could be at stake. Reflecting on how the leadership team should evolve would be worthwhile."]
       : n >= 2
       ? ["Un risque managérial à explorer", "A leadership risk to explore",
          "Ces signes justifient de s’intéresser à la composition de l’équipe de direction et à sa capacité à répondre aux besoins actuels et futurs de l’entreprise.",
