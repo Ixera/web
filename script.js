@@ -1660,9 +1660,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
-  const subEl = document.getElementById("homeQuizTitle");
-  const inviteEl = make("p", "diag-invite");
-  if (subEl) subEl.after(inviteEl);
+  // Une question à la fois : ni introduction ni sous-titre, seulement les points de progression, la question et les réponses
   let P = PROFILES.pdg;
   let picks = [];
   let cur = 0;
@@ -1675,9 +1673,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     const role = tab && tab.getAttribute("data-role") === "invest" ? "invest" : "pdg";
     P = PROFILES[role];
     card.dataset.profile = role;
-    if (subEl) T(subEl, P.sub[0], P.sub[1]);
-    inviteEl.hidden = !P.invite;
-    if (P.invite) T(inviteEl, P.invite[0], P.invite[1]);
+
     picks = new Array(P.q.length).fill(null);
     cur = 0;
     card.classList.remove("is-result");
@@ -1714,7 +1710,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     back.type = "button";
     back.style.visibility = cur === 0 ? "hidden" : "";
     back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
-    [bar, step, q, row, back].forEach((e) => body.appendChild(e));
+    [bar, q, row, back].forEach((e) => body.appendChild(e));
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
 
