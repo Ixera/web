@@ -1568,125 +1568,159 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 })();
 
 
-// ===== Questions de l’autodiagnostic (page principale et page Écosystème) =====
-// Points de risque : Oui / En partie / Non (la question 2 est inversée : « oui » = risque)
-const DIAG_Q = [
-  ["Si un dirigeant clé partait demain, quelqu’un pourrait-il prendre le relais en moins de 30 jours?",
-   "If a key executive left tomorrow, could someone step in within 30 days?", [0, 1, 2]],
-  ["Une part importante de vos revenus ou de vos relations clients repose-t-elle sur une seule personne?",
-   "Does a large share of your revenue or client relationships rest on a single person?", [2, 1, 0]],
-  ["Votre équipe de direction a-t-elle les capacités qu’exige votre stratégie des trois prochaines années?",
-   "Does your leadership team have the capabilities your three-year strategy requires?", [0, 1, 2]],
-  ["Votre conseil revoit-il la relève des postes clés chaque trimestre?",
-   "Does your board review succession for key roles every quarter?", [0, 1, 2]],
-  ["Savez-vous quels dirigeants vous approcheriez à l’externe si un poste clé se libérait?",
-   "Do you know which outside executives you would approach if a key role opened up?", [0, 1, 2]],
-];
-const DIAG_A = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]];
-const DIAG_R = [
-  { max: 3, fr: ["Risque faible.", "Votre continuité managériale est bien tenue. Gardez-la à jour au rythme de votre stratégie."],
-    en: ["Low risk.", "Your leadership continuity is well managed. Keep it current as your strategy evolves."] },
-  { max: 6, fr: ["Risque modéré.", "Certains postes clés reposent sur trop peu de personnes. C’est le bon moment d’agir, avant qu’un départ décide pour vous."],
-    en: ["Moderate risk.", "Some key roles rest on too few people. Now is the time to act, before a departure decides for you."] },
-  { max: 10, fr: ["Risque élevé.", "Votre stratégie dépend de personnes difficiles à remplacer. Parlons-en."],
-    en: ["High risk.", "Your strategy depends on people who would be hard to replace. Let’s talk."] },
-];
-
-// ===== Autodiagnostic du risque managérial (fenêtre « Évaluer vos postes clés ») =====
+// ===== Autodiagnostic de l’accueil (bulle « Faire l’autodiagnostic ») =====
+// Une question à la fois, comme le test de la page Écosystème.
+// Score = indice de préparation : Oui 2, En partie 1, Non 0. Aucun niveau de risque n’est affiché.
+// Chaque Non, puis chaque En partie, fait apparaître une piste de réflexion propre à la question.
 (function () {
-  const box = document.getElementById("diag");
-  const start = document.querySelector(".diag-start");
-  if (!box || !start) return;
-  const modal = box.closest(".chip-modal");
+  const card = document.getElementById("homeQuiz");
+  if (!card) return;
+  const HQ = [
+    ["Votre équipe de direction réunit-elle les compétences nécessaires à la réalisation de votre plan d’affaires?",
+     "Does your leadership team have the skills to execute your business plan?"],
+    ["Avez-vous identifié les compétences de direction dont votre entreprise aura besoin au cours des prochaines années?",
+     "Have you identified the leadership skills your company will need in the years ahead?"],
+    ["Avez-vous prévu comment assurer la continuité des activités en cas de départ imprévu d’un dirigeant clé?",
+     "Do you have a plan to maintain business continuity if a key executive leaves unexpectedly?"],
+    ["Connaissez-vous le potentiel de relève à l’interne pour vos principaux postes de direction?",
+     "Have you identified potential internal successors for your key leadership roles?"],
+    ["Connaissez-vous des dirigeants à l’externe qui pourraient éventuellement renforcer votre équipe?",
+     "Do you know executives outside your organization who could strengthen your leadership team?"],
+  ];
+  const HO = [
+    ["Les compétences actuelles", "Current capabilities",
+     "La complémentarité des compétences au sein de votre équipe de direction contribue à la réalisation de votre plan d’affaires. Certaines peuvent être développées à l’interne, d’autres acquises à l’externe.",
+     "A leadership team with complementary skills is better equipped to execute your business plan. Some capabilities can be developed internally, while others may need to be brought in from outside."],
+    ["Les compétences futures", "Future capabilities",
+     "Les ambitions de votre entreprise peuvent modifier les compétences requises à sa direction. Les anticiper vous donne le temps de préparer votre équipe et d’explorer vos options.",
+     "As your company’s ambitions evolve, so may the skills required of its leadership team. Anticipating these changes gives you time to develop your team and explore your options."],
+    ["La continuité des activités", "Business continuity",
+     "En cas de départ imprévu, certaines responsabilités peuvent être redistribuées rapidement. D’autres exigent une préparation particulière. Savoir les distinguer permet de mieux prévoir la transition.",
+     "When a key executive leaves unexpectedly, some responsibilities can be reassigned quickly. Others require advance planning. Knowing the difference helps you prepare for the transition."],
+    ["La relève interne", "Internal succession",
+     "Préparer la relève suppose de connaître le potentiel de vos gestionnaires, leurs aspirations et le temps nécessaire à leur développement.",
+     "Effective succession planning starts with understanding your managers’ potential, their career aspirations and how much time they need to prepare for greater responsibilities."],
+    ["Les options externes", "External options",
+     "Connaître les dirigeants susceptibles de renforcer votre équipe vous permet de mieux apprécier vos options internes et externes avant de prendre une décision.",
+     "Knowing which executives could strengthen your team helps you weigh internal and external options before making a leadership decision."],
+  ];
+  const HA = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]]; // 0 = oui (2 pts), 1 = en partie (1 pt), 2 = non (0 pt)
+  const COUNT_FR = ["", "Une piste de réflexion", "Deux pistes de réflexion", "Trois pistes de réflexion", "Quatre pistes de réflexion", "Cinq pistes de réflexion"];
+  const COUNT_EN = ["", "One area to consider", "Two areas to consider", "Three areas to consider", "Four areas to consider", "Five areas to consider"];
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  const picks = new Array(HQ.length).fill(null);
+  let cur = 0;
+  const body = make("div", "eco-q-body");
+  body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
+  card.appendChild(body);
 
-  const Q = DIAG_Q, A = DIAG_A, R = DIAG_R;
-  const picks = new Array(Q.length).fill(null);
-
-  const title = T(make("h3", "diag-title"), "Votre entreprise dépend-elle trop de quelques personnes?", "Does your company depend too much on a few people?");
-  title.setAttribute("data-dot", "");
-  renderText(title, en() ? title.dataset.en : title.dataset.fr);
-  box.appendChild(title);
-  const list = make("ol", "diag-list");
-  Q.forEach((q, i) => {
-    const li = make("li", "diag-q");
-    const p = T(make("p", "diag-q-text"), q[0], q[1]);
-    p.id = "diag-q" + i;
-    const row = make("div", "diag-answers");
+  function showQuestion(focus) {
+    body.innerHTML = "";
+    body.removeAttribute("aria-live");
+    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + HQ.length, "Question " + (cur + 1) + " of " + HQ.length);
+    const bar = make("div", "eco-q-bar eco-q-dots");
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + HQ.length : "Question " + (cur + 1) + " sur " + HQ.length);
+    HQ.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; if (n === cur) s.classList.add("is-current"); bar.appendChild(s); });
+    const q = T(make("p", "eco-q-text"), HQ[cur][0], HQ[cur][1]);
+    q.id = "home-q-text";
+    const row = make("div", "eco-q-answers");
     row.setAttribute("role", "radiogroup");
-    row.setAttribute("aria-labelledby", p.id);
-    A.forEach((a, k) => {
-      const b = T(make("button", "diag-a"), a[0], a[1]);
+    row.setAttribute("aria-labelledby", q.id);
+    HA.forEach((a, k) => {
+      const b = T(make("button", "eco-q-a"), a[0], a[1]);
       b.type = "button";
       b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", "false");
+      b.setAttribute("aria-checked", String(picks[cur] === k));
       b.addEventListener("click", () => {
-        picks[i] = k;
-        row.querySelectorAll(".diag-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
-        update();
+        picks[cur] = k;
+        row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
+        bar.children[cur].className = "is-done";
+        setTimeout(() => { if (cur < HQ.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
       });
       row.appendChild(b);
     });
-    li.appendChild(p); li.appendChild(row); list.appendChild(li);
-  });
-  box.appendChild(list);
-  const hint = T(make("p", "diag-hint"), "Répondez aux cinq questions pour voir votre résultat.", "Answer all five questions to see your result.");
-  box.appendChild(hint);
-  const out = make("div", "diag-result");
-  out.hidden = true;
-  out.setAttribute("aria-live", "polite");
-  const outTitle = make("p", "diag-level");
-  const outText = make("p", "diag-text");
-  const cta = T(make("a", "diag-cta"), "Échanger avec notre fondateur", "Talk with our founder");
-  cta.href = "#joindre";
-  const again = T(make("button", "diag-again"), "Recommencer", "Start over");
-  again.type = "button";
-  out.appendChild(outTitle); out.appendChild(outText); out.appendChild(cta); out.appendChild(again);
-  box.appendChild(out);
-
-  function update() {
-    if (picks.some((v) => v === null)) return;
-    const score = picks.reduce((s, k, i) => s + Q[i][2][k], 0);
-    const r = R.find((x) => score <= x.max);
-    out.dataset.level = String(R.indexOf(r));
-    T(outTitle, r.fr[0], r.en[0]);
-    T(outText, r.fr[1], r.en[1]);
-    hint.hidden = true;
-    out.hidden = false;
-    out.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const back = T(make("button", "eco-q-back"), "Question précédente", "Previous question");
+    back.type = "button";
+    back.style.visibility = cur === 0 ? "hidden" : "";
+    back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
+    [bar, step, q, row, back].forEach((e) => body.appendChild(e));
+    if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
-  again.addEventListener("click", () => {
-    picks.fill(null);
-    box.querySelectorAll(".diag-a").forEach((x) => x.setAttribute("aria-checked", "false"));
-    out.hidden = true; hint.hidden = false;
-    const first = box.querySelector(".diag-a"); if (first) first.focus();
-  });
-  cta.addEventListener("click", (e) => {
-    e.preventDefault();
-    const overlay = box.closest(".chip-overlay");
-    if (overlay) overlay.hidden = true;
-    document.body.style.overflow = "";
-    const c = document.querySelector(".header-contact.contact-open") || document.querySelector(".contact-open");
-    if (c) c.click();
-  });
-  start.addEventListener("click", () => {
-    modal.classList.add("is-diag");
-    box.hidden = false;
-    const first = box.querySelector(".diag-a"); if (first) first.focus();
-  });
-  // Depuis une autre page (Écosystème) : index.html#autodiagnostic ouvre directement l’autodiagnostic
+
+  function showResult() {
+    body.innerHTML = "";
+    const score = picks.reduce((s, k) => s + (2 - k), 0);
+    // Les Non d’abord, puis les En partie, dans l’ordre des questions
+    const obs = [];
+    picks.forEach((k, i) => { if (k === 2) obs.push(i); });
+    picks.forEach((k, i) => { if (k === 1) obs.push(i); });
+
+    const head = make("p", "eco-r-count diag-score");
+    const num = make("span", "eco-r-num"); num.textContent = String(score);
+    head.appendChild(num);
+    const of = make("span", "diag-of"); of.textContent = "/10";
+    head.appendChild(of);
+    head.appendChild(T(make("span", "diag-score-label"), "Indice de préparation", "Readiness score"));
+    const dots = make("div", "eco-r-dots");
+    dots.setAttribute("aria-hidden", "true");
+    picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-ok" : k === 1 ? "is-unsure" : "is-yes")));
+    const parts = [head, dots];
+
+    if (!obs.length) {
+      parts.push(T(make("p", "eco-r-invite"),
+        "Vous semblez avoir une bonne connaissance de vos besoins de direction et de vos options. La continuité managériale consiste à maintenir cette connaissance à jour au rythme de l’évolution de votre entreprise.",
+        "Your answers suggest a good understanding of your leadership needs and available options. Leadership continuity means keeping that understanding current as your business evolves."));
+    } else {
+      parts.push(T(make("p", "eco-r-reflect"), COUNT_FR[obs.length], COUNT_EN[obs.length]));
+      const list = make("div", "diag-obs");
+      const phone = window.matchMedia("(max-width:600px)").matches;
+      obs.forEach((i) => {
+        const d = make("details", "diag-ob");
+        if (obs.length === 1 || (!phone && obs.length <= 3)) d.open = true; // sinon, accordéon : les intitulés seulement
+        const s = T(make("summary"), HO[i][0], HO[i][1]);
+        const t = T(make("p"), HO[i][2], HO[i][3]);
+        d.appendChild(s); d.appendChild(t); list.appendChild(d);
+      });
+      parts.push(list);
+    }
+
+    const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
+    cta.href = "#joindre";
+    cta.addEventListener("click", (e) => {
+      e.preventDefault();
+      const overlay = card.closest(".chip-overlay");
+      if (overlay) overlay.hidden = true;
+      document.body.style.overflow = "";
+      const c = document.querySelector(".header-contact.contact-open") || document.querySelector(".contact-open");
+      if (c) c.click();
+    });
+    const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
+    again.type = "button";
+    again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
+    parts.push(cta, again);
+    card.classList.add("is-result");
+    parts.forEach((e) => body.appendChild(e));
+    body.setAttribute("aria-live", "polite");
+    cta.focus({ preventScroll: true });
+  }
+
+  // À la fermeture de la fenêtre, le test repart du début
+  const overlay = card.closest(".chip-overlay");
+  if (overlay) new MutationObserver(() => {
+    if (overlay.hidden) { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(false); }
+  }).observe(overlay, { attributes: true, attributeFilter: ["hidden"] });
+
+  showQuestion(false);
+
+  // Lien direct : index.html#autodiagnostic ouvre le test
   if (location.hash === "#autodiagnostic") {
     const chip = document.querySelector('[data-chip="postes"]');
-    if (chip) { chip.click(); start.click(); }
+    if (chip) chip.click();
     history.replaceState(null, "", location.pathname + location.search);
   }
-  // À la fermeture de la fenêtre, on revient aux cinq questions essentielles
-  const overlay = box.closest(".chip-overlay");
-  if (overlay) new MutationObserver(() => {
-    if (overlay.hidden) { modal.classList.remove("is-diag"); box.hidden = true; }
-  }).observe(overlay, { attributes: true, attributeFilter: ["hidden"] });
 })();
 
 // ===== Autodiagnostic dans la carte de la page Écosystème : une question à la fois, résultat dans la carte =====

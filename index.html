@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://www.ixera.ca/" />
   <link rel="icon" href="assets/ixera-logo.png" />
   <link rel="apple-touch-icon" href="assets/ixera-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=20261226a" />
+  <link rel="stylesheet" href="styles.css?v=20261226b" />
 
   <script type="application/ld+json">
 {
@@ -139,7 +139,7 @@
 
 <div class="value-line">
   <button type="button" class="value-chip" data-chip="postes" aria-haspopup="dialog">
-    <span data-fr="Évaluer vos postes clés." data-en="Assess your critical roles.">Évaluer vos postes clés.</span>
+    <span data-fr="Faire l’autodiagnostic." data-en="Take the self-assessment.">Faire l’autodiagnostic.</span>
   </button>
 
   <button type="button" class="value-chip" data-chip="methode" aria-haspopup="dialog">
@@ -364,20 +364,11 @@
 
 <!-- ===== Fenêtres des trois bulles du hero ===== -->
 <div class="distinction-overlay chip-overlay" id="chip-postes" hidden>
-  <div class="distinction-modal chip-modal" role="dialog" aria-modal="true" aria-labelledby="chipPostesTitle">
+  <!-- Autodiagnostic : même identité que le test de la page Écosystème. Construit par script.js -->
+  <div class="eco-card eco-quiz diag-card" id="homeQuiz" role="dialog" aria-modal="true" aria-labelledby="homeQuizTitle">
     <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
-    <p class="eyebrow" data-fr="Évaluer vos postes clés" data-en="Assess your key positions">Évaluer vos postes clés</p>
-    <h2 id="chipPostesTitle" data-dot data-fr="Cinq questions essentielles." data-en="Five essential questions.">Cinq questions essentielles.</h2>
-    <ol class="chip-steps">
-      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">1</span><div><strong data-fr="Criticité" data-en="Criticality">Criticité</strong><p data-fr="Ce poste est-il déterminant pour notre stratégie?" data-en="Is this role decisive for our strategy?">Ce poste est-il déterminant pour notre stratégie?</p></div></li>
-      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">2</span><div><strong data-fr="Adéquation" data-en="Alignment">Adéquation</strong><p data-fr="Les capacités en place répondent-elles à nos besoins actuels?" data-en="Do our current capabilities meet our present needs?">Les capacités en place répondent-elles à nos besoins actuels?</p></div></li>
-      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">3</span><div><strong data-fr="Dépendance" data-en="Dependency">Dépendance</strong><p data-fr="Sommes-nous trop dépendants d’un seul dirigeant?" data-en="Are we overly reliant on a single executive?">Sommes-nous trop dépendants d’un seul dirigeant?</p></div></li>
-      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">4</span><div><strong data-fr="Disponibilité" data-en="Availability">Disponibilité</strong><p data-fr="Quelles options avons-nous à l’interne et à l’externe?" data-en="What options do we have internally and externally?">Quelles options avons-nous à l’interne et à l’externe?</p></div></li>
-      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">5</span><div><strong data-fr="Synchronisation" data-en="Timing">Synchronisation</strong><p data-fr="Pourrons-nous répondre à temps aux besoins futurs?" data-en="Can we meet future needs in time?">Pourrons-nous répondre à temps aux besoins futurs?</p></div></li>
-    </ol>
-    <!-- Autodiagnostic : construit par script.js (cinq questions, résultat, contact) -->
-    <div class="diag-launch"><button type="button" class="diag-start" data-fr="Faire l’autodiagnostic" data-en="Take the self-assessment">Faire l’autodiagnostic</button></div>
-    <div class="diag" id="diag" hidden></div>
+    <p class="eco-card-kicker" data-fr="Autodiagnostic" data-en="Self-assessment">Autodiagnostic</p>
+    <p class="eco-card-title" id="homeQuizTitle" data-fr="Votre entreprise est-elle exposée au risque managérial?" data-en="Is your company exposed to leadership risk?">Votre entreprise est-elle exposée au risque managérial?</p>
   </div>
 </div>
 
@@ -1092,7 +1083,7 @@
   </div>
 </footer>
 
-  <script src="script.js?v=20261226a"></script>
+  <script src="script.js?v=20261226b"></script>
 <!-- Cloudflare Web Analytics (désactivé sur les appareils de JF : visiter ?notrack=1 une fois, ?notrack=0 pour réactiver) --><script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("ixera-notrack","1");if(q==="0")localStorage.removeItem("ixera-notrack");if(localStorage.getItem("ixera-notrack")==="1")return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "3ea64900c50340df9cc043673b2edbe4"}');document.body.appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

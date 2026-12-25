@@ -5148,3 +5148,33 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 /* Ce qui nous guide : le titre ne passe jamais sous le bouton de fermeture */
 #mvOverlay .eyebrow,
 #mvOverlay h2{ padding-right:52px; }
+
+/* ===== Autodiagnostic de l’accueil : la carte noire du test Écosystème, dans une fenêtre ===== */
+.diag-card{ position:relative; width:min(100%,600px); margin:auto; padding:30px 30px 26px; }
+.diag-card .eco-card-kicker{ padding-right:52px; }
+.diag-card .eco-card-title{ padding-right:44px; }
+.diag-card .distinction-close{ top:18px; right:18px; }
+.diag-card .eco-q-text{ min-height:3.75em; }
+.diag-score{ display:flex; align-items:baseline; flex-wrap:wrap; gap:0 2px; }
+.diag-of{ font-size:.62em; color:#fff; }
+.diag-score-label{ margin-left:12px; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.62); }
+.eco-r-dots .is-ok{ background:#fff; }
+.diag-obs{ margin:10px 0 18px; border-top:1px solid rgba(255,255,255,.16); }
+.diag-ob{ border-bottom:1px solid rgba(255,255,255,.16); }
+.diag-ob summary{ list-style:none; cursor:pointer; padding:12px 28px 12px 0; position:relative; font-size:16px; font-weight:800; color:#fff; }
+.diag-ob summary::-webkit-details-marker{ display:none; }
+.diag-ob summary::after{ content:"+"; position:absolute; right:2px; top:50%; transform:translateY(-50%); font-size:20px; font-weight:400; color:rgba(255,255,255,.7); }
+.diag-ob[open] summary::after{ content:"\2212"; }
+.diag-ob summary:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.diag-ob p{ margin:-4px 0 14px; font-size:15px; line-height:1.45; color:rgba(255,255,255,.78); }
+@media (max-width:600px){
+  #chip-postes{ padding:14px; }
+  .diag-card{ padding:22px 20px 20px; border-radius:24px; }
+  .diag-card .distinction-close{ top:14px; right:14px; }
+  .diag-card .eco-q-text{ min-height:0; }
+  .diag-score-label{ font-size:11.5px; margin-left:10px; }
+  .diag-ob summary{ padding:11px 28px 11px 0; font-size:15px; }
+  .diag-ob p{ font-size:14px; }
+  .diag-card .eco-btn.eco-btn-light{ width:auto; }
+}
+.diag-card .eco-q-answers{ grid-template-columns:repeat(3,1fr); }
