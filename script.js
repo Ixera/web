@@ -1767,8 +1767,8 @@ const DIAG_R = [
          "The company’s growth, performance and continuity could be at stake. Reflecting on how the leadership team should evolve would be worthwhile."]
       : n >= 2
       ? ["Un risque managérial à explorer", "A leadership risk to explore",
-         "Plusieurs signes justifient de s’intéresser à la composition de l’équipe de direction et à sa capacité à répondre aux besoins actuels et futurs de l’entreprise.",
-         "Several signs warrant a closer look at the leadership team’s makeup and its ability to meet the company’s current and future needs."]
+         "Ces signes justifient de s’intéresser à la composition de l’équipe de direction et à sa capacité à répondre aux besoins actuels et futurs de l’entreprise.",
+         "These signs warrant a closer look at the leadership team’s makeup and its ability to meet the company’s current and future needs."]
       : n === 1
       ? ["Un risque managérial à considérer", "A leadership risk to consider",
          "Un seul facteur peut compromettre la capacité d’une entreprise à réaliser ses ambitions. Tout dépend du rôle que joue le dirigeant ou de celui que l’équipe de direction sera appelée à jouer.",
