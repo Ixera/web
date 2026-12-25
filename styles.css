@@ -5300,3 +5300,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 @media (min-width:601px){ .diag-card:not([data-profile="invest"]):not(.is-result){ min-height:312px; } }
 /* Carrousel de l’accueil (Entreprises et Investisseurs) : titre et sous-titre un peu plus rapprochés */
 @media (min-width:601px){ .hero h1{ margin-bottom:12px; } }
+/* Investisseurs : même expérience que le parcours Entreprises, même hauteur pour les cinq questions */
+@media (max-width:600px){ .diag-card[data-profile="invest"]:not(.is-result){ height:424px; } }
+@media (max-width:380px){ .diag-card[data-profile="invest"]:not(.is-result){ height:454px; } }
+@media (min-width:601px){ .diag-card[data-profile="invest"]:not(.is-result){ min-height:312px; } }
