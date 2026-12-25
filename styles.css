@@ -5231,3 +5231,18 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 @media (max-width:600px){ .diag-card{ height:466px; } }
 @media (max-width:380px){ .diag-card{ height:494px; } }
+
+/* Autodiagnostic, version Investisseurs : quatre réponses, « Je ne sais pas » signalé à part */
+.diag-card .eco-q-answers.is-four{ grid-template-columns:repeat(4,1fr); }
+.eco-r-dots .is-unknown{ border:2px dashed rgba(255,255,255,.55); }
+.diag-unknown{ margin:0 0 8px; font-size:15px; line-height:1.4; color:rgba(255,255,255,.82); }
+@media (max-width:600px){
+  .diag-card .eco-q-answers.is-four{ grid-template-columns:1fr 1fr; gap:8px; }
+  .diag-unknown{ font-size:16px; }
+}
+@media (max-width:600px){ .diag-card[data-profile="invest"]{ height:auto; } } /* Investisseurs : la fenêtre suit le contenu de chaque étape */
+@media (max-width:380px){ .diag-card[data-profile="invest"]{ height:auto; } }
+.diag-invite{ margin:-8px 0 16px; font-size:14px; line-height:1.4; font-style:italic; color:rgba(255,255,255,.62); }
+.diag-card.is-result .diag-invite{ display:none; }
+@media (max-width:600px){ .diag-invite{ margin:-6px 0 12px; font-size:15px; } }
+@media (max-width:600px){ .diag-card[data-profile="invest"]:not(.is-result) .eco-q-answers{ margin-top:4px; } }

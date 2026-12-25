@@ -1568,68 +1568,136 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 })();
 
 
-// ===== Autodiagnostic de l’accueil (bulle « Faire l’autodiagnostic ») =====
-// Une question à la fois, comme le test de la page Écosystème.
+// ===== Autodiagnostic de l’accueil (bulle « Le risque managérial en 5 questions ») =====
+// Une question à la fois, comme le test de la page Écosystème. Deux versions : Entreprises (PDG) et Investisseurs.
+// La version suit l’onglet actif au moment d’ouvrir la fenêtre.
 // Score = indice de préparation : Oui 2, En partie 1, Non 0. Aucun niveau de risque n’est affiché.
-// Chaque Non, puis chaque En partie, fait apparaître une piste de réflexion propre à la question.
+// Investisseurs : « Je ne sais pas » est exclu du calcul (score sur 2 × réponses connues) et signalé à part.
+// Les pistes de réflexion apparaissent dans l’ordre : Non, Je ne sais pas, En partie.
 (function () {
   const card = document.getElementById("homeQuiz");
   if (!card) return;
-  const HQ = [
-    ["Votre équipe de direction réunit-elle les compétences nécessaires à la réalisation de votre plan d’affaires?",
-     "Does your leadership team have the skills to execute your business plan?"],
-    ["Avez-vous identifié les compétences de direction dont votre entreprise aura besoin au cours des prochaines années?",
-     "Have you identified the leadership skills your company will need in the years ahead?"],
-    ["Avez-vous prévu comment assurer la continuité des activités en cas de départ imprévu d’un dirigeant clé?",
-     "Do you have a plan to maintain business continuity if a key executive leaves unexpectedly?"],
-    ["Connaissez-vous le potentiel de relève à l’interne pour vos principaux postes de direction?",
-     "Have you identified potential internal successors for your key leadership roles?"],
-    ["Connaissez-vous des dirigeants à l’externe qui pourraient éventuellement renforcer votre équipe?",
-     "Do you know executives outside your organization who could strengthen your leadership team?"],
-  ];
-  const HO = [
-    ["Les compétences actuelles", "Current capabilities",
-     "La complémentarité des compétences au sein de votre équipe de direction contribue à la réalisation de votre plan d’affaires. Certaines peuvent être développées à l’interne, d’autres acquises à l’externe.",
-     "A leadership team with complementary skills is better equipped to execute your business plan. Some capabilities can be developed internally, while others may need to be brought in from outside."],
-    ["Les compétences futures", "Future capabilities",
-     "Les ambitions de votre entreprise peuvent modifier les compétences requises à sa direction. Les anticiper vous donne le temps de préparer votre équipe et d’explorer vos options.",
-     "As your company’s ambitions evolve, so may the skills required of its leadership team. Anticipating these changes gives you time to develop your team and explore your options."],
-    ["La continuité des activités", "Business continuity",
-     "En cas de départ imprévu, certaines responsabilités peuvent être redistribuées rapidement. D’autres exigent une préparation particulière. Savoir les distinguer permet de mieux prévoir la transition.",
-     "When a key executive leaves unexpectedly, some responsibilities can be reassigned quickly. Others require advance planning. Knowing the difference helps you prepare for the transition."],
-    ["La relève interne", "Internal succession",
-     "Préparer la relève suppose de connaître le potentiel de vos gestionnaires, leurs aspirations et le temps nécessaire à leur développement.",
-     "Effective succession planning starts with understanding your managers’ potential, their career aspirations and how much time they need to prepare for greater responsibilities."],
-    ["Les options externes", "External options",
-     "Connaître les dirigeants susceptibles de renforcer votre équipe vous permet de mieux apprécier vos options internes et externes avant de prendre une décision.",
-     "Knowing which executives could strengthen your team helps you weigh internal and external options before making a leadership decision."],
-  ];
-  const HA = [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]]; // 0 = oui (2 pts), 1 = en partie (1 pt), 2 = non (0 pt)
+  const PROFILES = {
+    pdg: {
+      sub: ["Votre entreprise est-elle exposée au risque managérial?", "Is your company exposed to leadership risk?"],
+      answers: [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]],
+      q: [
+        ["Votre équipe de direction réunit-elle les compétences nécessaires à la réalisation de votre plan d’affaires?",
+         "Does your leadership team have the skills to execute your business plan?"],
+        ["Avez-vous identifié les compétences de direction dont votre entreprise aura besoin au cours des prochaines années?",
+         "Have you identified the leadership skills your company will need in the years ahead?"],
+        ["Avez-vous prévu comment assurer la continuité des activités en cas de départ imprévu d’un dirigeant clé?",
+         "Do you have a plan to maintain business continuity if a key executive leaves unexpectedly?"],
+        ["Connaissez-vous le potentiel de relève à l’interne pour vos principaux postes de direction?",
+         "Have you identified potential internal successors for your key leadership roles?"],
+        ["Connaissez-vous des dirigeants à l’externe qui pourraient éventuellement renforcer votre équipe?",
+         "Do you know executives outside your organization who could strengthen your leadership team?"],
+      ],
+      obs: [
+        ["Les compétences actuelles", "Current capabilities",
+         "La complémentarité des compétences au sein de votre équipe de direction contribue à la réalisation de votre plan d’affaires. Certaines peuvent être développées à l’interne, d’autres acquises à l’externe.",
+         "A leadership team with complementary skills is better equipped to execute your business plan. Some capabilities can be developed internally, while others may need to be brought in from outside."],
+        ["Les compétences futures", "Future capabilities",
+         "Les ambitions de votre entreprise peuvent modifier les compétences requises à sa direction. Les anticiper vous donne le temps de préparer votre équipe et d’explorer vos options.",
+         "As your company’s ambitions evolve, so may the skills required of its leadership team. Anticipating these changes gives you time to develop your team and explore your options."],
+        ["La continuité des activités", "Business continuity",
+         "En cas de départ imprévu, certaines responsabilités peuvent être redistribuées rapidement. D’autres exigent une préparation particulière. Savoir les distinguer permet de mieux prévoir la transition.",
+         "When a key executive leaves unexpectedly, some responsibilities can be reassigned quickly. Others require advance planning. Knowing the difference helps you prepare for the transition."],
+        ["La relève interne", "Internal succession",
+         "Préparer la relève suppose de connaître le potentiel de vos gestionnaires, leurs aspirations et le temps nécessaire à leur développement.",
+         "Effective succession planning starts with understanding your managers’ potential, their career aspirations and how much time they need to prepare for greater responsibilities."],
+        ["Les options externes", "External options",
+         "Connaître les dirigeants susceptibles de renforcer votre équipe vous permet de mieux apprécier vos options internes et externes avant de prendre une décision.",
+         "Knowing which executives could strengthen your team helps you weigh internal and external options before making a leadership decision."],
+      ],
+      allYes: ["Vous semblez avoir une bonne connaissance de vos besoins de direction et de vos options. La continuité managériale consiste à maintenir cette connaissance à jour au rythme de l’évolution de votre entreprise.",
+               "Your answers suggest a good understanding of your leadership needs and available options. Leadership continuity means keeping that understanding current as your business evolves."],
+    },
+    invest: {
+      sub: ["Votre plan de création de valeur est chiffré et séquencé. L’évolution de l’équipe de direction l’est-elle aussi?",
+            "Your value creation plan has a budget and a timeline. Does it account for how the leadership team will need to evolve?"],
+      invite: ["Pensez à une entreprise de votre portefeuille ou à un investissement que vous envisagez.",
+               "Think of a portfolio company or a deal you are evaluating."],
+      answers: [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"], ["Je ne sais pas", "I don’t know"]],
+      q: [
+        ["La vérification diligente comprend-elle une évaluation des capacités collectives de l’équipe de direction au regard de la thèse d’investissement?",
+         "Does your due diligence assess the leadership team’s collective capabilities against the investment thesis?"],
+        ["Vérifiez-vous régulièrement avec le PDG si l’équipe de direction demeure alignée sur le plan de création de valeur?",
+         "As the value creation plan evolves, do you and the CEO regularly reassess the leadership team’s ability to deliver it?"],
+        ["Le PDG dispose-t-il d’une connaissance suffisante du marché des dirigeants pour comparer ses options internes et externes?",
+         "Does the CEO have enough insight into the executive talent market to weigh internal and external options?"],
+        ["Le plan de création de valeur tient-il compte du temps nécessaire pour développer, recruter et intégrer les dirigeants?",
+         "Does the value creation plan account for the time it takes to develop, recruit and onboard executives?"],
+        ["Avez-vous évalué dans quelle mesure l’équipe de direction contribuera à la valeur de l’entreprise à la sortie?",
+         "Have you assessed how the leadership team could influence the company’s value at exit?"],
+      ],
+      obs: [
+        ["La vérification diligente", "Due diligence",
+         "Les réalisations passées des dirigeants renseignent sur leur expérience. Leur complémentarité au regard des ambitions futures mérite une attention particulière.",
+         "Past performance tells only part of the story. How well executives complement one another matters when assessing their ability to deliver on the investment thesis."],
+        ["La continuité managériale", "Leadership continuity",
+         "Les exigences envers l’équipe de direction évoluent au fil de l’investissement. Sa composition mérite d’être réévaluée au même rythme.",
+         "As the investment evolves, so do the demands on the leadership team. Its composition should be reviewed accordingly."],
+        ["Le marché des dirigeants", "Executive talent market",
+         "La connaissance du marché enrichit les décisions du PDG, même lorsqu’aucun recrutement n’est envisagé.",
+         "Knowing the executive talent market helps CEOs make informed decisions well before a search becomes necessary."],
+        ["Le calendrier d’exécution", "Execution timeline",
+         "Le temps nécessaire pour renforcer une équipe de direction peut influencer le rendement d’un investissement.",
+         "The time it takes to strengthen a leadership team can affect investment returns."],
+        ["La valeur à la sortie", "Value at exit",
+         "La qualité, la complémentarité et l’autonomie de l’équipe de direction peuvent influencer la perception du risque par un éventuel acquéreur.",
+         "The quality, complementarity and autonomy of the leadership team can shape how a potential buyer perceives risk."],
+      ],
+      allYes: ["Vos réponses suggèrent que vous intégrez la dimension managériale tout au long du cycle d’investissement.",
+               "Your answers suggest that leadership considerations are integrated throughout your investment cycle."],
+    },
+  };
+  const POINTS = [2, 1, 0, null]; // Oui, En partie, Non, Je ne sais pas (exclu du calcul)
   const COUNT_FR = ["", "Une piste de réflexion", "Deux pistes de réflexion", "Trois pistes de réflexion", "Quatre pistes de réflexion", "Cinq pistes de réflexion"];
   const COUNT_EN = ["", "One area to consider", "Two areas to consider", "Three areas to consider", "Four areas to consider", "Five areas to consider"];
+  const NUM_FR = ["", "Un élément reste", "Deux éléments restent", "Trois éléments restent", "Quatre éléments restent", "Cinq éléments restent"];
+  const NUM_EN = ["", "One item", "Two items", "Three items", "Four items", "Five items"];
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
-  const picks = new Array(HQ.length).fill(null);
+  const subEl = document.getElementById("homeQuizTitle");
+  const inviteEl = make("p", "diag-invite");
+  if (subEl) subEl.after(inviteEl);
+  let P = PROFILES.pdg;
+  let picks = [];
   let cur = 0;
   const body = make("div", "eco-q-body");
   body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
   card.appendChild(body);
 
+  function setProfile() {
+    const tab = document.querySelector(".hero-role.is-active");
+    const role = tab && tab.getAttribute("data-role") === "invest" ? "invest" : "pdg";
+    P = PROFILES[role];
+    card.dataset.profile = role;
+    if (subEl) T(subEl, P.sub[0], P.sub[1]);
+    inviteEl.hidden = !P.invite;
+    if (P.invite) T(inviteEl, P.invite[0], P.invite[1]);
+    picks = new Array(P.q.length).fill(null);
+    cur = 0;
+    card.classList.remove("is-result");
+  }
+
   function showQuestion(focus) {
     body.innerHTML = "";
     body.removeAttribute("aria-live");
-    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + HQ.length, "Question " + (cur + 1) + " of " + HQ.length);
+    const N = P.q.length;
+    const step = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + N, "Question " + (cur + 1) + " of " + N);
     const bar = make("div", "eco-q-bar eco-q-dots");
     bar.setAttribute("role", "img");
-    bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + HQ.length : "Question " + (cur + 1) + " sur " + HQ.length);
-    HQ.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; if (n === cur) s.classList.add("is-current"); bar.appendChild(s); });
-    const q = T(make("p", "eco-q-text"), HQ[cur][0], HQ[cur][1]);
+    bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + N : "Question " + (cur + 1) + " sur " + N);
+    P.q.forEach((_, n) => { const s = make("span"); if (n < cur || picks[n] !== null && n === cur) s.className = "is-done"; if (n === cur) s.classList.add("is-current"); bar.appendChild(s); });
+    const q = T(make("p", "eco-q-text"), P.q[cur][0], P.q[cur][1]);
     q.id = "home-q-text";
-    const row = make("div", "eco-q-answers");
+    const row = make("div", "eco-q-answers" + (P.answers.length === 4 ? " is-four" : ""));
     row.setAttribute("role", "radiogroup");
     row.setAttribute("aria-labelledby", q.id);
-    HA.forEach((a, k) => {
+    P.answers.forEach((a, k) => {
       const b = T(make("button", "eco-q-a"), a[0], a[1]);
       b.type = "button";
       b.setAttribute("role", "radio");
@@ -1638,7 +1706,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
         picks[cur] = k;
         row.querySelectorAll(".eco-q-a").forEach((x, n) => x.setAttribute("aria-checked", String(n === k)));
         bar.children[cur].className = "is-done";
-        setTimeout(() => { if (cur < HQ.length - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
+        setTimeout(() => { if (cur < N - 1) { cur++; showQuestion(true); } else showResult(); }, 280);
       });
       row.appendChild(b);
     });
@@ -1652,27 +1720,34 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 
   function showResult() {
     body.innerHTML = "";
-    const score = picks.reduce((s, k) => s + (2 - k), 0);
-    // Les Non d’abord, puis les En partie, dans l’ordre des questions
+    const known = picks.filter((k) => POINTS[k] !== null);
+    const unknown = picks.length - known.length;
+    const score = known.reduce((s, k) => s + POINTS[k], 0);
     const obs = [];
-    picks.forEach((k, i) => { if (k === 2) obs.push(i); });
-    picks.forEach((k, i) => { if (k === 1) obs.push(i); });
+    [2, 3, 1].forEach((kind) => picks.forEach((k, i) => { if (k === kind) obs.push(i); }));
+    const parts = [];
 
-    const head = make("p", "eco-r-count diag-score");
-    const num = make("span", "eco-r-num"); num.textContent = String(score);
-    head.appendChild(num);
-    const of = make("span", "diag-of"); of.textContent = "/10";
-    head.appendChild(of);
-    head.appendChild(T(make("span", "diag-score-label"), "Indice de préparation", "Readiness score"));
-    const dots = make("div", "eco-r-dots");
-    dots.setAttribute("aria-hidden", "true");
-    picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-ok" : k === 1 ? "is-unsure" : "is-yes")));
-    const parts = [head, dots];
-
+    // Score affiché seulement si au moins trois questions ont une réponse connue
+    if (known.length >= 3) {
+      const head = make("p", "eco-r-count diag-score");
+      const num = make("span", "eco-r-num"); num.textContent = String(score);
+      head.appendChild(num);
+      const of = make("span", "diag-of"); of.textContent = "/" + (known.length * 2);
+      head.appendChild(of);
+      head.appendChild(T(make("span", "diag-score-label"), "Indice de préparation", "Readiness score"));
+      parts.push(head);
+      const dots = make("div", "eco-r-dots");
+      dots.setAttribute("aria-hidden", "true");
+      picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-ok" : k === 1 ? "is-unsure" : k === 2 ? "is-yes" : "is-unknown")));
+      parts.push(dots);
+    }
+    if (unknown) {
+      parts.push(T(make("p", "diag-unknown"),
+        NUM_FR[unknown] + " à clarifier avec le PDG.",
+        NUM_EN[unknown] + " to clarify with the CEO."));
+    }
     if (!obs.length) {
-      parts.push(T(make("p", "eco-r-invite"),
-        "Vous semblez avoir une bonne connaissance de vos besoins de direction et de vos options. La continuité managériale consiste à maintenir cette connaissance à jour au rythme de l’évolution de votre entreprise.",
-        "Your answers suggest a good understanding of your leadership needs and available options. Leadership continuity means keeping that understanding current as your business evolves."));
+      parts.push(T(make("p", "eco-r-invite"), P.allYes[0], P.allYes[1]));
     } else {
       parts.push(T(make("p", "eco-r-reflect"), COUNT_FR[obs.length], COUNT_EN[obs.length]));
       const list = make("div", "diag-obs");
@@ -1680,9 +1755,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       obs.forEach((i) => {
         const d = make("details", "diag-ob");
         if (obs.length === 1 || (!phone && obs.length <= 3)) d.open = true; // sinon, accordéon : les intitulés seulement
-        const s = T(make("summary"), HO[i][0], HO[i][1]);
-        const t = T(make("p"), HO[i][2], HO[i][3]);
-        d.appendChild(s); d.appendChild(t); list.appendChild(d);
+        d.appendChild(T(make("summary"), P.obs[i][0], P.obs[i][1]));
+        d.appendChild(T(make("p"), P.obs[i][2], P.obs[i][3]));
+        list.appendChild(d);
       });
       parts.push(list);
     }
@@ -1707,12 +1782,13 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     cta.focus({ preventScroll: true });
   }
 
-  // À la fermeture de la fenêtre, le test repart du début
+  // À chaque ouverture : la version suit l’onglet actif, et le test repart du début
   const overlay = card.closest(".chip-overlay");
   if (overlay) new MutationObserver(() => {
-    if (overlay.hidden) { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(false); }
+    if (!overlay.hidden) { setProfile(); showQuestion(false); }
   }).observe(overlay, { attributes: true, attributeFilter: ["hidden"] });
 
+  setProfile();
   showQuestion(false);
 
   // Lien direct : index.html#autodiagnostic ouvre le test
