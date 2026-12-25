@@ -5320,3 +5320,10 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   #chip-postes .eco-quiz-modal{ padding:22px 20px 20px; border-radius:24px; }
   .eco-quiz-modal .distinction-close{ top:14px; right:14px; }
 }
+/* ===== Ordinateur : même respiration pour toutes les sections (celle de .section) ===== */
+@media(min-width:981px){
+  .section.approach-section,
+  .section.results-section,
+  .section.views-section{ padding-top:clamp(68px,7.6vw,122px); padding-bottom:clamp(68px,7.6vw,122px); }
+  #approche .approach-system.compact-grid{ margin-top:30px; }
+}
