@@ -1758,24 +1758,15 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       parts.push(list);
     }
 
-    const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
-    cta.href = "#joindre";
-    cta.addEventListener("click", (e) => {
-      e.preventDefault();
-      const overlay = card.closest(".chip-overlay");
-      if (overlay) overlay.hidden = true;
-      document.body.style.overflow = "";
-      const c = document.querySelector(".header-contact.contact-open") || document.querySelector(".contact-open");
-      if (c) c.click();
-    });
+    // Aucun appel à l’action commercial dans le diagnostic : seulement « Recommencer »
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
-    parts.push(cta, again);
+    parts.push(again);
     card.classList.add("is-result");
     parts.forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
-    cta.focus({ preventScroll: true });
+    again.focus({ preventScroll: true });
   }
 
   // À chaque ouverture : la version suit l’onglet actif, et le test repart du début
@@ -1896,19 +1887,14 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-yes" : k === 2 ? "is-unsure" : "is-no")));
     const label = T(make("p", "eco-r-reflect"), R[0], R[1]);
     const txt = T(make("p", "eco-r-invite"), R[2], R[3]);
-    const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
-    cta.href = "index.html#joindre";
-    cta.addEventListener("click", (e) => {
-      const real = document.querySelector(".eco-meet .contact-open");
-      if (real) { e.preventDefault(); real.click(); }
-    });
+    // Aucun appel à l’action commercial dans le diagnostic : seulement « Recommencer »
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
     card.classList.add("is-result");
-    [head, dots, label, txt, cta, again].forEach((e) => body.appendChild(e));
+    [head, dots, label, txt, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
-    cta.focus({ preventScroll: true });
+    again.focus({ preventScroll: true });
   }
   showQuestion(false);
 })();

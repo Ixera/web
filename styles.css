@@ -5266,3 +5266,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .diag-card[data-profile="invest"]{ height:489px; }
   .diag-card.is-result, .diag-card[data-profile="invest"].is-result{ height:auto; }
 }
+
+/* Diagnostics : résultats numériques en blanc, aucun bouton commercial, « Recommencer » seul au bas */
+.eco-r-num{ color:#fff; }
+.diag-card .eco-q-again, .eco-quiz.is-result .eco-q-again{ margin-top:6px; }
