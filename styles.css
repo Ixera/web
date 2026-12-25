@@ -5178,3 +5178,11 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .diag-card .eco-btn.eco-btn-light{ width:auto; }
 }
 .diag-card .eco-q-answers{ grid-template-columns:repeat(3,1fr); }
+/* Autodiagnostic sur téléphone : une fenêtre aux trois quarts de l’écran, réponses sous le pouce */
+@media (max-width:600px){
+  .diag-card{ height:78vh; height:78svh; overflow-y:auto; display:flex; flex-direction:column; } /* même hauteur pour les questions et le résultat */
+  .diag-card .eco-q-body{ flex:1; }
+  .diag-card:not(.is-result) .eco-q-answers{ margin-top:auto; }
+  .diag-card .eco-q-text{ font-size:23px; line-height:1.25; }
+  .diag-card .eco-q-a{ padding:15px 6px; font-size:15px; }
+}
