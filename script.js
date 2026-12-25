@@ -1582,8 +1582,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       sub: ["Votre entreprise est-elle exposée au risque managérial?", "Is your company exposed to leadership risk?"],
       answers: [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]],
       q: [
-        ["Votre équipe de direction réunit-elle les compétences nécessaires à la réalisation de votre plan d’affaires?",
-         "Does your leadership team have the skills to execute your business plan?"],
+        ["Votre équipe de direction réunit-elle les compétences nécessaires pour réaliser vos ambitions?",
+         "Does your leadership team have the skills to achieve your ambitions?"],
         ["Avez-vous identifié les compétences de direction dont votre entreprise aura besoin au cours des prochaines années?",
          "Have you identified the leadership skills your company will need in the years ahead?"],
         ["Avez-vous prévu comment assurer la continuité des activités en cas de départ imprévu d’un dirigeant clé?",
@@ -1595,8 +1595,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       ],
       obs: [
         ["Les compétences actuelles", "Current capabilities",
-         "La complémentarité des compétences au sein de votre équipe de direction contribue à la réalisation de votre plan d’affaires. Certaines peuvent être développées à l’interne, d’autres acquises à l’externe.",
-         "A leadership team with complementary skills is better equipped to execute your business plan. Some capabilities can be developed internally, while others may need to be brought in from outside."],
+         "Certaines compétences peuvent être développées à l’interne, d’autres acquises à l’externe. Le temps dont vous disposez peut influencer ce choix.",
+         "Some skills can be developed internally, while others may need to be brought in from outside. Your timeline can influence that decision."],
         ["Les compétences futures", "Future capabilities",
          "Les ambitions de votre entreprise peuvent modifier les compétences requises à sa direction. Les anticiper vous donne le temps de préparer votre équipe et d’explorer vos options.",
          "As your company’s ambitions evolve, so may the skills required of its leadership team. Anticipating these changes gives you time to develop your team and explore your options."],
