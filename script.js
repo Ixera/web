@@ -1754,13 +1754,19 @@ const DIAG_R = [
     // Conclusion selon les réponses. Un « Je ne sais pas » ne compte ni comme un oui ni comme un non.
     const yes = picks.includes(0), unsure = picks.includes(2);
     const msg = yes
-      ? ["Votre client pourrait avoir besoin d’un regard neuf sur son équipe de direction. Et si vous lui ouvriez cette porte?",
-         "Your client might need a fresh look at their leadership team. What if you opened that door for them?"]
+      ? ["Les décisions qui concernent l’équipe de direction sont aussi des décisions d’affaires.",
+         "Decisions about the leadership team are business decisions too.",
+         "Elles peuvent influencer la croissance, la création de valeur et la continuité de l’entreprise de votre client.",
+         "They can shape your client’s growth, value creation and continuity."]
       : unsure
-      ? ["Et si vous abordiez avec votre client un risque dont il ne vous a pas encore parlé?",
-         "What if you raised a risk with your client that they haven’t mentioned to you yet?"]
-      : ["Les bonnes équipes de direction se bâtissent aussi quand tout va bien.",
-         "Great leadership teams are also built when things are going well."];
+      ? ["Connaître les ambitions de votre client, c’est aussi s’intéresser à l’équipe qui devra les concrétiser.",
+         "Knowing your client’s ambitions also means paying attention to the team that will deliver them.",
+         "Une dimension qui mérite sa place dans vos conversations d’affaires.",
+         "A dimension that deserves its place in your business conversations."]
+      : ["Une équipe de direction performante aujourd’hui doit aussi se préparer aux défis de demain.",
+         "A leadership team that performs today must also prepare for tomorrow’s challenges.",
+         "La continuité managériale se construit dans le temps, pas seulement lorsque survient un besoin de recrutement.",
+         "Leadership continuity is built over time, not only when a hiring need arises."];
     // Les signes repérés par le conseiller : le nombre de Oui, et les cinq points colorés selon ses réponses
     // Sans aucun Oui mais avec des Je ne sais pas, on compte plutôt les questions restées ouvertes
     const n = picks.filter((k) => k === 0).length;
@@ -1774,7 +1780,7 @@ const DIAG_R = [
     dots.setAttribute("aria-hidden", "true");
     picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-yes" : k === 2 ? "is-unsure" : "is-no")));
     const q = T(make("p", "eco-r-reflect"), msg[0], msg[1]);
-    const invite = T(make("p", "eco-r-invite"), "Ensemble, voyons plus loin pour vos clients.", "Together, let’s see further for your clients.");
+    const invite = T(make("p", "eco-r-invite"), msg[2], msg[3]);
     const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
     cta.href = "index.html#joindre";
     cta.addEventListener("click", (e) => {
