@@ -5123,3 +5123,9 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .eco-quiz .eco-q-step{ margin:0 0 8px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.6); }
 .eco-quiz .eco-q-text{ font-size:clamp(21px,1.75vw,24px); line-height:1.25; font-weight:800; letter-spacing:-.02em; min-height:6.25em; }
 @media(max-width:600px){ .eco-quiz .eco-q-text{ font-size:21px; min-height:7.5em; } }
+@media(max-width:600px){
+  /* Écosystème : moins d’espace entre la phrase du haut et le test, et sous les questions courtes */
+  .eco-hero .eco-lead{ margin-bottom:0; }
+  .eco-hero{ row-gap:22px; }
+  .eco-quiz .eco-q-text{ min-height:0; margin-bottom:20px; } /* les réponses suivent directement la question */
+}
