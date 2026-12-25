@@ -1488,7 +1488,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       simple: true,
       answers: [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]],
       q: [
-        ["Avez-vous la certitude que votre équipe de direction réunit actuellement toutes les compétences nécessaires pour atteindre vos objectifs d’affaires?",
+        ["Estimez-vous que votre équipe de direction réunit actuellement toutes les compétences nécessaires pour atteindre vos objectifs d’affaires?",
          "Are you confident that your leadership team currently has all the skills needed to achieve your business objectives?"],
         ["Si un dirigeant clé quittait prochainement, votre entreprise pourrait-elle maintenir sa performance le temps nécessaire à son remplacement?",
          "If a key executive were to leave on short notice, could your company sustain its performance until a replacement is in place?"],
