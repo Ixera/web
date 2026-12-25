@@ -5145,16 +5145,14 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 }
 .eco-diff strong{ display:block; margin-bottom:2px; }
 
-/* Ce qui nous guide : signature de marque sous Mission, vision et valeurs */
+/* Ce qui nous guide : signature de marque, discrète comme une note de bas de page */
 .mv-sign{
-  margin-top:26px;
-  padding-top:18px;
-  border-top:1px solid var(--line, rgba(0,0,0,.12));
+  margin-top:20px;
   text-align:center;
 }
 .mv-sign-word{
-  margin:0 0 8px;
-  font-size:20px;
+  margin:0 0 5px;
+  font-size:17px;
   font-weight:800;
   letter-spacing:-.01em;
   color:var(--ink);
@@ -5163,19 +5161,19 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .mv-sign-word span{ color:var(--red); }
 .mv-sign-line{
   margin:0;
-  font-size:14px;
-  line-height:1.5;
-  color:var(--muted);
+  font-size:12px;
+  line-height:1.45;
+  color:#76716a;
   text-wrap:balance;
 }
 .mv-sign-key{
-  font-weight:800;
-  color:var(--ink);
+  font-weight:inherit;
+  color:inherit;
 }
 @media (max-width:600px){
-  .mv-sign{ margin-top:18px; padding-top:14px; }
-  .mv-sign-word{ font-size:18px; margin-bottom:6px; }
-  .mv-sign-line{ font-size:13px; line-height:1.45; }
+  .mv-sign{ margin-top:16px; }
+  .mv-sign-word{ font-size:15px; margin-bottom:4px; }
+  .mv-sign-line{ font-size:11px; line-height:1.4; }
 }
 
 /* Ce qui nous guide : le titre ne passe jamais sous le bouton de fermeture */
