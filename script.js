@@ -1719,7 +1719,7 @@ const DIAG_R = [
 
   function showQuestion(focus) {
     body.innerHTML = "";
-    const invite = T(make("p", "eco-q-invite"), "Cinq questions pour en reconnaître les signes.", "Five questions to spot the signs.");
+    const invite = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + EQ.length, "Question " + (cur + 1) + " of " + EQ.length);
     const bar = make("div", "eco-q-bar eco-q-dots");
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + EQ.length : "Question " + (cur + 1) + " sur " + EQ.length);
@@ -1746,7 +1746,7 @@ const DIAG_R = [
     back.type = "button";
     back.style.visibility = cur === 0 ? "hidden" : ""; // la place reste réservée : la carte ne change pas de hauteur
     back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
-    [invite, bar, q, row, back].forEach((e) => body.appendChild(e));
+    [bar, invite, q, row, back].forEach((e) => body.appendChild(e));
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
 

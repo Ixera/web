@@ -5116,3 +5116,10 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 /* La carte garde la même hauteur d’une question à l’autre : les réponses ne sautent pas */
 .eco-quiz .eco-q-text{ min-height:5.28em; }
 @media(max-width:600px){ .eco-quiz .eco-q-text{ min-height:6.6em; } }
+
+/* Test Écosystème : la question domine, le titre du test devient une petite ligne grise */
+.eco-quiz:not(.is-result) .eco-card-title{ margin:0 0 16px; font-size:14px; font-weight:600; letter-spacing:0; line-height:1.35; color:rgba(255,255,255,.62); }
+.eco-quiz .eco-q-dots{ margin:0 0 12px; }
+.eco-quiz .eco-q-step{ margin:0 0 8px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.eco-quiz .eco-q-text{ font-size:clamp(21px,1.75vw,24px); line-height:1.25; font-weight:800; letter-spacing:-.02em; min-height:6.25em; }
+@media(max-width:600px){ .eco-quiz .eco-q-text{ font-size:21px; min-height:7.5em; } }
