@@ -1695,17 +1695,18 @@ const DIAG_R = [
   if (!card) return;
   // Version pour les partenaires : reconnaître des signes, sans évaluer l’entreprise. Pas de score, pas de niveau de risque.
   const EQ = [
-    ["L’entreprise doit-elle pourvoir un poste de direction ou renforcer son équipe?",
-     "Does the company need to fill a leadership role or strengthen its team?"],
-    ["L’entreprise prévoit-elle une acquisition, une expansion ou une transformation importante?",
-     "Is the company planning an acquisition, an expansion or a major transformation?"],
-    ["Le départ imprévu d’un dirigeant clé pourrait-il compromettre la continuité de l’entreprise?",
-     "Could the unexpected departure of a key executive jeopardize the company’s continuity?"],
-    ["La relève du PDG ou d’un membre de l’équipe de direction est-elle un sujet de préoccupation?",
-     "Is succession for the CEO or a member of the leadership team a concern?"],
-    ["Votre client a-t-il déjà vécu un recrutement de dirigeant qui n’a pas donné les résultats attendus?",
-     "Has your client ever had an executive hire that didn’t deliver the expected results?"],
+    ["Votre client éprouve-t-il des difficultés à pourvoir un poste de direction clé?",
+     "Is your client struggling to fill a key leadership role?"],
+    ["Le départ imprévu d’un dirigeant pourrait-il compromettre la continuité de l’entreprise?",
+     "Could the unexpected departure of an executive jeopardize the company’s continuity?"],
+    ["Votre client prévoit-il une acquisition, une expansion ou une transformation sans avoir évalué les capacités de son équipe de direction?",
+     "Is your client planning an acquisition, an expansion or a transformation without having assessed its leadership team’s capabilities?"],
+    ["La relève du PDG ou d’un dirigeant clé demeure-t-elle incertaine?",
+     "Is succession for the CEO or a key executive still uncertain?"],
+    ["Votre client vous a-t-il déjà confié que son équipe de direction manquait de certaines compétences pour réaliser ses ambitions?",
+     "Has your client ever told you their leadership team lacked certain skills to achieve its ambitions?"],
   ];
+
   const EA = [["Oui", "Yes"], ["Non", "No"], ["Je ne sais pas", "I don’t know"]]; // 0 = oui, 1 = non, 2 = je ne sais pas
   const en = () => document.documentElement.lang === "en";
   const T = (el, fr, enText) => { el.dataset.fr = fr; el.dataset.en = enText; renderText(el, en() ? enText : fr); return el; };
@@ -1718,7 +1719,7 @@ const DIAG_R = [
 
   function showQuestion(focus) {
     body.innerHTML = "";
-    const invite = T(make("p", "eco-q-invite"), "Pensez à une entreprise que vous accompagnez.", "Think of a company you work with.");
+    const invite = T(make("p", "eco-q-invite"), "Cinq questions pour en reconnaître les signes.", "Five questions to spot the signs.");
     const bar = make("div", "eco-q-bar eco-q-dots");
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", en() ? "Question " + (cur + 1) + " of " + EQ.length : "Question " + (cur + 1) + " sur " + EQ.length);
@@ -1743,7 +1744,7 @@ const DIAG_R = [
     });
     const back = T(make("button", "eco-q-back"), "Question précédente", "Previous question");
     back.type = "button";
-    back.hidden = cur === 0;
+    back.style.visibility = cur === 0 ? "hidden" : ""; // la place reste réservée : la carte ne change pas de hauteur
     back.addEventListener("click", () => { if (cur > 0) { cur--; showQuestion(true); } });
     [invite, bar, q, row, back].forEach((e) => body.appendChild(e));
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
@@ -1751,36 +1752,44 @@ const DIAG_R = [
 
   function showResult() {
     body.innerHTML = "";
-    // Conclusion selon les réponses. Un « Je ne sais pas » ne compte ni comme un oui ni comme un non.
-    const yes = picks.includes(0), unsure = picks.includes(2);
-    const msg = yes
-      ? ["Les décisions qui concernent l’équipe de direction sont aussi des décisions d’affaires.",
-         "Decisions about the leadership team are business decisions too.",
-         "Elles peuvent influencer la croissance, la création de valeur et la continuité de l’entreprise de votre client.",
-         "They can shape your client’s growth, value creation and continuity."]
-      : unsure
-      ? ["Connaître les ambitions de votre client, c’est aussi s’intéresser à l’équipe qui devra les concrétiser.",
-         "Knowing your client’s ambitions also means paying attention to the team that will deliver them.",
-         "Une dimension qui mérite sa place dans vos conversations d’affaires.",
-         "A dimension that deserves its place in your business conversations."]
-      : ["Une équipe de direction performante aujourd’hui doit aussi se préparer aux défis de demain.",
-         "A leadership team that performs today must also prepare for tomorrow’s challenges.",
-         "La continuité managériale se construit dans le temps, pas seulement lorsque survient un besoin de recrutement.",
-         "Leadership continuity is built over time, not only when a hiring need arises."];
-    // Les signes repérés par le conseiller : le nombre de Oui, et les cinq points colorés selon ses réponses
-    // Sans aucun Oui mais avec des Je ne sais pas, on compte plutôt les questions restées ouvertes
+    // Le chiffre compte les signes observés (les Oui). Il ne mesure pas la gravité du risque.
+    // « Je ne sais pas » ne compte ni comme un oui ni comme un non; trois ou plus donnent « Réponses insuffisantes », sauf avec 4 ou 5 Oui.
     const n = picks.filter((k) => k === 0).length;
     const u = picks.filter((k) => k === 2).length;
+    const insufficient = u >= 3 && n < 4;
+    const R = insufficient
+      ? ["Un risque qui reste à apprécier", "A risk still to assess",
+         "La capacité d’une équipe de direction à réaliser les ambitions de l’entreprise est parfois difficile à apprécier de l’extérieur.",
+         "A leadership team’s ability to deliver on the company’s ambitions is sometimes hard to assess from the outside."]
+      : n >= 4
+      ? ["Le risque managérial mérite une attention particulière", "Leadership risk deserves particular attention",
+         "La croissance, la performance et la continuité de l’entreprise pourraient être compromises. Une réflexion sur l’évolution de l’équipe de direction serait pertinente.",
+         "The company’s growth, performance and continuity could be at stake. Reflecting on how the leadership team should evolve would be worthwhile."]
+      : n >= 2
+      ? ["Un risque managérial à explorer", "A leadership risk to explore",
+         "Plusieurs signes justifient de s’intéresser à la composition de l’équipe de direction et à sa capacité à répondre aux besoins actuels et futurs de l’entreprise.",
+         "Several signs warrant a closer look at the leadership team’s makeup and its ability to meet the company’s current and future needs."]
+      : n === 1
+      ? ["Un risque managérial à considérer", "A leadership risk to consider",
+         "Un seul facteur peut compromettre la capacité d’une entreprise à réaliser ses ambitions. Tout dépend du rôle que joue le dirigeant ou de celui que l’équipe de direction sera appelée à jouer.",
+         "A single factor can jeopardize a company’s ability to achieve its ambitions. It all depends on the role the executive plays, or the role the leadership team will be called to play."]
+      : ["Aucun signe apparent", "No apparent sign",
+         "Le risque managérial évolue avec les ambitions de l’entreprise, son environnement et son équipe de direction.",
+         "Leadership risk evolves with the company’s ambitions, its environment and its leadership team."];
     const head = make("p", "eco-r-count");
-    const num = make("span", "eco-r-num"); num.textContent = String(!yes && unsure ? u : n);
-    head.appendChild(num);
-    if (!yes && unsure) head.appendChild(T(make("span"), u > 1 ? " questions ouvertes" : " question ouverte", u > 1 ? " open questions" : " open question"));
-    else head.appendChild(T(make("span"), n > 1 ? " signes sur " + EQ.length : " signe sur " + EQ.length, (n === 1 ? " sign out of " : " signs out of ") + EQ.length));
+    if (insufficient) {
+      head.appendChild(T(make("span"), "Réponses insuffisantes", "Not enough answers"));
+      head.classList.add("is-text");
+    } else {
+      const num = make("span", "eco-r-num"); num.textContent = String(n);
+      head.appendChild(num);
+      head.appendChild(T(make("span"), n > 1 ? " signes sur " + EQ.length : " signe sur " + EQ.length, (n === 1 ? " sign out of " : " signs out of ") + EQ.length));
+    }
     const dots = make("div", "eco-r-dots");
     dots.setAttribute("aria-hidden", "true");
     picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-yes" : k === 2 ? "is-unsure" : "is-no")));
-    const q = T(make("p", "eco-r-reflect"), msg[0], msg[1]);
-    const invite = T(make("p", "eco-r-invite"), msg[2], msg[3]);
+    const label = T(make("p", "eco-r-reflect"), R[0], R[1]);
+    const txt = T(make("p", "eco-r-invite"), R[2], R[3]);
     const cta = T(make("a", "eco-btn eco-btn-light"), "Échangeons", "Let’s talk");
     cta.href = "index.html#joindre";
     cta.addEventListener("click", (e) => {
@@ -1790,8 +1799,8 @@ const DIAG_R = [
     const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
     again.type = "button";
     again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
-    card.classList.add("is-result"); // la réflexion est terminée : le titre du test disparaît
-    [head, dots, q, invite, cta, again].forEach((e) => body.appendChild(e));
+    card.classList.add("is-result");
+    [head, dots, label, txt, cta, again].forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
     cta.focus({ preventScroll: true });
   }

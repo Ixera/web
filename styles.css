@@ -5112,3 +5112,7 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .eco-r-dots .is-no{ background:rgba(255,255,255,.25); }
 .eco-r-dots .is-unsure{ border:2px solid rgba(255,255,255,.7); }
 .eco-r-reflect{ font-size:clamp(18px,1.5vw,21px); }
+.eco-r-count.is-text{ font-size:clamp(26px,2.2vw,32px); }
+/* La carte garde la même hauteur d’une question à l’autre : les réponses ne sautent pas */
+.eco-quiz .eco-q-text{ min-height:5.28em; }
+@media(max-width:600px){ .eco-quiz .eco-q-text{ min-height:6.6em; } }
