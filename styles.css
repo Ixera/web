@@ -5270,3 +5270,6 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 /* Diagnostics : résultats numériques en blanc, aucun bouton commercial, « Recommencer » seul au bas */
 .eco-r-num{ color:#fff; }
 .diag-card .eco-q-again, .eco-quiz.is-result .eco-q-again{ margin-top:6px; }
+
+/* Résultat du risque managérial : chiffre et qualificatif en blanc, sur la même ligne */
+.diag-level{ font-size:.62em; font-weight:900; letter-spacing:-.02em; color:#fff; white-space:nowrap; }

@@ -1652,7 +1652,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
                "Your answers suggest that leadership considerations are integrated throughout your investment cycle."],
     },
   };
-  const POINTS = [2, 1, 0, null]; // Oui, En partie, Non, Je ne sais pas (exclu du calcul)
+  // Risque managérial : Oui 0, En partie 1, Non 2, Je ne sais pas exclu du calcul. Résultat ramené sur 10, arrondi.
+  const POINTS = [0, 1, 2, null];
+  const LEVELS = [[3, "Faible", "Low"], [6, "Modéré", "Moderate"], [10, "Élevé", "High"]];
   const COUNT_FR = ["", "Une piste de réflexion", "Deux pistes de réflexion", "Trois pistes de réflexion", "Quatre pistes de réflexion", "Cinq pistes de réflexion"];
   const COUNT_EN = ["", "One area to consider", "Two areas to consider", "Three areas to consider", "Four areas to consider", "Five areas to consider"];
   const NUM_FR = ["", "Un élément reste", "Deux éléments restent", "Trois éléments restent", "Quatre éléments restent", "Cinq éléments restent"];
@@ -1718,7 +1720,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     body.innerHTML = "";
     const known = picks.filter((k) => POINTS[k] !== null);
     const unknown = picks.length - known.length;
-    const score = known.reduce((s, k) => s + POINTS[k], 0);
+    const raw = known.reduce((s, k) => s + POINTS[k], 0);
+    const score = known.length ? Math.round(raw / (known.length * 2) * 10) : 0;
+    const level = LEVELS.find((l) => score <= l[0]);
     const obs = [];
     [2, 3, 1].forEach((kind) => picks.forEach((k, i) => { if (k === kind) obs.push(i); }));
     const parts = [];
@@ -1728,9 +1732,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       const head = make("p", "eco-r-count diag-score");
       const num = make("span", "eco-r-num"); num.textContent = String(score);
       head.appendChild(num);
-      const of = make("span", "diag-of"); of.textContent = "/" + (known.length * 2);
+      const of = make("span", "diag-of"); of.textContent = "/10";
       head.appendChild(of);
-      head.appendChild(T(make("span", "diag-score-label"), "Indice de préparation", "Readiness score"));
+      head.appendChild(T(make("span", "diag-level"), "\u00a0· " + level[1], "\u00a0· " + level[2]));
       parts.push(head);
       const dots = make("div", "eco-r-dots");
       dots.setAttribute("aria-hidden", "true");
