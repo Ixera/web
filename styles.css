@@ -5246,3 +5246,11 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .diag-card.is-result .diag-invite{ display:none; }
 @media (max-width:600px){ .diag-invite{ margin:-6px 0 12px; font-size:15px; } }
 @media (max-width:600px){ .diag-card[data-profile="invest"]:not(.is-result) .eco-q-answers{ margin-top:4px; } }
+/* La continuité managériale : titre centré sur une ligne, sous le bouton de fermeture */
+#chip-continuite .chip-modal h2{ text-align:center; padding:0; }
+@media (max-width:600px){
+  #chip-continuite .chip-modal h2{ margin-top:40px; white-space:nowrap; }
+}
+@media (max-width:380px){
+  #chip-continuite .chip-modal h2{ font-size:23px; }
+}
