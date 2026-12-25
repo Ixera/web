@@ -773,6 +773,12 @@ roleTabs.forEach((tab) => {
       applyRole(role);
       setActiveTab(role);
       localStorage.setItem("ixera-role", role);
+      // L'adresse suit le choix : un rafraîchissement garde le parcours affiché
+      try {
+        const u = new URL(window.location.href);
+        if (role === "invest") u.searchParams.set("role", "invest"); else u.searchParams.delete("role");
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
       // Le choix est dans l'en-tête : si on est plus bas dans la page, on remonte pour voir le message changer.
       if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: "smooth" });
     }
