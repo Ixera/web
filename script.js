@@ -330,8 +330,8 @@ var heroVariants = {
       {
         titleFr: "Du recrutement|réactif\nau management|stratégique.",
         titleEn: "From reactive|recruitment\nto strategic|management.",
-        leadFr: "N’attendez pas qu’un poste|se libère\npour repenser|votre équipe de direction.",
-        leadEn: "Don’t wait for a vacancy|to rethink\nthe composition|of your leadership team."
+        leadFr: "Les décisions d’aujourd’hui|façonnent\nle risque|managérial de demain.",
+        leadEn: "Today’s decisions|shape\ntomorrow’s|leadership risk."
       },
       {
         titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
