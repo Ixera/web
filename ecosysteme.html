@@ -14,7 +14,7 @@
   <meta property="og:locale" content="fr_CA" />
   <link rel="icon" href="assets/ixera-logo.png" />
   <link rel="apple-touch-icon" href="assets/ixera-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=20261225s" />
+  <link rel="stylesheet" href="styles.css?v=20261227j" />
 </head>
 <body class="eco-page" data-title-fr="Écosystème | Ixera" data-title-en="Ecosystem | Ixera">
 <header class="site-header">
@@ -48,25 +48,63 @@
 
 <main id="top">
 
-  <!-- 1. Haut de page -->
-  <section class="eco-hero">
-    <div class="eco-hero-copy">
+  <!-- 1. Haut de page : même structure que l’accueil (pastilles à gauche, boîte noire à droite), contenu propre aux partenaires -->
+  <section class="hero eco-hero-home">
+    <div class="hero-copy">
       <p class="eyebrow" data-fr="Pour nos partenaires" data-en="For our partners">Pour nos partenaires</p>
       <h1 class="eco-title" data-dot data-two-tone
           data-fr="Allez plus loin&#10;avec vos clients."
           data-en="Go further&#10;with your clients.">Allez plus loin avec vos clients.</h1>
-      <p class="eco-lead"
+      <p class="hero-lead eco-lead"
          data-fr="Bâtir et renforcer les équipes de direction,&#10;une expertise complémentaire à la vôtre."
          data-en="Building and strengthening leadership teams,&#10;expertise that complements yours.">Bâtir et renforcer les équipes de direction, une expertise complémentaire à la vôtre.</p>
-    </div>
 
-    <!-- Autodiagnostic : le visiteur répond directement dans la carte, une question à la fois -->
-    <div class="eco-visual" id="autodiagnostic">
-      <div class="eco-card eco-quiz" id="ecoQuiz">
-        <p class="eco-card-kicker" data-fr="Test rapide" data-en="Quick test">Test rapide</p>
-        <p class="eco-card-title" data-fr="Votre client est-il exposé au risque managérial?" data-en="Is your client exposed to leadership risk?">Votre client est-il exposé au risque managérial?</p>
+      <div class="value-line">
+        <button type="button" class="value-chip" data-chip="postes" aria-haspopup="dialog">
+          <span data-fr="Le risque managérial en 5 questions" data-en="Leadership risk in 5 questions">Le risque managérial en 5 questions</span>
+        </button>
+        <button type="button" class="value-chip" data-chip="methode" aria-haspopup="dialog">
+          <span data-fr="Notre méthode de recrutement" data-en="How we recruit executives">Notre méthode de recrutement</span>
+        </button>
+        <button type="button" class="value-chip" data-chip="continuite" aria-haspopup="dialog">
+          <span data-fr="La continuité managériale" data-en="Leadership continuity">La continuité managériale</span>
+        </button>
       </div>
     </div>
+
+    <aside class="hero-card" aria-label="Repérer, anticiper, collaborer">
+      <img class="card-logo" src="assets/ixera-logo.png" alt="ixera" />
+      <div class="card-line"></div>
+      <div class="hero-accordion">
+    <div class="hero-accordion-item">
+      <button class="hero-toggle" type="button" aria-expanded="false" aria-controls="hero-panel-e1">
+        <span data-fr="Repérer" data-en="Identify">Repérer</span>
+        <span class="hero-plus" aria-hidden="true">+</span>
+      </button>
+      <div id="hero-panel-e1" class="hero-panel" hidden>
+        <p data-fr="Les vulnérabilités de l’équipe de direction susceptibles de compromettre les projets de votre client." data-en="Leadership vulnerabilities that could compromise your client’s business objectives.">Les vulnérabilités de l’équipe de direction susceptibles de compromettre les projets de votre client.</p>
+      </div>
+    </div>
+    <div class="hero-accordion-item">
+      <button class="hero-toggle" type="button" aria-expanded="false" aria-controls="hero-panel-e2">
+        <span data-fr="Anticiper" data-en="Anticipate">Anticiper</span>
+        <span class="hero-plus" aria-hidden="true">+</span>
+      </button>
+      <div id="hero-panel-e2" class="hero-panel" hidden>
+        <p data-fr="Les compétences et l’expérience dont votre client aura besoin pour réaliser ses ambitions." data-en="The skills and experience your client will need to achieve their ambitions.">Les compétences et l’expérience dont votre client aura besoin pour réaliser ses ambitions.</p>
+      </div>
+    </div>
+    <div class="hero-accordion-item">
+      <button class="hero-toggle" type="button" aria-expanded="false" aria-controls="hero-panel-e3">
+        <span data-fr="Collaborer" data-en="Collaborate">Collaborer</span>
+        <span class="hero-plus" aria-hidden="true">+</span>
+      </button>
+      <div id="hero-panel-e3" class="hero-panel" hidden>
+        <p data-fr="Mettre nos expertises en commun au bénéfice de votre client, dans le respect de nos rôles respectifs." data-en="Bring our complementary expertise together for your client’s benefit, while respecting our respective roles.">Mettre nos expertises en commun au bénéfice de votre client, dans le respect de nos rôles respectifs.</p>
+      </div>
+    </div>
+      </div>
+    </aside>
   </section>
 
 
@@ -175,6 +213,71 @@
 </div>
 
 
+<!-- Bulle « Le risque managérial en 5 questions » : le questionnaire propre aux partenaires, dans une fenêtre -->
+<div class="distinction-overlay chip-overlay" id="chip-postes" hidden>
+  <div class="eco-card eco-quiz eco-quiz-modal" id="ecoQuiz" role="dialog" aria-modal="true" aria-labelledby="ecoQuizTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <p class="eco-card-kicker" data-fr="Test rapide" data-en="Quick test">Test rapide</p>
+    <p class="eco-card-title" id="ecoQuizTitle" data-fr="Votre client est-il exposé au risque managérial?" data-en="Is your client exposed to leadership risk?">Votre client est-il exposé au risque managérial?</p>
+  </div>
+</div>
+
+<div class="distinction-overlay chip-overlay" id="chip-methode" hidden>
+  <div class="distinction-modal chip-modal" role="dialog" aria-modal="true" aria-labelledby="chipMethodeTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <p class="eyebrow" data-fr="Recruter les bons dirigeants" data-en="Recruit the right executives">Recruter les bons dirigeants</p>
+    <h2 id="chipMethodeTitle" data-dot data-fr="Notre méthodologie, en cinq étapes." data-en="Our methodology, in five steps.">Notre méthodologie, en cinq étapes.</h2>
+    <ol class="chip-steps">
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">1</span><div><strong data-fr="Diagnostic stratégique" data-en="Strategic diagnostic">Diagnostic stratégique</strong><p data-fr="Contexte, capacités requises, profil et critères." data-en="Context, required capabilities, profile and criteria.">Contexte, capacités requises, profil et critères.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">2</span><div><strong data-fr="Intelligence de marché" data-en="Market intelligence">Intelligence de marché</strong><p data-fr="Cartographie continue et premiers échanges confidentiels." data-en="Ongoing market mapping and first confidential conversations.">Cartographie continue et premiers échanges confidentiels.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">3</span><div><strong data-fr="Évaluation structurée" data-en="Structured assessment">Évaluation structurée</strong><p data-fr="Leadership, jugement, exécution et apport à l’équipe." data-en="Leadership, judgment, execution and contribution to the team.">Leadership, jugement, exécution et apport à l’équipe.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">4</span><div><strong data-fr="Liste courte et décision" data-en="Shortlist and decision">Liste courte et décision</strong><p data-fr="Trois à cinq candidats comparés, références et offre." data-en="Three to five candidates compared, references and offer.">Trois à cinq candidats comparés, références et offre.</p></div></li>
+      <li class="chip-step"><span class="chip-step-num" aria-hidden="true">5</span><div><strong data-fr="Intégration et suivi" data-en="Onboarding and follow-up">Intégration et suivi</strong><p data-fr="Suivis avec vous et le nouveau dirigeant." data-en="Follow-ups with you and the new executive.">Suivis avec vous et le nouveau dirigeant.</p></div></li>
+    </ol>
+  </div>
+</div>
+
+<div class="distinction-overlay chip-overlay" id="chip-continuite" hidden>
+  <div class="distinction-modal chip-modal chip-modal--venn" role="dialog" aria-modal="true" aria-labelledby="chipContinuiteTitle">
+    <button type="button" class="distinction-close" data-chip-close aria-label="Fermer">&times;</button>
+    <h2 id="chipContinuiteTitle" data-fr="Notre pratique" data-en="Our practice">Notre pratique</h2>
+
+    <!-- Les trois dimensions de la continuité managériale : là où elles se rejoignent, le point rouge de la marque -->
+    <svg class="venn" viewBox="0 -4 600 528" role="img" aria-labelledby="vennDesc">
+      <desc id="vennDesc" data-fr="Trois cercles qui se recoupent : votre stratégie, votre équipe de direction et le marché des dirigeants. Ixera travaille à leur intersection." data-en="Three overlapping circles: your strategy, your leadership team and the executive market. Ixera works where they meet.">Trois cercles qui se recoupent : votre stratégie, votre équipe de direction et le marché des dirigeants. Ixera travaille à leur intersection.</desc>
+      <defs>
+        <clipPath id="vennClipA"><circle cx="300" cy="175" r="170"/></clipPath>
+        <clipPath id="vennClipB"><circle cx="200" cy="348" r="170"/></clipPath>
+      </defs>
+      <g class="venn-ring venn-ring--a"><circle cx="300" cy="175" r="170"/></g>
+      <g class="venn-ring venn-ring--b"><circle cx="200" cy="348" r="170"/></g>
+      <g class="venn-ring venn-ring--c"><circle cx="400" cy="348" r="170"/></g>
+      <g class="venn-core">
+        <g clip-path="url(#vennClipA)"><g clip-path="url(#vennClipB)"><circle class="venn-core-fill" cx="400" cy="348" r="170"/></g></g>
+        <text class="venn-core-word" x="300" y="288" text-anchor="middle">ixera</text>
+      </g>
+      <g class="venn-labels">
+        <text class="venn-name" x="300" y="88" text-anchor="middle" data-fr="Votre stratégie" data-en="Your business">Votre stratégie</text>
+        <text class="venn-name" x="300" y="115" text-anchor="middle" data-fr="d’entreprise" data-en="strategy">d’entreprise</text>
+        <text class="venn-cap" x="300" y="143" text-anchor="middle" data-fr="Les capacités" data-en="Required">Les capacités</text>
+        <text class="venn-cap" x="300" y="164" text-anchor="middle" data-fr="requises" data-en="capabilities">requises</text>
+
+        <text class="venn-name" x="134" y="370" text-anchor="middle" data-fr="Votre équipe" data-en="Your leadership">Votre équipe</text>
+        <text class="venn-name" x="134" y="397" text-anchor="middle" data-fr="de direction" data-en="team">de direction</text>
+        <text class="venn-cap" x="134" y="425" text-anchor="middle" data-fr="Les capacités" data-en="Internal">Les capacités</text>
+        <text class="venn-cap" x="134" y="446" text-anchor="middle" data-fr="internes" data-en="capabilities">internes</text>
+
+        <text class="venn-name" x="466" y="370" text-anchor="middle" data-fr="Le marché" data-en="The executive">Le marché</text>
+        <text class="venn-name" x="466" y="397" text-anchor="middle" data-fr="des dirigeants" data-en="market">des dirigeants</text>
+        <text class="venn-cap" x="466" y="425" text-anchor="middle" data-fr="Les capacités" data-en="External">Les capacités</text>
+        <text class="venn-cap" x="466" y="446" text-anchor="middle" data-fr="externes" data-en="capabilities">externes</text>
+      </g>
+    </svg>
+
+    <p class="venn-key" data-fr="Bâtir et faire évoluer votre équipe de direction au rythme de votre stratégie d’entreprise." data-en="Building and evolving your leadership team in step with your business strategy.">Bâtir et faire évoluer votre équipe de direction au rythme de votre stratégie d’entreprise.</p>
+  </div>
+</div>
+
 <div class="distinction-overlay" id="contactOverlay" hidden>
   <div class="distinction-modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactFormTitle">
     <button type="button" class="distinction-close" id="contactClose" aria-label="Fermer">&times;</button>
@@ -248,7 +351,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261225s"></script>
+<script src="script.js?v=20261227j"></script>
 <!-- Cloudflare Web Analytics (désactivé sur les appareils de JF : visiter ?notrack=1 une fois, ?notrack=0 pour réactiver) --><script>(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("ixera-notrack","1");if(q==="0")localStorage.removeItem("ixera-notrack");if(localStorage.getItem("ixera-notrack")==="1")return;}catch(e){}var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "3ea64900c50340df9cc043673b2edbe4"}');document.body.appendChild(s);})();</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

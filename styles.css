@@ -5311,3 +5311,12 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
   .chip-modal--venn .venn-cap{ display:block; font-size:20px; }
 }
 .chip-modal--venn .venn-key{ font-weight:400; color:var(--muted); letter-spacing:-.005em; line-height:1.45; }
+/* Page Écosystème : le questionnaire des partenaires s’ouvre dans une fenêtre, comme celui de l’accueil */
+.eco-quiz-modal{ position:relative; width:min(100%,600px); margin:auto; padding:30px 30px 26px; }
+.eco-quiz-modal .eco-card-kicker{ padding-right:52px; }
+.eco-quiz-modal .eco-card-title{ padding-right:44px; }
+.eco-quiz-modal .distinction-close{ top:18px; right:18px; }
+@media (max-width:600px){
+  #chip-postes .eco-quiz-modal{ padding:22px 20px 20px; border-radius:24px; }
+  .eco-quiz-modal .distinction-close{ top:14px; right:14px; }
+}
