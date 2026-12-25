@@ -5304,3 +5304,10 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 @media (max-width:600px){ .diag-card[data-profile="invest"]:not(.is-result){ height:424px; } }
 @media (max-width:380px){ .diag-card[data-profile="invest"]:not(.is-result){ height:454px; } }
 @media (min-width:601px){ .diag-card[data-profile="invest"]:not(.is-result){ min-height:312px; } }
+
+/* Notre pratique : figure immobile. Les trois sous-titres sur deux lignes (« Les capacités » / requises, internes, externes), partout.
+   La phrase du bas : sobre, sans gras. */
+@media(max-width:560px){
+  .chip-modal--venn .venn-cap{ display:block; font-size:20px; }
+}
+.chip-modal--venn .venn-key{ font-weight:400; color:var(--muted); letter-spacing:-.005em; line-height:1.45; }
