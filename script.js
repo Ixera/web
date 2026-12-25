@@ -720,10 +720,16 @@ function applyRole(role) {
     renderHeroDots(heroIndex);
     scheduleHeroRotation();
   };
+  // Une fois la page immobile 1,2 seconde avec le haut de page à l’écran, les messages ne s’emballent plus :
+  // ils défilent tranquillement. L’effet se réarme seulement quand le haut de page sort de l’écran.
+  let locked = false, lockTimer = 0;
   window.addEventListener("scroll", () => {
     const v = heroVariants[heroRole];
     if (!v || v.messages.length < 2) return;
     if (visible()) {
+      if (locked) return;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { if (visible()) locked = true; }, 1200);
       if (!flashing) {
         stopHeroRotation();
         document.documentElement.classList.add("hero-flashing");
@@ -733,7 +739,10 @@ function applyRole(role) {
       }
       clearTimeout(stopTimer);
       stopTimer = setTimeout(stopFlash, 220);
-    } else if (flashing) { clearTimeout(stopTimer); stopFlash(); }
+    } else {
+      locked = false; clearTimeout(lockTimer);
+      if (flashing) { clearTimeout(stopTimer); stopFlash(); }
+    }
   }, { passive: true });
 })();
 
@@ -1286,11 +1295,19 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     st.raf = requestAnimationFrame(step);
   };
 
-  let stopTimer = 0;
+  // Une fois la page immobile 1,2 seconde avec le chiffre à l’écran, le chiffre reste fixe.
+  // Il ne se remet à tourner qu’après être sorti de l’écran.
+  let stopTimer = 0, lockTimer = 0;
+  const locked = new Set();
   window.addEventListener("scroll", () => {
-    nums.forEach((el) => { if (visible(el)) spin(el); else settle(el); });
+    nums.forEach((el) => {
+      if (!visible(el)) { locked.delete(el); settle(el); return; }
+      if (!locked.has(el)) spin(el);
+    });
     clearTimeout(stopTimer);
     stopTimer = setTimeout(() => nums.forEach(settle), 220);
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => nums.forEach((el) => { if (visible(el)) locked.add(el); }), 1200);
   }, { passive: true });
 })();
 
