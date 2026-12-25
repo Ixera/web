@@ -1484,39 +1484,46 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
   if (!card) return;
   const PROFILES = {
     pdg: {
-      sub: ["Votre entreprise est-elle exposée au risque managérial?", "Is your company exposed to leadership risk?"],
+      // Parcours Entreprises : adéquation, dépendance, disponibilité, synchronisation, gouvernance (références internes, non affichées)
+      simple: true,
       answers: [["Oui", "Yes"], ["En partie", "Partly"], ["Non", "No"]],
       q: [
-        ["Votre équipe de direction réunit-elle toutes les compétences nécessaires pour atteindre vos objectifs actuels?",
-         "Does your leadership team have all the skills needed to achieve your current business objectives?"],
-        ["Les compétences actuelles de votre équipe de direction suffiront-elles pour réaliser vos ambitions des prochaines années?",
-         "Will the skills your leadership team has today be enough to achieve your ambitions in the years ahead?"],
-        ["Votre entreprise pourrait-elle poursuivre ses activités et ses projets en cas de départ imprévu d’un dirigeant clé?",
-         "Could your business continue to operate and move forward with its plans if a key executive left unexpectedly?"],
-        ["Avez-vous identifié les personnes qui pourraient assumer de nouvelles responsabilités à mesure que votre entreprise évolue?",
-         "Have you identified people within your organization who could take on greater responsibilities as your business evolves?"],
-        ["Avez-vous accès à un bassin de dirigeants externes susceptibles de pourvoir vos postes clés?",
-         "Do you have access to a pool of external executives who could fill your key leadership roles?"],
+        ["Avez-vous la certitude que votre équipe de direction réunit actuellement toutes les compétences nécessaires pour atteindre vos objectifs d’affaires?",
+         "Are you confident that your leadership team currently has all the skills needed to achieve your business objectives?"],
+        ["Si un dirigeant clé quittait prochainement, votre entreprise pourrait-elle maintenir sa performance le temps nécessaire à son remplacement?",
+         "If a key executive were to leave on short notice, could your company sustain its performance until a replacement is in place?"],
+        ["Si vous deviez remplacer un dirigeant clé, avez-vous déjà identifié des options pour réorganiser l’équipe, promouvoir à l’interne ou recruter à l’externe?",
+         "If you had to replace a key executive, have you already identified options to restructure your team, promote from within or recruit externally?"],
+        ["Anticipez-vous suffisamment tôt les compétences et l’expérience dont votre équipe de direction aura besoin pour assurer la continuité de vos activités?",
+         "Do you anticipate the skills and experience your leadership team will need early enough to ensure business continuity?"],
+        ["Les risques liés à votre équipe de direction font-ils l’objet d’une surveillance aussi rigoureuse que les risques financiers, opérationnels et stratégiques?",
+         "Are the risks associated with your leadership team monitored as rigorously as financial, operational and strategic risks?"],
       ],
-      obs: [
-        ["La composition de l’équipe", "Leadership team composition",
-         "Certaines compétences peuvent être développées à l’interne, d’autres acquises à l’externe. Le temps dont vous disposez peut influencer ce choix.",
-         "Some skills can be developed internally, while others may need to be brought in from outside. Your timeline can influence that decision."],
-        ["Les besoins futurs", "Future needs",
-         "La croissance, une acquisition ou une transformation peuvent modifier considérablement les compétences requises au sein de votre équipe de direction.",
-         "Growth, acquisitions and business transformation can significantly change the skills your leadership team needs."],
-        ["Les dépendances", "Key person dependencies",
-         "Certaines responsabilités peuvent être redistribuées rapidement. D’autres exigent une préparation particulière pour assurer la continuité des activités.",
-         "Some responsibilities can be reassigned quickly. Others require advance planning to maintain business continuity."],
-        ["Le potentiel interne", "Internal talent",
-         "Le potentiel d’un dirigeant, ses aspirations et le temps nécessaire à son développement méritent d’être considérés ensemble.",
-         "An executive’s potential, career aspirations and development timeline should be considered together."],
-        ["Le marché des dirigeants", "The executive talent market",
-         "Un bassin de dirigeants se construit dans le temps, au fil des rencontres et des relations entretenues bien avant qu’un poste se libère.",
-         "Building a pool of executive talent takes time. It starts with conversations and relationships cultivated long before a position opens up."],
+      // Seuils : 0 à 2 faible, 3 à 6 modéré, 7 à 10 élevé. Un seul Non donne au moins « Modéré » (le score ne change pas).
+      levels: [[2, "Faible", "Low"], [6, "Modéré", "Moderate"], [10, "Élevé", "High"]],
+      noFloor: 1,
+      levelText: [
+        ["Votre entreprise semble bien préparée à faire évoluer son équipe de direction et à préserver sa capacité d’exécution.",
+         "Your company appears well prepared to adapt its leadership team and sustain its ability to execute its strategy."],
+        ["Certaines vulnérabilités pourraient limiter votre capacité à réaliser vos projets ou à faire face à un départ imprévu.",
+         "Some vulnerabilities could affect your ability to deliver on your plans or manage an unexpected executive departure."],
+        ["Des vulnérabilités importantes pourraient compromettre la continuité de vos activités, votre croissance et la valeur de votre entreprise.",
+         "Significant vulnerabilities could put your business continuity, growth and company value at risk."],
       ],
-      allYes: ["Vos réponses suggèrent une bonne connaissance de vos besoins et de vos options. La continuité managériale consiste à maintenir cette connaissance à jour au rythme de l’évolution de votre entreprise.",
-               "Your answers suggest a good understanding of your leadership needs and available options. Leadership continuity means keeping that understanding current as your business evolves."],
+      pistes: [
+        ["Les compétences qui expliquent votre succès actuel sont-elles celles qui vous permettront d’atteindre vos prochains objectifs?",
+         "Are the skills behind your current success the ones you will need to achieve your next business objectives?"],
+        ["Quelles seraient les conséquences du départ d’un dirigeant clé sur vos activités, vos projets et vos résultats financiers?",
+         "How would the departure of a key executive affect your operations, strategic initiatives and financial performance?"],
+        ["Connaissez-vous suffisamment les possibilités à l’interne et le marché des dirigeants pour agir sans repartir de zéro?",
+         "Do you know your internal options and the executive talent market well enough to act without starting from scratch?"],
+        ["Avez-vous tenu compte du temps nécessaire au développement, au recrutement et à l’intégration dans la planification de vos projets?",
+         "Do your project timelines account for the time it takes to develop, recruit and integrate executives?"],
+        ["À quand remonte la dernière discussion sur les risques liés à la composition et à l’évolution de votre équipe de direction?",
+         "When did you last discuss the risks associated with the composition and evolution of your leadership team?"],
+      ],
+      note: ["Ce questionnaire fournit une première indication de votre exposition au risque managérial. Il ne constitue pas un diagnostic.",
+             "This questionnaire provides an initial indication of your exposure to leadership risk. It does not constitute a formal assessment."],
     },
     invest: {
       sub: ["Votre plan de création de valeur est chiffré et séquencé. L’évolution de l’équipe de direction l’est-elle aussi?",
@@ -1621,7 +1628,47 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     if (focus) { const f = row.querySelector(".eco-q-a"); if (f) f.focus({ preventScroll: true }); }
   }
 
+  // Parcours Entreprises : niveau de risque, texte du niveau, pistes dans l’ordre des questions, mention sous les résultats
+  function showSimpleResult() {
+    body.innerHTML = "";
+    const score = picks.reduce((s, k) => s + POINTS[k], 0); // cinq questions, 0 à 10
+    let li = P.levels.findIndex((l) => score <= l[0]);
+    if (P.noFloor && li < P.noFloor && picks.includes(2)) li = P.noFloor; // un seul Non : au moins « Modéré »
+    const level = P.levels[li];
+    const parts = [];
+    const head = make("p", "eco-r-count diag-score");
+    const num = make("span", "eco-r-num"); num.textContent = String(score);
+    head.appendChild(num);
+    const of = make("span", "diag-of"); of.textContent = "/10";
+    head.appendChild(of);
+    head.appendChild(T(make("span", "diag-level"), "\u00a0· " + level[1], "\u00a0· " + level[2]));
+    parts.push(head);
+    const dots = make("div", "eco-r-dots");
+    dots.setAttribute("aria-hidden", "true");
+    picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-ok" : k === 1 ? "is-unsure" : "is-yes")));
+    parts.push(dots);
+    parts.push(T(make("p", "diag-level-text"), P.levelText[li][0], P.levelText[li][1]));
+    const ids = [];
+    picks.forEach((k, i) => { if (k === 1 || k === 2) ids.push(i); });
+    if (ids.length) {
+      parts.push(T(make("p", "diag-pistes-title"), "Pistes de réflexion", "Points to consider"));
+      const ul = make("ul", "diag-pistes");
+      ids.forEach((i) => ul.appendChild(T(make("li"), P.pistes[i][0], P.pistes[i][1])));
+      parts.push(ul);
+    }
+    parts.push(T(make("p", "diag-note"), P.note[0], P.note[1]));
+    const again = T(make("button", "eco-q-again"), "Recommencer", "Start over");
+    again.type = "button";
+    again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
+    parts.push(again);
+    card.classList.add("is-result");
+    parts.forEach((e) => body.appendChild(e));
+    body.setAttribute("aria-live", "polite");
+    again.focus({ preventScroll: true });
+  }
+
   function showResult() {
+    if (P.simple) return showSimpleResult();
     body.innerHTML = "";
     const known = picks.filter((k) => POINTS[k] !== null);
     const unknown = picks.length - known.length;
