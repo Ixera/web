@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/dirigeants",
+      "destination": "/#dirigeants",
+      "permanent": false
+    },
+    {
       "source": "/ixerasitefinal",
       "destination": "/",
       "permanent": true
