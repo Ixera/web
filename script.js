@@ -6,14 +6,18 @@ window.scrollTo(0, 0);
 
 const btn = document.getElementById("langToggle");
 
-// Le site s'ouvre toujours en français (aussi pour Google).
-// L'anglais s'affiche seulement si le visiteur l'a choisi (bouton EN) ou avec ?lang=en.
+// Langue à l'ouverture, dans l'ordre : ?lang=, puis le choix déjà fait par le visiteur (bouton FR/EN ou blogue lu),
+// puis la langue de son ordinateur ou de son téléphone (français si elle commence par « fr », sinon anglais).
+// Les robots (Google, Bing, LinkedIn, etc.) voient toujours le français.
 function getInitialLang() {
   const param = new URLSearchParams(window.location.search).get("lang");
   if (param === "en" || param === "fr") return param;
   let savedLanguage = null;
   try { savedLanguage = localStorage.getItem("ixera-language"); } catch (e) {}
-  return savedLanguage === "en" ? "en" : "fr";
+  if (savedLanguage === "en" || savedLanguage === "fr") return savedLanguage;
+  if (/bot|crawl|spider|slurp|facebookexternalhit|linkedin|embedly|preview/i.test(navigator.userAgent || "")) return "fr";
+  const pref = (navigator.languages && navigator.languages[0]) || navigator.language || "fr";
+  return /^fr/i.test(pref) ? "fr" : "en";
 }
 
 // Texte affiché tel qu'écrit : continuité managériale traitée comme nom commun, sans MC ni TM.

@@ -1,3 +1,19 @@
+/* Langue du visiteur : la page du blogue lue (français ou anglais) devient sa langue pour le reste du site.
+   Sur une page anglaise, les liens vers l'accueil et Écosystème gardent l'anglais (?lang=en). */
+(function () {
+  const lang = /^en/i.test(document.documentElement.lang || "") ? "en" : "fr";
+  try { localStorage.setItem("ixera-language", lang); } catch (e) {}
+  if (lang !== "en") return;
+  document.querySelectorAll("a[href]").forEach((a) => {
+    let u;
+    try { u = new URL(a.getAttribute("href"), window.location.href); } catch (e) { return; }
+    if (u.origin !== window.location.origin) return;
+    if (!/(^|\/)(index\.html|ecosysteme\.html)?$/.test(u.pathname) || /\/blogue\//.test(u.pathname)) return;
+    u.searchParams.set("lang", "en");
+    a.setAttribute("href", u.pathname + u.search + u.hash);
+  });
+})();
+
 /* En-tête des pages du blogue : les trois parcours, en menu déroulant sur téléphone (repris de script.js) */
 // ===== En-tête sur téléphone : un seul onglet déroulant (Entreprises, Investisseurs, Écosystème) =====
 // Le bouton affiche le profil actif; un toucher ouvre les trois choix. Chaque choix déclenche l’onglet d’origine.
