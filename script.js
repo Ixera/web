@@ -1535,12 +1535,12 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
          "Does your leadership team have the skills needed to achieve your business objectives?"],
         ["Pourriez-vous absorber le départ d’un dirigeant clé sans compromettre la continuité de vos activités?",
          "Could your business absorb the departure of a key executive without disrupting operations?"],
-        ["Avez-vous un plan de relève interne pour chaque poste clé et des viviers externes pour ceux à risque?",
+        ["Avez-vous un plan de relève interne pour chaque poste clé et des bassins de dirigeants à l’externe pour ceux à risque?",
          "Do you have an internal succession plan for every key role and external talent pools for those at risk?"],
         ["Planifiez-vous l’évolution de votre équipe de direction au même rythme que celle de votre entreprise?",
          "Do your plans for developing your leadership team keep pace with the evolution of your business?"],
-        ["Le risque managérial et l’efficacité des mesures prises pour le réduire font-ils l’objet d’un suivi régulier?",
-         "Do you regularly review leadership risk and assess the effectiveness of the measures taken to reduce it?"],
+        ["Faites-vous régulièrement le point sur le risque managérial et l’efficacité des mesures préventives?",
+         "Do you regularly review leadership risk and the effectiveness of preventive measures?"],
       ],
       // Seuils : 0 à 2 faible, 3 à 6 modéré, 7 à 10 élevé. Un seul Non donne au moins « Modéré » (le score ne change pas).
       levels: [[2, "Faible", "Low"], [6, "Modéré", "Moderate"], [10, "Élevé", "High"]],
@@ -1555,7 +1555,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       ],
       // Intitulés des pistes en accordéon sur cell
       labels: [["Les compétences de l’équipe", "Your team’s skills"], ["Le départ d’un dirigeant clé", "Losing a key executive"],
-               ["Les options internes et externes", "Internal and external options"], ["Le temps d’anticipation", "Lead time"],
+               ["Les options internes et externes", "Internal and external options"], ["L’évolution de l’équipe", "Team development"],
                ["La surveillance du risque", "Monitoring the risk"]],
       pistes: [
         ["Quelle expertise vous manque autour de la table pour réaliser vos ambitions?",
