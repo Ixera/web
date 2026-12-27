@@ -824,13 +824,16 @@
         <svg class="venn venn--two" viewBox="0 0 520 300" role="img" aria-labelledby="venn2Desc">
           <desc id="venn2Desc" data-fr="Deux cercles de même taille qui se recoupent : le projet de l’entreprise et le projet du dirigeant. Ixera travaille à leur rencontre." data-en="Two circles of equal size that overlap: the company’s plan and the executive’s plan. Ixera works where they meet.">Deux cercles de même taille qui se recoupent : le projet de l’entreprise et le projet du dirigeant. Ixera travaille à leur rencontre.</desc>
           <defs><clipPath id="venn2Clip"><circle cx="180" cy="150" r="140"/></clipPath>
+            <!-- Centre ixera aux contours adoucis : le rouge se fond dans les deux cercles, sans déborder hors des cercles -->
+            <clipPath id="venn2Union"><circle cx="180" cy="150" r="140"/><circle cx="340" cy="150" r="140"/></clipPath>
+            <filter id="venn2Soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
             <!-- Même noir que la carte Continuité managériale, la lueur rouge s’élargit vers le centre ixera -->
-            <radialGradient id="vennGlowL" cx="82%" cy="78%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient>
-            <radialGradient id="vennGlowR" cx="18%" cy="78%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient></defs>
+            <radialGradient id="vennGlowL" cx="79%" cy="50%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient>
+            <radialGradient id="vennGlowR" cx="21%" cy="50%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient></defs>
           <g class="venn-ring v-left"><circle cx="180" cy="150" r="140"/></g>
           <g class="venn-ring v-right"><circle cx="340" cy="150" r="140"/></g>
           <g class="venn-core">
-            <g clip-path="url(#venn2Clip)"><circle class="venn-core-fill" cx="340" cy="150" r="140"/></g>
+            <g clip-path="url(#venn2Union)"><g filter="url(#venn2Soft)"><g clip-path="url(#venn2Clip)"><circle class="venn-core-fill" cx="340" cy="150" r="140"/></g></g></g>
             <text class="venn-core-word" x="260" y="159" text-anchor="middle">ixera</text>
           </g>
           <text class="venn-name v-left" x="114" y="144" text-anchor="middle" data-fr="Le projet" data-en="The company’s">Le projet</text>
