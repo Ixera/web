@@ -1631,6 +1631,10 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
   let P = PROFILES.pdg;
   let picks = [];
   let cur = 0;
+  // Surtitre rouge : celui du questionnaire pendant les questions, « Résultat » à l’affichage du résultat
+  const kicker = card.querySelector(".eco-card-kicker");
+  const kickerQ = kicker ? [kicker.dataset.fr, kicker.dataset.en] : null;
+  const setKicker = (result) => { if (kicker) T(kicker, result ? "Résultat" : kickerQ[0], result ? "Result" : kickerQ[1]); };
   const body = make("div", "eco-q-body");
   body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
   card.appendChild(body);
@@ -1647,6 +1651,7 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
   }
 
   function showQuestion(focus) {
+    setKicker(false);
     body.innerHTML = "";
     body.removeAttribute("aria-live");
     const N = P.q.length;
@@ -1691,6 +1696,7 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
 
   // Parcours Entreprises : niveau de risque, texte du niveau, pistes dans l’ordre des questions, mention sous les résultats
   function showSimpleResult() {
+    setKicker(true);
     body.innerHTML = "";
     const score = picks.reduce((s, k) => s + POINTS[k], 0); // cinq questions, 0 à 10
     let li = P.levels.findIndex((l) => score <= l[0]);
@@ -1739,6 +1745,7 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
   }
 
   function showResult() {
+    setKicker(true);
     if (P.simple) return showSimpleResult();
     body.innerHTML = "";
     const known = picks.filter((k) => POINTS[k] !== null);
@@ -1834,11 +1841,16 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
   const make = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
   const picks = new Array(EQ.length).fill(null);
   let cur = 0;
+  // Surtitre rouge : celui du questionnaire pendant les questions, « Résultat » à l’affichage du résultat
+  const kicker = card.querySelector(".eco-card-kicker");
+  const kickerQ = kicker ? [kicker.dataset.fr, kicker.dataset.en] : null;
+  const setKicker = (result) => { if (kicker) T(kicker, result ? "Résultat" : kickerQ[0], result ? "Result" : kickerQ[1]); };
   const body = make("div", "eco-q-body");
   body.style.display = "flex"; body.style.flexDirection = "column"; body.style.flex = "1";
   card.appendChild(body);
 
   function showQuestion(focus) {
+    setKicker(false);
     body.innerHTML = "";
     const invite = T(make("p", "eco-q-step"), "Question " + (cur + 1) + " sur " + EQ.length, "Question " + (cur + 1) + " of " + EQ.length);
     const bar = make("div", "eco-q-bar eco-q-dots");
@@ -1879,6 +1891,7 @@ note: ["Ce questionnaire fournit une première indication de votre exposition au
   }
 
   function showResult() {
+    setKicker(true);
     body.innerHTML = "";
     // Le chiffre compte les signes observés (les Oui). Il ne mesure pas la gravité du risque.
     // « Je ne sais pas » ne compte ni comme un oui ni comme un non; trois ou plus donnent « Réponses insuffisantes », sauf avec 4 ou 5 Oui.
