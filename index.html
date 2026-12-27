@@ -822,24 +822,21 @@
       <!-- Deux projets d’égale importance : là où ils se rejoignent, le rouge Ixera -->
       <figure class="leaders-figure">
         <svg class="venn venn--two" viewBox="0 0 520 300" role="img" aria-labelledby="venn2Desc">
-          <desc id="venn2Desc" data-fr="Deux cercles de même taille qui se recoupent : le projet de l’entreprise et le projet du dirigeant. Ixera travaille à leur rencontre." data-en="Two circles of equal size that overlap: the company’s plan and the executive’s plan. Ixera works where they meet.">Deux cercles de même taille qui se recoupent : le projet de l’entreprise et le projet du dirigeant. Ixera travaille à leur rencontre.</desc>
+          <desc id="venn2Desc" data-fr="Deux cercles de même taille qui se recoupent : les ambitions de l’entreprise et les aspirations du dirigeant. Ixera travaille à leur rencontre." data-en="Two circles of equal size that overlap: the company’s ambitions and the executive’s aspirations. Ixera works where they meet.">Deux cercles de même taille qui se recoupent : les ambitions de l’entreprise et les aspirations du dirigeant. Ixera travaille à leur rencontre.</desc>
           <defs><clipPath id="venn2Clip"><circle cx="180" cy="150" r="140"/></clipPath>
-            <!-- Centre ixera aux contours adoucis : le rouge se fond dans les deux cercles, sans déborder hors des cercles -->
-            <clipPath id="venn2Union"><circle cx="180" cy="150" r="140"/><circle cx="340" cy="150" r="140"/></clipPath>
-            <filter id="venn2Soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
             <!-- Même noir que la carte Continuité managériale, la lueur rouge s’élargit vers le centre ixera -->
-            <radialGradient id="vennGlowL" cx="79%" cy="50%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient>
-            <radialGradient id="vennGlowR" cx="21%" cy="50%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient></defs>
+            <radialGradient id="vennGlowL" cx="82%" cy="78%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient>
+            <radialGradient id="vennGlowR" cx="18%" cy="78%" r="105%"><stop offset="0" stop-color="#b3181f"/><stop offset=".42" stop-color="#461b1a"/><stop offset=".78" stop-color="#1e1a18"/><stop offset="1" stop-color="#171514"/></radialGradient></defs>
           <g class="venn-ring v-left"><circle cx="180" cy="150" r="140"/></g>
           <g class="venn-ring v-right"><circle cx="340" cy="150" r="140"/></g>
           <g class="venn-core">
-            <g clip-path="url(#venn2Union)"><g filter="url(#venn2Soft)"><g clip-path="url(#venn2Clip)"><circle class="venn-core-fill" cx="340" cy="150" r="140"/></g></g></g>
+            <g clip-path="url(#venn2Clip)"><circle class="venn-core-fill" cx="340" cy="150" r="140"/></g>
             <text class="venn-core-word" x="260" y="159" text-anchor="middle">ixera</text>
           </g>
-          <text class="venn-name v-left" x="114" y="144" text-anchor="middle" data-fr="Le projet" data-en="The company’s">Le projet</text>
-          <text class="venn-name v-left" x="114" y="170" text-anchor="middle" data-fr="de l’entreprise" data-en="plan">de l’entreprise</text>
-          <text class="venn-name v-right" x="406" y="144" text-anchor="middle" data-fr="Le projet" data-en="The executive’s">Le projet</text>
-          <text class="venn-name v-right" x="406" y="170" text-anchor="middle" data-fr="du dirigeant" data-en="plan">du dirigeant</text>
+          <text class="venn-name v-left" x="120" y="144" text-anchor="middle" data-fr="Les ambitions" data-en="The company’s">Les ambitions</text>
+          <text class="venn-name v-left" x="120" y="170" text-anchor="middle" data-fr="de l’entreprise" data-en="ambitions">de l’entreprise</text>
+          <text class="venn-name v-right" x="398" y="144" text-anchor="middle" data-fr="Les aspirations" data-en="The executive’s">Les aspirations</text>
+          <text class="venn-name v-right" x="398" y="170" text-anchor="middle" data-fr="du dirigeant" data-en="aspirations">du dirigeant</text>
         </svg>
         <figcaption class="leaders-caption" data-dot data-fr="Deux ambitions. Un avenir commun." data-en="Two ambitions. One shared future.">Deux ambitions. Un avenir commun.</figcaption>
       </figure>
