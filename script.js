@@ -762,6 +762,22 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => rese
 // Onglets de profil du hero
 const roleTabs = document.querySelectorAll(".hero-role");
 
+// Parcours Investisseurs : adresse propre /investisseurs. C'est la page d'accueil, servie à cette adresse par vercel.json.
+// Hors du site en ligne (fichier ouvert sur un ordinateur), on garde l'ancienne forme ?role=invest.
+const roleOnWeb = /^https?:$/.test(window.location.protocol);
+function roleFromLocation() {
+  if (/\/investisseurs\/?$/.test(window.location.pathname)) return "invest";
+  if (new URLSearchParams(window.location.search).get("role") === "invest") return "invest";
+  return "pdg";
+}
+function roleUrl(role) {
+  const u = new URL(window.location.href);
+  u.searchParams.delete("role");
+  if (roleOnWeb) u.pathname = role === "invest" ? "/investisseurs" : "/";
+  else if (role === "invest") u.searchParams.set("role", "invest");
+  return u.pathname + u.search + u.hash;
+}
+
 function setActiveTab(role) {
   roleTabs.forEach((tab) => {
     const active = tab.getAttribute("data-role") === role;
@@ -777,11 +793,14 @@ roleTabs.forEach((tab) => {
       applyRole(role);
       setActiveTab(role);
       localStorage.setItem("ixera-role", role);
-      // L'adresse suit le choix : un rafraîchissement garde le parcours affiché
+      // L'adresse suit le choix : /investisseurs pour le parcours Investisseurs, / pour Entreprises.
+      // Un rafraîchissement garde le parcours affiché, et chaque passage compte comme une page vue dans la mesure d'audience.
       try {
-        const u = new URL(window.location.href);
-        if (role === "invest") u.searchParams.set("role", "invest"); else u.searchParams.delete("role");
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
+        const target = roleUrl(role);
+        if (target !== location.pathname + location.search + location.hash) {
+          if (roleOnWeb) history.pushState({ role: role }, "", target);
+          else history.replaceState(null, "", target);
+        }
       } catch (e) {}
       // Le choix est dans l'en-tête : si on est plus bas dans la page, on remonte pour voir le message changer.
       if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -789,11 +808,25 @@ roleTabs.forEach((tab) => {
   });
 });
 
-// Depuis la page Écosystème : index.html?role=invest ouvre directement le profil Investisseurs
-if (new URLSearchParams(window.location.search).get("role") === "invest" && roleTabs.length) {
+// Arrivée directe sur /investisseurs (ou par un ancien lien ?role=invest) : le profil Investisseurs s'ouvre.
+if (roleTabs.length && roleFromLocation() === "invest") {
   applyRole("invest");
   setActiveTab("invest");
+  // Ancien lien : l'adresse devient /investisseurs, pour que la visite soit comptée au bon endroit
+  try {
+    if (roleOnWeb && !/\/investisseurs\/?$/.test(location.pathname)) history.replaceState(null, "", roleUrl("invest"));
+  } catch (e) {}
 }
+
+// Bouton Précédent ou Suivant du navigateur : le parcours affiché suit l'adresse
+window.addEventListener("popstate", () => {
+  if (!roleTabs.length) return;
+  const role = roleFromLocation();
+  if (role !== heroRole) {
+    applyRole(role);
+    setActiveTab(role);
+  }
+});
 
 // Au chargement, le hero affiche toujours le profil Conseil d'administration.
 // Le choix cliqué reste mémorisé uniquement pour préremplir le formulaire de contact.

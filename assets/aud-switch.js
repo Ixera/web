@@ -8,7 +8,7 @@
     let u;
     try { u = new URL(a.getAttribute("href"), window.location.href); } catch (e) { return; }
     if (u.origin !== window.location.origin) return;
-    if (!/(^|\/)(index\.html|ecosysteme\.html)?$/.test(u.pathname) || /\/blogue\//.test(u.pathname)) return;
+    if (!/(^|\/)(index\.html|ecosysteme\.html|investisseurs)?$/.test(u.pathname) || /\/blogue\//.test(u.pathname)) return;
     u.searchParams.set("lang", "en");
     a.setAttribute("href", u.pathname + u.search + u.hash);
   });

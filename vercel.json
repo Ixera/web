@@ -80,5 +80,11 @@
       "destination": "/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/investisseurs",
+      "destination": "/index.html"
+    }
   ]
 }
