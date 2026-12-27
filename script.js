@@ -1660,12 +1660,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     if (P.noFloor && li < P.noFloor && picks.includes(2)) li = P.noFloor; // un seul Non : au moins « Modéré »
     const level = P.levels[li];
     const parts = [];
-    const head = make("p", "eco-r-count diag-score");
-    const num = make("span", "eco-r-num"); num.textContent = String(score);
-    head.appendChild(num);
-    const of = make("span", "diag-of"); of.textContent = "/10";
-    head.appendChild(of);
-    head.appendChild(T(make("span", "diag-level"), "\u00a0· " + level[1], "\u00a0· " + level[2]));
+    // Aucun résultat chiffré : seulement le niveau de risque
+    const head = make("p", "eco-r-count is-text diag-score");
+    head.appendChild(T(make("span", "diag-level"), "Risque " + level[1].toLowerCase(), level[2] + " risk"));
     parts.push(head);
     const dots = make("div", "eco-r-dots");
     dots.setAttribute("aria-hidden", "true");
@@ -1718,12 +1715,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
 
     // Score affiché seulement si au moins trois questions ont une réponse connue
     if (known.length >= 3) {
-      const head = make("p", "eco-r-count diag-score");
-      const num = make("span", "eco-r-num"); num.textContent = String(score);
-      head.appendChild(num);
-      const of = make("span", "diag-of"); of.textContent = "/10";
-      head.appendChild(of);
-      head.appendChild(T(make("span", "diag-level"), "\u00a0· " + level[1], "\u00a0· " + level[2]));
+      // Aucun résultat chiffré : seulement le niveau de risque
+      const head = make("p", "eco-r-count is-text diag-score");
+      head.appendChild(T(make("span", "diag-level"), "Risque " + level[1].toLowerCase(), level[2] + " risk"));
       parts.push(head);
       const dots = make("div", "eco-r-dots");
       dots.setAttribute("aria-hidden", "true");
@@ -1873,15 +1867,9 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
       : ["Aucun signe apparent", "No apparent sign",
          "Le risque managérial évolue avec les ambitions de l’entreprise, son environnement et son équipe de direction.",
          "Leadership risk evolves with the company’s ambitions, its environment and its leadership team."];
-    const head = make("p", "eco-r-count");
-    if (insufficient) {
-      head.appendChild(T(make("span"), "Réponses insuffisantes", "Not enough answers"));
-      head.classList.add("is-text");
-    } else {
-      const num = make("span", "eco-r-num"); num.textContent = String(n);
-      head.appendChild(num);
-      head.appendChild(T(make("span"), n > 1 ? " signes sur " + EQ.length : " signe sur " + EQ.length, (n === 1 ? " sign out of " : " signs out of ") + EQ.length));
-    }
+    // Aucun résultat chiffré : seule la mention « Réponses insuffisantes » reste, au besoin
+    const head = make("p", "eco-r-count is-text");
+    if (insufficient) head.appendChild(T(make("span"), "Réponses insuffisantes", "Not enough answers"));
     const dots = make("div", "eco-r-dots");
     dots.setAttribute("aria-hidden", "true");
     picks.forEach((k) => dots.appendChild(make("span", k === 0 ? "is-yes" : k === 2 ? "is-unsure" : "is-no")));
@@ -1892,7 +1880,7 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
     again.type = "button";
     again.addEventListener("click", () => { card.classList.remove("is-result"); picks.fill(null); cur = 0; showQuestion(true); });
     card.classList.add("is-result");
-    [head, dots, label, txt, again].forEach((e) => body.appendChild(e));
+    (insufficient ? [head, dots, label, txt, again] : [dots, label, txt, again]).forEach((e) => body.appendChild(e));
     body.setAttribute("aria-live", "polite");
     again.focus({ preventScroll: true });
   }

@@ -5331,3 +5331,6 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .leaders-figure .venn-ring circle{ fill:url(#vennGlowL); fill-opacity:1; stroke:none; }
 .leaders-figure .venn-ring.v-right circle{ fill:url(#vennGlowR); }
 .leaders-figure .venn-name{ fill:#fff; }
+
+/* Résultat sans chiffre : le niveau de risque devient le titre du résultat */
+.diag-score.is-text .diag-level{ font-size:1em; white-space:normal; }
