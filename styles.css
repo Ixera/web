@@ -4152,14 +4152,22 @@ p,li,dd,blockquote{
   .venn-cap{ display:none; }
   .venn-core-word{ font-size:30px; }
 }
-/* À l’ouverture : les trois cercles se rejoignent, puis le point rouge apparaît */
+/* À l’ouverture : la stratégie et l’équipe, l’une au-dessus de l’autre, s’inclinent à leur place. Puis le cercle du marché des dirigeants arrive de la droite, le rouge d’Ixera remplit le centre, et le X apparaît puis s’efface. Une seule fois, ensuite la figure est figée. */
 @media (prefers-reduced-motion: no-preference){
-  .chip-overlay:not([hidden]) .venn-ring{ animation:vennIn .8s cubic-bezier(.2,.7,.2,1) both; }
-  .chip-overlay:not([hidden]) .venn-ring--a{ --vx:0px; --vy:-26px; }
-  .chip-overlay:not([hidden]) .venn-ring--b{ --vx:-24px; --vy:16px; }
-  .chip-overlay:not([hidden]) .venn-ring--c{ --vx:24px; --vy:16px; }
-  .chip-overlay:not([hidden]) .venn-labels{ animation:vennFade .5s ease .35s both; }
-  .chip-overlay:not([hidden]) .venn-core{ animation:vennCore .5s cubic-bezier(.2,.7,.2,1) .6s both; transform-origin:300px 285px; transform-box:view-box; }
+  .chip-overlay:not([hidden]) .venn-ring--a,
+  .chip-overlay:not([hidden]) .venn-ring--b{ animation:vennTilt .9s cubic-bezier(.45,0,.2,1) .6s both; transform-origin:250px 261.5px; transform-box:view-box; }
+  .chip-overlay:not([hidden]) .venn-labels text:nth-child(-n+4){ animation:vennTiltA .9s cubic-bezier(.45,0,.2,1) .6s both; transform-box:view-box; }
+  .chip-overlay:not([hidden]) .venn-labels text:nth-child(n+5):nth-child(-n+8){ animation:vennTiltB .9s cubic-bezier(.45,0,.2,1) .6s both; transform-box:view-box; }
+  .chip-overlay:not([hidden]) .venn-ring--c,
+  .chip-overlay:not([hidden]) .venn-labels text:nth-child(n+9){ animation:vennArrive .9s cubic-bezier(.2,.7,.2,1) 1.75s both; transform-box:view-box; }
+  .chip-overlay:not([hidden]) .venn-core{ animation:vennCore .45s cubic-bezier(.2,.7,.2,1) 2.75s both; transform-origin:300px 285px; transform-box:view-box; }
+}
+@keyframes vennTilt{ from{ transform:rotate(-30deg); } to{ transform:none; } }
+@keyframes vennTiltA{ from{ transform:translate(-50px,-13.5px); } to{ transform:none; } }
+@keyframes vennTiltB{ from{ transform:translate(50px,13.5px); } to{ transform:none; } }
+@keyframes vennArrive{
+  from{ opacity:0; transform:translateX(150px); }
+  to{ opacity:1; transform:none; }
 }
 @keyframes vennIn{
   from{ opacity:0; transform:translate(var(--vx),var(--vy)); }
@@ -5340,3 +5348,11 @@ a.aud-tab{ display:inline-block; text-decoration:none; }
 .chip-modal--venn .venn-ring--c circle{ stroke:var(--red); stroke-opacity:1; stroke-width:2; }
 .chip-modal--venn .venn-cap{ fill:#4a4540; }
 .chip-modal--venn .venn-key{ font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3; margin-bottom:4px; }
+
+/* Le X des courbes : invisible au repos, il apparaît après le rouge d’Ixera puis s’efface */
+.venn-x{ opacity:0; }
+.venn-x path{ fill:none; stroke:#8e0d12; stroke-width:5; stroke-linecap:round; }
+@media (prefers-reduced-motion: no-preference){
+  .chip-overlay:not([hidden]) .venn-x{ animation:vennX 1.4s ease 3.25s both; }
+}
+@keyframes vennX{ 0%{ opacity:0; } 25%{ opacity:1; } 70%{ opacity:1; } 100%{ opacity:0; } }
