@@ -93,14 +93,14 @@ function setLang(lang) {
     ? (lang === "fr" ? document.body.dataset.titleFr : document.body.dataset.titleEn)
     : lang === "fr"
       ? "Ixera | Recrutement de cadres et continuité managériale, Montréal"
-      : "Ixera | Executive search and leadership continuity, Montréal";
+      : "Ixera | Executive recruitment and leadership continuity, Montréal";
   const metaDescription = document.querySelector('meta[name="description"]');
   if (metaDescription && !ownTitle) {
     metaDescription.setAttribute(
       "content",
       lang === "fr"
         ? "Votre stratégie dépend de quelques postes clés. Ixera vous aide à anticiper, du recrutement de dirigeants à la continuité de votre équipe de direction."
-        : "Your strategy depends on a few key roles. Ixera helps you anticipate, from executive search to the continuity of your leadership team."
+        : "Your strategy depends on a few key roles. Ixera helps you anticipate, from executive recruitment to the continuity of your leadership team."
     );
   }
   const ogTitle = document.querySelector('meta[property="og:title"]');
