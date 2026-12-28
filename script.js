@@ -901,6 +901,13 @@ if (distinctionOpen && distinctionOverlay) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.querySelector(".chip-overlay:not([hidden])")) closeChips(true);
   });
+
+  // Lien direct : ixera.ca/pratique (ou #pratique) ouvre la figure « Notre pratique » et son animation
+  if (location.hash === "#pratique") {
+    const chip = document.querySelector('[data-chip="continuite"]');
+    if (chip) chip.click();
+    history.replaceState(null, "", location.pathname + location.search);
+  }
 })();
 
 // ===== POP-UP MISSION ET VISION =====
