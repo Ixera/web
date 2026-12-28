@@ -1569,8 +1569,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
         ["À quand remonte votre dernière discussion sur le risque managérial? Qu’en est-il ressorti?",
          "When did you last discuss leadership risk? What came out of that discussion?"],
       ],
-      note: ["Ce questionnaire fournit une première indication de votre exposition au risque managérial. Il ne constitue pas un diagnostic.",
-             "This questionnaire provides an initial indication of your exposure to leadership risk. It does not constitute a formal assessment."],
+      note: ["Ce questionnaire fournit une première indication de votre exposition au risque managérial. Il ne constitue ni un diagnostic ni une mesure validée du risque.",
+             "This questionnaire provides an initial indication of your exposure to leadership risk. It is neither a diagnosis nor a validated measure of risk."],
     },
     invest: {
       // Parcours Investisseurs : mêmes cinq dimensions et même logique que le parcours Entreprises
@@ -1613,8 +1613,8 @@ document.querySelectorAll(".services-two .service-card").forEach((card) => {
         ["Dans quelles participations le risque managérial justifie-t-il une intervention prioritaire?",
          "Which portfolio companies warrant the most immediate attention based on their exposure to leadership risk?"],
       ],
-note: ["Ce questionnaire fournit une première indication de votre exposition au risque managérial. Il ne constitue pas un diagnostic.",
-             "This questionnaire provides an initial indication of your exposure to leadership risk. It does not constitute a formal assessment."],
+note: ["Ce questionnaire fournit une première indication de votre exposition au risque managérial. Il ne constitue ni un diagnostic ni une mesure validée du risque.",
+             "This questionnaire provides an initial indication of your exposure to leadership risk. It is neither a diagnosis nor a validated measure of risk."],
     },
   };
   // Risque managérial : Oui 0, En partie 1, Non 2, Je ne sais pas exclu du calcul. Résultat ramené sur 10, arrondi.
