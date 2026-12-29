@@ -346,8 +346,8 @@ var heroVariants = {
       {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
         titleEn: "Your strategy|and your team\nmust evolve|together.",
-        leadFr: "Nous identifions les dirigeants\n|dont vous avez besoin,|aujourd’hui et demain.",
-        leadEn: "We identify the leaders|you need\ntoday|and in the years ahead."
+        leadFr: "Nous bâtissons l’équipe de direction\n|dont vous avez besoin,|aujourd’hui et demain.",
+        leadEn: "We build the leadership team\n|you need today|and in the years ahead."
       }
     ]
   },
