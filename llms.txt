@@ -1,6 +1,6 @@
 # Ixera
 
-> Ixera (Conseils Ixera inc.) est une firme de conseil en management établie à Montréal. Elle aide les PDG, les conseils d'administration, les propriétaires et les investisseurs à bâtir et à faire évoluer leur équipe de direction au rythme de leur stratégie. Sa pratique signature est la continuité managériale : anticiper les besoins de l'équipe de direction, réduire la dépendance aux personnes clés et maîtriser le risque managérial. La recherche de dirigeants fait partie de cette démarche.
+> Ixera (Conseils Ixera inc.) est une firme de conseil en management établie à Montréal. Elle aide les PDG, les conseils d'administration, les propriétaires et les investisseurs à bâtir et à faire évoluer leur équipe de direction au rythme de leur stratégie. Sa pratique signature est la continuité managériale : anticiper les besoins de l'équipe de direction, réduire la dépendance aux personnes clés et maîtriser le risque managérial. Le recrutement de dirigeants fait partie de cette démarche.
 >
 > Ixera (Conseils Ixera inc.) is a management advisory firm based in Montréal. It helps CEOs, boards, owners and investors build and evolve their leadership team in step with their strategy. Its signature practice is leadership continuity: anticipating leadership needs, reducing dependence on key people and managing leadership risk. Executive search is one part of that approach.
 
@@ -11,7 +11,7 @@
 
 ## Services
 - Continuité managériale : évaluer l'adéquation entre la stratégie, l'équipe de direction et le marché des dirigeants; repérer les vulnérabilités et la dépendance aux postes clés; connaître les options internes et externes avant l'urgence.
-- Recherche de dirigeants : identifier, attirer et évaluer les dirigeants dont l'entreprise a besoin, selon son contexte stratégique. Méthode en cinq étapes : diagnostic stratégique, intelligence de marché, évaluation structurée, liste courte et décision, intégration et suivi.
+- Recrutement de dirigeants : identifier, attirer et évaluer les dirigeants dont l'entreprise a besoin, selon son contexte stratégique. Méthode en cinq étapes : diagnostic stratégique, intelligence de marché, évaluation structurée, liste courte et décision, intégration et suivi.
 
 ## Le modèle de continuité managériale
 Quatre dimensions reliées par une rétroaction continue :
