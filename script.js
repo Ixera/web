@@ -333,9 +333,9 @@ var heroVariants = {
     messages: [
       {
         titleFr: "Du recrutement|réactif\nau management|stratégique.",
-        titleEn: "From reactive|recruitment\nto strategic|management.",
-        leadFr: "Les décisions d’aujourd’hui|façonnent\nle risque|managérial de demain.",
-        leadEn: "Today’s decisions|shape\ntomorrow’s|leadership risk."
+        titleEn: "From reactive|recruiting\nto strategic|management.",
+        leadFr: "Nous anticipons les risques\n|et préparons vos options|avant l’urgence.",
+        leadEn: "We anticipate risks|and develop your options\n|before the need becomes urgent."
       },
       {
         titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
@@ -373,7 +373,7 @@ var heroVariants = {
       },
       {
         titleFr: "Du recrutement|réactif\nau management|stratégique.",
-        titleEn: "From reactive|recruitment\nto strategic|management.",
+        titleEn: "From reactive|recruiting\nto strategic|management.",
         leadFr: "Intégrez la gestion|des équipes de direction\n|à votre stratégie d’investissement.",
         leadEn: "Integrate leadership team|management\ninto your|investment strategy."
       }
