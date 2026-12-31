@@ -322,10 +322,10 @@ function swipeMessages(zone, els, go, hooks) {
 }
 
 // Variantes du hero selon le rôle choisi (FR + EN)
-// Chaque profil alterne entre trois messages (fondu). Les traits sous le texte
+// Chaque profil alterne entre quatre messages (fondu). Les traits sous le texte
 // laissent le lecteur choisir : dès qu’il s’en sert, l’alternance automatique s’arrête.
 var heroVariants = {
-  // Messages par profil (Entreprises : trois, Investisseurs : quatre), plus le message des Fêtes en saison.
+  // Messages par profil (quatre pour Entreprises, quatre pour Investisseurs), plus le message des Fêtes en saison.
   // puis anticipation et passage du recrutement réactif au management stratégique.
   // Titres et phrases sur deux lignes sur ordinateur, coupées au sens (\n).
   // « | » : coupure sur téléphone seulement (titre sur quatre lignes, phrase sur trois).
@@ -348,6 +348,12 @@ var heroVariants = {
         titleEn: "Your strategy|and your team\nmust evolve|together.",
         leadFr: "Nous bâtissons l’équipe de direction\n|dont vous avez besoin,|aujourd’hui et demain.",
         leadEn: "We build the leadership team\n|you need today|and in the years ahead."
+      },
+      {
+        titleFr: "Connaître le marché|des dirigeants\nest un avantage|stratégique.",
+        titleEn: "Knowing the executive|talent market\nis a strategic|advantage.",
+        leadFr: "Nous suivons son évolution|en continu\npour éclairer|vos décisions de management.",
+        leadEn: "We monitor it|continuously\nto inform|your leadership decisions."
       }
     ]
   },
