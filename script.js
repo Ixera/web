@@ -340,8 +340,8 @@ var heroVariants = {
       {
         titleFr: "Le risque|managérial\nest un enjeu|de gouvernance.",
         titleEn: "Leadership|risk\nis a governance|issue.",
-        leadFr: "Nous aidons le PDG à anticiper|ses décisions\net le conseil|à surveiller le risque managérial.",
-        leadEn: "We help CEOs plan|leadership decisions\nand boards|oversee leadership risk."
+        leadFr: "Le PDG a la responsabilité|de le gérer.\n|Le conseil, celle de le surveiller.",
+        leadEn: "The CEO is responsible|for managing it.\n|The board, for overseeing it."
       },
       {
         titleFr: "Votre stratégie|et votre équipe\ndoivent évoluer|ensemble.",
